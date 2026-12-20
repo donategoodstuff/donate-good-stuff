@@ -48,16 +48,16 @@ export function SiteHeader() {
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {NAV.map((item) => (
-            <Link
+            <Button
               key={item.to}
-              to={item.to}
-              className="rounded-full px-3 py-1.5 text-[15px] font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              activeProps={{
-                className: 'bg-secondary text-secondary-foreground',
-              }}
+              asChild
+              variant="ghost"
+              size="sm"
+              // TanStack Link marks the current page with data-status="active".
+              className="text-[15px] font-medium text-muted-foreground data-[status=active]:bg-secondary data-[status=active]:text-secondary-foreground"
             >
-              {item.label}
-            </Link>
+              <Link to={item.to}>{item.label}</Link>
+            </Button>
           ))}
         </nav>
 

@@ -226,36 +226,55 @@ function AdminUsersPage() {
       </Table>
 
       {data.pageCount > 1 && (
-        <div className="flex items-center gap-2 text-sm">
-          <Button asChild variant="outline" size="sm" disabled={data.page <= 1}>
-            <Link
-              from={Route.fullPath}
-              search={{ ...search, page: Math.max(1, data.page - 1) }}
-            >
-              Previous
-            </Link>
-          </Button>
+        <nav className="flex items-center gap-2 text-sm" aria-label="Pages">
+          <PageButton
+            label="Previous"
+            page={data.page - 1}
+            enabled={data.page > 1}
+            search={search}
+          />
           <span>
             Page {data.page} of {data.pageCount}
           </span>
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            disabled={data.page >= data.pageCount}
-          >
-            <Link
-              from={Route.fullPath}
-              search={{
-                ...search,
-                page: Math.min(data.pageCount, data.page + 1),
-              }}
-            >
-              Next
-            </Link>
-          </Button>
-        </div>
+          <PageButton
+            label="Next"
+            page={data.page + 1}
+            enabled={data.page < data.pageCount}
+            search={search}
+          />
+        </nav>
       )}
     </div>
+  )
+}
+
+/**
+ * A link styled as a button. At the first or last page it is a real disabled
+ * button: `disabled` has no effect on a link (`Button asChild` + `Link`).
+ */
+function PageButton({
+  label,
+  page,
+  enabled,
+  search,
+}: {
+  label: string
+  page: number
+  enabled: boolean
+  search: z.infer<typeof searchSchema>
+}) {
+  if (!enabled) {
+    return (
+      <Button variant="outline" size="sm" disabled>
+        {label}
+      </Button>
+    )
+  }
+  return (
+    <Button asChild variant="outline" size="sm">
+      <Link from={Route.fullPath} search={{ ...search, page }}>
+        {label}
+      </Link>
+    </Button>
   )
 }
