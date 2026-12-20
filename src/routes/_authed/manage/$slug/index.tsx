@@ -7,8 +7,7 @@ import { ListingForm } from '#/components/listing-form'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
-import type {
-  getManagedOrg} from '#/functions/manage';
+import type { getManagedOrg } from '#/functions/manage'
 import {
   createOrgListing,
   deleteOrgListing,
