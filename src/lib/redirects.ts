@@ -7,15 +7,13 @@
 // 3. Blog posts (/blog/..., /animals/..., etc.) are NOT redirected yet: they
 //    move with the blog in phase 2. Until then they 404.
 //
-// When a content page lands (What We Do, Founder, How to Donate, Support Us),
-// point its entry here at the new route.
 
 export const OLD_URLS: Record<string, string> = {
   // Home and donor search
   '/index.html': '/',
   '/donate-stuff.html': '/search',
   '/search.html': '/search',
-  '/how-to-donate-good-stuff.html': '/search',
+  '/how-to-donate-good-stuff.html': '/how-to-donate',
   '/featured-causes.html': '/search',
 
   // Nonprofits
@@ -34,14 +32,15 @@ export const OLD_URLS: Record<string, string> = {
   '/register-autologin.html': '/signup',
   '/register-add-donation.html': '/signup',
 
-  // About / support (content pages come later; home for now)
-  '/what-we-do.html': '/',
-  '/founder.html': '/',
-  '/supportourwork.html': '/',
-  '/donate.html': '/',
-  '/sponsor.html': '/',
-  '/volunteer.html': '/',
-  '/contact.html': '/',
+  // About / support
+  '/what-we-do.html': '/what-we-do',
+  '/founder.html': '/our-story',
+  '/supportourwork.html': '/support',
+  '/donate.html': '/support#donate',
+  '/sponsor.html': '/support#sponsor',
+  '/volunteer.html': '/support#volunteer',
+  '/ongoing-volunteer-opportunities.html': '/support#volunteer',
+  '/contact.html': '/support',
 }
 
 // Cause-area pages on the old site were short blog listings. Send them to search.

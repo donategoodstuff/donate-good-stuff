@@ -3,6 +3,7 @@ import {
   Scripts,
   createRootRouteWithContext,
 } from '@tanstack/react-router'
+import { SiteFooter } from '#/components/site-footer'
 import { SiteHeader } from '#/components/site-header'
 import { Toaster } from '#/components/ui/sonner'
 import { fetchSessionUser } from '#/functions/auth'
@@ -39,6 +40,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body className="min-h-screen antialiased">
         <SiteHeader />
         <main className="mx-auto w-full max-w-5xl px-4 py-8">{children}</main>
+        <SiteFooter />
         <Toaster />
         <Scripts />
       </body>

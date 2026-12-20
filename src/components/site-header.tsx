@@ -28,19 +28,24 @@ export function SiteHeader() {
         <Link to="/" className="font-semibold">
           Donate Good Stuff
         </Link>
-        <nav className="flex gap-4 text-sm text-muted-foreground">
-          <Link
-            to="/"
-            activeProps={{ className: 'text-foreground' }}
-            activeOptions={{ exact: true }}
-          >
-            About
-          </Link>
+        <nav className="flex flex-wrap gap-4 text-sm text-muted-foreground">
           <Link to="/search" activeProps={{ className: 'text-foreground' }}>
             Find where to donate
           </Link>
+          <Link
+            to="/how-to-donate"
+            activeProps={{ className: 'text-foreground' }}
+          >
+            How to donate
+          </Link>
           <Link to="/nonprofits" activeProps={{ className: 'text-foreground' }}>
             For nonprofits
+          </Link>
+          <Link to="/what-we-do" activeProps={{ className: 'text-foreground' }}>
+            About
+          </Link>
+          <Link to="/support" activeProps={{ className: 'text-foreground' }}>
+            Support us
           </Link>
         </nav>
         <div className="ml-auto flex items-center gap-2">

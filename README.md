@@ -22,7 +22,8 @@ Vanilla app. No branding yet.
 | Manage org: listings (add, edit, end, repost, delete) and profile                 | done  |
 | Member invites (copyable link), members tab, nominations + admin queue            | done  |
 | Old-URL 301 redirects; Playwright core-loop smoke test                            | done  |
-| Resend emails, Caspio import, full US zip table, content pages                    | next  |
+| Content pages: home, What we do, Our story, How to donate, Support us             | done  |
+| Branding and design; Resend emails; Caspio import; full US zip table              | next  |
 
 ## Local development
 

@@ -12,11 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as HowToDonateRouteImport } from './routes/how-to-donate'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NominateRouteImport } from './routes/nominate'
 import { Route as NonprofitsRouteImport } from './routes/nonprofits'
+import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
 import { Route as AuthedAccountRouteImport } from './routes/_authed/account'
 import { Route as AuthedAdminRouteImport } from './routes/_authed/admin'
 import { Route as AuthedMyOrganizationsRouteImport } from './routes/_authed/my-organizations'
@@ -47,6 +51,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HowToDonateRoute = HowToDonateRouteImport.update({
+  id: '/how-to-donate',
+  path: '/how-to-donate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -62,6 +71,11 @@ const NonprofitsRoute = NonprofitsRouteImport.update({
   path: '/nonprofits',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OurStoryRoute = OurStoryRouteImport.update({
+  id: '/our-story',
+  path: '/our-story',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
@@ -70,6 +84,16 @@ const SearchRoute = SearchRouteImport.update({
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatWeDoRoute = WhatWeDoRouteImport.update({
+  id: '/what-we-do',
+  path: '/what-we-do',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthedAccountRoute = AuthedAccountRouteImport.update({
@@ -153,11 +177,15 @@ const AuthedManageSlugProfileRoute = AuthedManageSlugProfileRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-to-donate': typeof HowToDonateRoute
   '/login': typeof LoginRoute
   '/nominate': typeof NominateRoute
   '/nonprofits': typeof NonprofitsRoute
+  '/our-story': typeof OurStoryRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
+  '/support': typeof SupportRoute
+  '/what-we-do': typeof WhatWeDoRoute
   '/account': typeof AuthedAccountRoute
   '/admin': typeof AuthedAdminRouteWithChildren
   '/my-organizations': typeof AuthedMyOrganizationsRoute
@@ -177,11 +205,15 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-to-donate': typeof HowToDonateRoute
   '/login': typeof LoginRoute
   '/nominate': typeof NominateRoute
   '/nonprofits': typeof NonprofitsRoute
+  '/our-story': typeof OurStoryRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
+  '/support': typeof SupportRoute
+  '/what-we-do': typeof WhatWeDoRoute
   '/account': typeof AuthedAccountRoute
   '/admin': typeof AuthedAdminRouteWithChildren
   '/my-organizations': typeof AuthedMyOrganizationsRoute
@@ -202,11 +234,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authed': typeof AuthedRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-to-donate': typeof HowToDonateRoute
   '/login': typeof LoginRoute
   '/nominate': typeof NominateRoute
   '/nonprofits': typeof NonprofitsRoute
+  '/our-story': typeof OurStoryRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
+  '/support': typeof SupportRoute
+  '/what-we-do': typeof WhatWeDoRoute
   '/_authed/account': typeof AuthedAccountRoute
   '/_authed/admin': typeof AuthedAdminRouteWithChildren
   '/_authed/my-organizations': typeof AuthedMyOrganizationsRoute
@@ -228,11 +264,15 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/forgot-password'
+    | '/how-to-donate'
     | '/login'
     | '/nominate'
     | '/nonprofits'
+    | '/our-story'
     | '/search'
     | '/signup'
+    | '/support'
+    | '/what-we-do'
     | '/account'
     | '/admin'
     | '/my-organizations'
@@ -252,11 +292,15 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/forgot-password'
+    | '/how-to-donate'
     | '/login'
     | '/nominate'
     | '/nonprofits'
+    | '/our-story'
     | '/search'
     | '/signup'
+    | '/support'
+    | '/what-we-do'
     | '/account'
     | '/admin'
     | '/my-organizations'
@@ -276,11 +320,15 @@ export interface FileRouteTypes {
     | '/'
     | '/_authed'
     | '/forgot-password'
+    | '/how-to-donate'
     | '/login'
     | '/nominate'
     | '/nonprofits'
+    | '/our-story'
     | '/search'
     | '/signup'
+    | '/support'
+    | '/what-we-do'
     | '/_authed/account'
     | '/_authed/admin'
     | '/_authed/my-organizations'
@@ -302,11 +350,15 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthedRoute: typeof AuthedRouteWithChildren
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  HowToDonateRoute: typeof HowToDonateRoute
   LoginRoute: typeof LoginRoute
   NominateRoute: typeof NominateRoute
   NonprofitsRoute: typeof NonprofitsRoute
+  OurStoryRoute: typeof OurStoryRoute
   SearchRoute: typeof SearchRoute
   SignupRoute: typeof SignupRoute
+  SupportRoute: typeof SupportRoute
+  WhatWeDoRoute: typeof WhatWeDoRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   InviteTokenRoute: typeof InviteTokenRoute
   OrgsSlugRoute: typeof OrgsSlugRoute
@@ -335,6 +387,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/how-to-donate': {
+      id: '/how-to-donate'
+      path: '/how-to-donate'
+      fullPath: '/how-to-donate'
+      preLoaderRoute: typeof HowToDonateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -356,6 +415,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NonprofitsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/our-story': {
+      id: '/our-story'
+      path: '/our-story'
+      fullPath: '/our-story'
+      preLoaderRoute: typeof OurStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
@@ -368,6 +434,20 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/what-we-do': {
+      id: '/what-we-do'
+      path: '/what-we-do'
+      fullPath: '/what-we-do'
+      preLoaderRoute: typeof WhatWeDoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authed/account': {
@@ -534,11 +614,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthedRoute: AuthedRouteWithChildren,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  HowToDonateRoute: HowToDonateRoute,
   LoginRoute: LoginRoute,
   NominateRoute: NominateRoute,
   NonprofitsRoute: NonprofitsRoute,
+  OurStoryRoute: OurStoryRoute,
   SearchRoute: SearchRoute,
   SignupRoute: SignupRoute,
+  SupportRoute: SupportRoute,
+  WhatWeDoRoute: WhatWeDoRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   InviteTokenRoute: InviteTokenRoute,
   OrgsSlugRoute: OrgsSlugRoute,
