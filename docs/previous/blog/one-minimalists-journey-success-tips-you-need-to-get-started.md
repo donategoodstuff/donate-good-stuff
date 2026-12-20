@@ -1,10 +1,10 @@
 ---
 title: "One Minimalist's Journey - Success Tips You Need to Get Started"
-source_url: 'https://www.donategoodstuff.org/blog/one-minimalists-journey-success-tips-you-need-to-get-started'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-03-21T17:33:28-07:00'
-post_date: '3/15/2022'
-scraped: '2026-12-20'
+source_url: "https://www.donategoodstuff.org/blog/one-minimalists-journey-success-tips-you-need-to-get-started"
+nav: "not in main menu"
+sitemap_lastmod: "2022-03-21T17:33:28-07:00"
+post_date: "3/15/2022"
+scraped: "2026-12-20"
 ---
 
 # One Minimalist's Journey - Success Tips You Need to Get Started
@@ -31,7 +31,7 @@ My first project was a 30 day challenge. Day 1 you part with one thing, Day 2, y
 
 ## How have you continued to live a minimalist lifestyle?
 
-Most people think of minimalism as getting rid of stuff. That’s only the first step. A true minimalist lifestyle is about being mindful about what you bring into your life and what you consume. When I bought and moved into my first house, it gave me a new space to continue to explore how I manage my stuff. I hold onto things that I feel good about. I bring things into my house that spark joy. Additionally, my consuming habits have changed. Rather than looking at price, I look for quality. Things I can enjoy for a longer period of time, which has resulted in purchasing fewer things.
+Most people think of minimalism as getting rid of stuff. That’s only the first step. A true minimalist lifestyle is about being mindful about what you bring into your life and what you consume. When I bought and moved into my first house, it gave me a new space to continue to explore how I manage my stuff.  I hold onto things that I feel good about. I bring things into my house that spark joy. Additionally, my consuming habits have changed. Rather than looking at price, I look for quality. Things I can enjoy for a longer period of time, which has resulted in purchasing fewer things.
 
 ## When you got rid of things, where did they go?
 
@@ -43,7 +43,7 @@ Why did you donate to Goodwill?
 
 A clear answer to what to do with the stuff that shouldn’t go into the trash. It can be paralyzing, when you want to recycle an item or you believe you have stuff that could still be used, but you don’t know where they should go.
 
-(_Now there is DonateGoodStuff.org for that! And the more we share knowledge about sustainable tools, the bigger the impact.)_
+(*Now there is DonateGoodStuff.org for that! And the more we share knowledge about sustainable tools, the bigger the impact.)*
 
 ## What advice do you have for someone who wants to live with less stuff?
 
@@ -59,7 +59,7 @@ I’ve been on this journey for 3 years and in this time, I’ve learned to trus
 
 ## How has it made you more decisive?
 
-The Marie Kondo method asks that you hold something in your hand and feel the energy. I ask myself does this object feel good, physically, mentally and emotionally? I also use this method for my mental space as well. I am able to determine more quickly how I feel about a decision and let go of preconceived notions that might overpower my gut feelings.
+The Marie Kondo method asks that you hold something in your hand and feel the energy. I ask myself does this object feel good, physically, mentally and emotionally? I also use this method for my mental space as well.  I am able to determine more quickly how I feel about a decision and let go of preconceived notions that might overpower my gut feelings.
 
 ## How has minimalism reshaped your buying habits?
 

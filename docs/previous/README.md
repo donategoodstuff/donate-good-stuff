@@ -30,7 +30,7 @@ Made by [scripts/scrape-previous-site.py](../../scripts/scrape-previous-site.py)
 
 ## All pages (200)
 
-Pages marked _blank_ have no text on the live site.
+Pages marked *blank* have no text on the live site.
 
 ### (root) (1)
 
@@ -46,7 +46,7 @@ Pages marked _blank_ have no text on the live site.
 - [10 Natural DIY Cleaners that are Good for Your Health, Wallet, and the Environment](blog/10-natural-diy-cleaners-that-are-good-for-your-health-wallet-and-the-environment.md)
 - [11 Ways to Spread Joy this #GivingTuesday](blog/11-ways-to-spread-joy-this-givingtuesday.md)
 - [13 Easy and Eco-friendly Ways to Deal with Your Old Mattress](blog/13-easy-and-eco-friendly-ways-to-deal-with-your-old-mattress.md)
-- [13 Things Food Shelves Need Most: And what they can't use](blog/13-things-food-shelves-need-most-and-what-they-cant-use.md) — _blank_
+- [13 Things Food Shelves Need Most: And what they can't use](blog/13-things-food-shelves-need-most-and-what-they-cant-use.md) — *blank*
 - [15 Ideas for an Earth-Friendly Valentine's Day](blog/15-ideas-for-an-earth-friendly-valentines-day.md)
 - [Brilliant Hacks for Reusing Old Hair Accessories](blog/15-practical-hacks-to-reuse-old-hair-accessories.md)
 - [2017 Annual Report highlights](blog/2017-annual-report-highlights.md)
@@ -56,14 +56,14 @@ Pages marked _blank_ have no text on the live site.
 - [8 Best Holiday Giving Ideas (Not Impacted by the Supply Chain Crisis)](blog/8-best-holiday-giving-ideas-not-impacted-by-the-supply-chain-crisis.md)
 - [9 Amazingly Simple Items You Never Thought To Donate](blog/9-amazingly-simple-items-you-never-thought-to-donate.md)
 - [Answer the call for Good and Charity (And Cookies!)](blog/answer-the-call-for-good-and-charity-and-cookies.md)
-- [Time is running out.](blog/april-11th-2018.md) — _blank_
+- [Time is running out.](blog/april-11th-2018.md) — *blank*
 - [Be my (Pocket Pet) Valentine?](blog/be-my-pocket-pet-valentine.md)
 - [Declutter & Simplify: Get Started with these 2 Free Tools](blog/best-free-declutter-checklist-for-finding-treasures-you-can-donate.md)
 - [Celebrate Earth Month! 10 Simple 'Green' Actions to Take Even If You're Busy](blog/celebrate-earth-month-10-simple-green-actions-to-take-even-if-youre-busy.md)
 - [Celebrating Black History](blog/celebrating-black-history.md)
 - [Cold Weather Means Donations are Needed](blog/cold-weather-means-donations-are-needed.md)
 - [Cookie 5K is the Perfect 2020 Resolution](blog/cookie-5k-is-the-perfect-2020-resolution.md)
-- [Cookie 5k June 10: Eat Cookies, Wear Capes, Do Good.](blog/cookie-5k-june-10-eat-cookies-wear-capes-do-good.md) — _blank_
+- [Cookie 5k June 10: Eat Cookies, Wear Capes, Do Good.](blog/cookie-5k-june-10-eat-cookies-wear-capes-do-good.md) — *blank*
 - [Cookie 5k June 10: Eat Cookies, Wear Capes, Do Good.](blog/cookie-5k-june-10-eat-cookies-wear-capes-do-good9429889.md)
 - [COVID-19 - Communities Unite to Help](blog/covid-19-communities-unite-to-help.md)
 - [Declutter Checklist](blog/declutter-checklist.md)
@@ -153,9 +153,9 @@ Pages marked _blank_ have no text on the live site.
 ### store (7)
 
 - [Search Registry of Needs](store/categories/featured-products.md)
-- [Items You Can Donate](store/categories/items-you-can-donate.md) — _blank_
+- [Items You Can Donate](store/categories/items-you-can-donate.md) — *blank*
 - [Donate Good Stuff Eco Fair - Nonprofit booth space (No Tent)](store/products/donate-good-stuff-eco-fair-nonprofit-booth-space-no-tent.md)
-- [Donate Good Stuff Eco Fair - Nonprofit booth space _With Tent_](store/products/donate-good-stuff-eco-fair-nonprofit-booth-space-with-tent.md)
+- [Donate Good Stuff Eco Fair - Nonprofit booth space *With Tent*](store/products/donate-good-stuff-eco-fair-nonprofit-booth-space-with-tent.md)
 - [Donate Good Stuff Eco Fair - Nonprofit Booth (with Tent)](store/products/donate-good-stuff-eco-fair-nonprofit-booth-with-tent.md)
 - [Winter Coats for kids](store/products/winter-coats-for-kids.md)
 - [Women's coats for survivors of sex trafficking](store/products/women-s-coats-for-survivors-of-sex-trafficking.md)
@@ -183,84 +183,84 @@ Pages marked _blank_ have no text on the live site.
 - [Eco Fair Powered by Donate Good Stuff](unlisted/2022-eco-fair-powered-by-donate-good-stuff.md)
 - [Add Donation Requests](unlisted/add-donation-requests.md)
 - [add-donation](unlisted/add-donation.md)
-- [Annual Events](unlisted/annual-events.md) — _blank_
+- [Annual Events](unlisted/annual-events.md) — *blank*
 - [Annual Reports](unlisted/annual-reports.md)
-- [DONATE GOOD STUFF - Art and Culture](unlisted/art-and-culture.md) — _blank_
+- [DONATE GOOD STUFF - Art and Culture](unlisted/art-and-culture.md) — *blank*
 - [Beer and Books Fundraiser](unlisted/beer-and-books-fundraiser.md)
-- [Children and Youth](unlisted/children-and-youth.md) — _blank_
-- [City Clean Up events](unlisted/city-clean-up-events.md) — _blank_
+- [Children and Youth](unlisted/children-and-youth.md) — *blank*
+- [City Clean Up events](unlisted/city-clean-up-events.md) — *blank*
 - [Donation Event](unlisted/community-clean-up---st-paul.md)
 - [Contact](unlisted/contact.md)
 - [Cookie Fun 5k - 2016](unlisted/cookie-fun-5k---2016.md)
 - [Hero Search Cookie 5K 2017](unlisted/cookie-fun-5k---2017.md)
 - [Donate Masks Near me for COVID-19 in Minnesota and US](unlisted/covid-19-crisis-how-you-can-help.md)
 - [Make Masks for COVID-19 near me](unlisted/covid-19-make-masks-and-supplies.md)
-- [Current Events](unlisted/current-events.md) — _blank_
+- [Current Events](unlisted/current-events.md) — *blank*
 - [Donate Food & Warm Clothes - Twin Cities](unlisted/donate-food--warm-clothes---twin-cities.md)
-- [Donation Collection Events](unlisted/donation-collection-events.md) — _blank_
+- [Donation Collection Events](unlisted/donation-collection-events.md) — *blank*
 - [Donations for Homeless Youth 2016](unlisted/donations-for-homeless-youth-2016.md)
 - [Donations for Homeless Youth](unlisted/donations-for-homeless-youth.md)
 - [Eco Fair 2023 - Powered by Donate Good Stuff](unlisted/eco-fair-2023---powered-by-donate-good-stuff.md)
-- [Eco Fair 5K 2022 Race Results Page](unlisted/eco-fair-5k-2022-race-results-page.md) — _blank_
+- [Eco Fair 5K 2022 Race Results Page](unlisted/eco-fair-5k-2022-race-results-page.md) — *blank*
 - [Eco Fair 5K 2022 Volunteer Page](unlisted/eco-fair-5k-2022-volunteer-page.md)
-- [DONATE GOOD STUFF - Economic Independence](unlisted/economic-independence.md) — _blank_
-- [DONATE GOOD STUFF - Education](unlisted/education.md) — _blank_
-- [Elderly](unlisted/elderly.md) — _blank_
-- [Emergency Aid](unlisted/emergency-aid.md) — _blank_
-- [DONATE GOOD STUFF - Environment](unlisted/environment.md) — _blank_
+- [DONATE GOOD STUFF - Economic Independence](unlisted/economic-independence.md) — *blank*
+- [DONATE GOOD STUFF - Education](unlisted/education.md) — *blank*
+- [Elderly](unlisted/elderly.md) — *blank*
+- [Emergency Aid](unlisted/emergency-aid.md) — *blank*
+- [DONATE GOOD STUFF - Environment](unlisted/environment.md) — *blank*
 - [Featured Causes](unlisted/featured-causes.md)
 - [Founder](unlisted/founder.md)
 - [Get Alerts](unlisted/get-alerts.md)
-- [DONATE GOOD STUFF - Health and Medical](unlisted/health-and-medical.md) — _blank_
+- [DONATE GOOD STUFF - Health and Medical](unlisted/health-and-medical.md) — *blank*
 - [How to Donate Good Stuff](unlisted/how-to-donate-good-stuff.md)
-- [Human Rights](unlisted/human-rights.md) — _blank_
+- [Human Rights](unlisted/human-rights.md) — *blank*
 - [Infants and Children](unlisted/infants-and-children.md)
-- [International](unlisted/international.md) — _blank_
-- [LGBT](unlisted/lgbt.md) — _blank_
+- [International](unlisted/international.md) — *blank*
+- [LGBT](unlisted/lgbt.md) — *blank*
 - [Manage Listings](unlisted/manage-listings.md)
 - [Manage Profile](unlisted/manage-profile.md)
 - [Member Login](unlisted/member-login.md)
 - [Member Registration](unlisted/member-registration.md)
 - [COVID-19 Donation Sites - MN](unlisted/mn-medical-donations-map.md)
 - [My Donation History](unlisted/my-donation-history.md)
-- [My Donations](unlisted/my-donations.md) — _blank_
+- [My Donations](unlisted/my-donations.md) — *blank*
 - [My Pending Donations](unlisted/my-pending-donations.md)
 - [Nominate a Charity](unlisted/nominate-a-charity.md)
 - [Ongoing Volunteer Opportunities](unlisted/ongoing-volunteer-opportunities.md)
 - [Board of Directors](unlisted/our-board.md)
 - [Current Events](unlisted/partnership-with-mn-rollergirls.md)
 - [Past Board Members](unlisted/past-board-members.md)
-- [Past Events](unlisted/past-events.md) — _blank_
+- [Past Events](unlisted/past-events.md) — *blank*
 - [Personal Care Items](unlisted/personal-care-items.md)
-- [Poverty](unlisted/poverty.md) — _blank_
+- [Poverty](unlisted/poverty.md) — *blank*
 - [Donate Good Stuff in the News](unlisted/press.md)
 - [Cookie 5k Photos](unlisted/race-photos-2016.md)
 - [register-add-donation](unlisted/register-add-donation.md)
 - [register-autologin](unlisted/register-autologin.md)
-- [register-member-popup](unlisted/register-member-popup.md) — _blank_
+- [register-member-popup](unlisted/register-member-popup.md) — *blank*
 - [Register Your Organization](unlisted/register-your-organization.md)
 - [result](unlisted/result.md)
-- [Science and Technology](unlisted/science-and-technology.md) — _blank_
+- [Science and Technology](unlisted/science-and-technology.md) — *blank*
 - [DONATE GOOD STUFF - Search Results](unlisted/search.md)
-- [Take Action](unlisted/take-action.md) — _blank_
-- [Take Action](unlisted/take-action1.md) — _blank_
-- [Take Action](unlisted/take-action10.md) — _blank_
+- [Take Action](unlisted/take-action.md) — *blank*
+- [Take Action](unlisted/take-action1.md) — *blank*
+- [Take Action](unlisted/take-action10.md) — *blank*
 - [Take Action](unlisted/take-action11.md)
-- [Take Action](unlisted/take-action12.md) — _blank_
-- [Take Action](unlisted/take-action13.md) — _blank_
-- [Take Action](unlisted/take-action14.md) — _blank_
-- [Take Action](unlisted/take-action15.md) — _blank_
+- [Take Action](unlisted/take-action12.md) — *blank*
+- [Take Action](unlisted/take-action13.md) — *blank*
+- [Take Action](unlisted/take-action14.md) — *blank*
+- [Take Action](unlisted/take-action15.md) — *blank*
 - [Take Action](unlisted/take-action16.md)
-- [Take Action](unlisted/take-action2.md) — _blank_
-- [Take Action](unlisted/take-action3.md) — _blank_
+- [Take Action](unlisted/take-action2.md) — *blank*
+- [Take Action](unlisted/take-action3.md) — *blank*
 - [Take Action](unlisted/take-action4.md)
-- [Take Action](unlisted/take-action5.md) — _blank_
-- [Take Action](unlisted/take-action6.md) — _blank_
-- [Take Action](unlisted/take-action7.md) — _blank_
-- [Take Action](unlisted/take-action8.md) — _blank_
-- [Take Action](unlisted/take-action9.md) — _blank_
+- [Take Action](unlisted/take-action5.md) — *blank*
+- [Take Action](unlisted/take-action6.md) — *blank*
+- [Take Action](unlisted/take-action7.md) — *blank*
+- [Take Action](unlisted/take-action8.md) — *blank*
+- [Take Action](unlisted/take-action9.md) — *blank*
 - [Trafficking Community Discussion](unlisted/trafficking-community-discussion.md)
-- [Violence and Abuse](unlisted/violence-and-abuse.md) — _blank_
+- [Violence and Abuse](unlisted/violence-and-abuse.md) — *blank*
 - [Volunteer Event Calendar](unlisted/volunteer-event-calendar.md)
 - [Volunteer Login](unlisted/volunteer-login.md)
 - [What we do](unlisted/what-we-do.md)

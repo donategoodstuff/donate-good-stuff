@@ -1,21 +1,21 @@
 ---
-title: 'Declutter & Simplify: Get Started with these 2 Free Tools'
-source_url: 'https://www.donategoodstuff.org/blog/best-free-declutter-checklist-for-finding-treasures-you-can-donate'
-nav: 'not in main menu'
-sitemap_lastmod: '2024-01-16T11:12:36-08:00'
-post_date: '1/16/2024'
-scraped: '2026-12-20'
+title: "Declutter & Simplify: Get Started with these 2 Free Tools"
+source_url: "https://www.donategoodstuff.org/blog/best-free-declutter-checklist-for-finding-treasures-you-can-donate"
+nav: "not in main menu"
+sitemap_lastmod: "2024-01-16T11:12:36-08:00"
+post_date: "1/16/2024"
+scraped: "2026-12-20"
 ---
 
 # Declutter & Simplify: Get Started with these 2 Free Tools
 
 TAKE THIS QUIZ:
 
-1. Did you have a New Year's resolution to simplify?
-2. Are you looking for a good project to keep you warm and active inside during the cold weather?
-3. Do you have stuff you no longer need that it's cluttering your space?
-4. Do you have good items you know could be put to good use?
-5. Do you want to help your community and help save the environment?
+1) Did you have a New Year's resolution to simplify?
+2) Are you looking for a good project to keep you warm and active inside during the cold weather?
+3) Do you have  stuff you no longer need that it's cluttering your space?
+4) Do you have good items you know could be put to good use?
+5) Do you want to help your community and help save the environment?
 
 If you said YES to one or more of these questions, we have good news. You only need two simple things to get started:
 

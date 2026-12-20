@@ -1,10 +1,10 @@
 ---
-title: 'Hero Spotlight: Mano a Mano'
-source_url: 'https://www.donategoodstuff.org/blog/hero-spotlight-mano-a-mano'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T13:53:08-08:00'
-post_date: '2/4/2017'
-scraped: '2026-12-20'
+title: "Hero Spotlight: Mano a Mano"
+source_url: "https://www.donategoodstuff.org/blog/hero-spotlight-mano-a-mano"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T13:53:08-08:00"
+post_date: "2/4/2017"
+scraped: "2026-12-20"
 ---
 
 # Hero Spotlight: Mano a Mano

@@ -1,9 +1,9 @@
 ---
-title: 'Ongoing Volunteer Opportunities'
-source_url: 'https://www.donategoodstuff.org/ongoing-volunteer-opportunities.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Ongoing Volunteer Opportunities"
+source_url: "https://www.donategoodstuff.org/ongoing-volunteer-opportunities.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Ongoing Volunteer Opportunities
@@ -15,7 +15,7 @@ scraped: '2026-12-20'
 - **Outreach & Register Nonprofits That Need Donations**
 - **Blog Article - Research & Writing**
 - **Grant Research & Application (Experienced)**
-- **Event Volunteers (N\****OTE:** One-Time / Event volunteers - sign up from the [event calendar](https://www.donategoodstuff.org/volunteer-calendar.html))
+- **Event Volunteers (N****OTE:** One-Time / Event volunteers - sign up from the [event calendar](https://www.donategoodstuff.org/volunteer-calendar.html))
 
 What to expect:
 

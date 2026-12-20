@@ -1,10 +1,10 @@
 ---
-title: 'Be my (Pocket Pet) Valentine?'
-source_url: 'https://www.donategoodstuff.org/blog/be-my-pocket-pet-valentine'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T13:56:20-08:00'
-post_date: '2/14/2017'
-scraped: '2026-12-20'
+title: "Be my (Pocket Pet) Valentine?"
+source_url: "https://www.donategoodstuff.org/blog/be-my-pocket-pet-valentine"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T13:56:20-08:00"
+post_date: "2/14/2017"
+scraped: "2026-12-20"
 ---
 
 # Be my (Pocket Pet) Valentine?

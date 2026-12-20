@@ -1,10 +1,10 @@
 ---
-title: 'January 5, 2015'
-source_url: 'https://www.donategoodstuff.org/blog/how-to-give-3100-without-spending-a-dime'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T13:47:12-08:00'
-post_date: '1/5/2016'
-scraped: '2026-12-20'
+title: "January 5, 2015"
+source_url: "https://www.donategoodstuff.org/blog/how-to-give-3100-without-spending-a-dime"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T13:47:12-08:00"
+post_date: "1/5/2016"
+scraped: "2026-12-20"
 ---
 
 # January 5, 2015

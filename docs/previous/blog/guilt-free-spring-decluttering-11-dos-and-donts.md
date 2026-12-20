@@ -1,17 +1,17 @@
 ---
 title: "Guilt-Free Spring Decluttering: 11 Do's and Don'ts"
-source_url: 'https://www.donategoodstuff.org/blog/guilt-free-spring-decluttering-11-dos-and-donts'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-03-03T20:07:59-08:00'
-post_date: '4/28/2018'
-scraped: '2026-12-20'
+source_url: "https://www.donategoodstuff.org/blog/guilt-free-spring-decluttering-11-dos-and-donts"
+nav: "not in main menu"
+sitemap_lastmod: "2022-03-03T20:07:59-08:00"
+post_date: "4/28/2018"
+scraped: "2026-12-20"
 ---
 
 # Guilt-Free Spring Decluttering: 11 Do's and Don'ts
 
 **DON'T**
 
-Don't panic and do nothing: Although it can be a natural reaction to piles and heaps of stuff, if you don't take action, you risk the real likelihood that someone who cares less than you do will eventually dispose of those things..
+Don't panic and do nothing: Although it can be a natural reaction to piles and heaps of stuff, if you don't take action,  you risk the real likelihood that someone who cares less than you do will eventually dispose of those things..
 
 Don't pay for storage: Nearly 1 in 10 US households pays for off-site storage at the average cost of over $1000/year or more*. Is there something more fun or rewarding that you could do with that cash? If you can live easily with what you have in your home, sell or donate what you don't have room for.
 

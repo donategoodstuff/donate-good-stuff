@@ -1,9 +1,9 @@
 ---
-title: 'Register Your Organization'
-source_url: 'https://www.donategoodstuff.org/register-your-organization.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Register Your Organization"
+source_url: "https://www.donategoodstuff.org/register-your-organization.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Register Your Organization
@@ -18,7 +18,6 @@ Everyday heroes bring things to you - That frees you up to focus on the importan
 > This app requires cookies to be enabled. Please enable them in your browser. See how.
 >
 > **Form fields:**
->
 > - Name of Organization * (text)
 > - Non Profit Tax ID (EIN) * (text)
 > - Organization Mission (one sentence) * (text)

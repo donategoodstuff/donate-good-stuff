@@ -1,9 +1,9 @@
 ---
-title: 'Eco Fair 2023 - Powered by Donate Good Stuff'
-source_url: 'https://www.donategoodstuff.org/eco-fair-2023---powered-by-donate-good-stuff.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Eco Fair 2023 - Powered by Donate Good Stuff"
+source_url: "https://www.donategoodstuff.org/eco-fair-2023---powered-by-donate-good-stuff.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Eco Fair 2023 - Powered by Donate Good Stuff
@@ -19,7 +19,7 @@ Experience sustainable living with creative & interactive exhibits, and activiti
 
 FUN ACTIVITIES & LEARNING FOR ALL AGES!
 
-## ** WEAR GREEN ** show your love for our planet
+## **  WEAR GREEN  ** show your love for our planet
 
 **NEW! DONATION STATIONS:
 Bring your....**.
@@ -98,7 +98,7 @@ The 2023 Eco Fair is made possible by our generous sponsors and community partne
 
 ## Platinum
 
-## Gold
+##  Gold
 
 ## Silver
 
@@ -113,9 +113,8 @@ Your donation, in any amount, helps keep this a free community event.
 [Donate](https://app.simplyk.io/en/donation-form/d1f8f2ef-4ea7-4ab3-a1ab-47edd30e09b0)
 
 ***OUR ZERO WASTE COMMITMENT:**
-
-- Accessible from public transportation
-- Reused/Reusable/Up-cycled race equipment, signs, and set up
-- Limiting handout waste: Providing electronic information where possible, or using recycled and recyclable
-- Providing Compost and Recycling stations and ambassadors
-- Offering creative experiences rather than cheap giveaways that end up in the landfill
+ - Accessible from public transportation
+ - Reused/Reusable/Up-cycled race equipment, signs, and set up
+ - Limiting handout waste: Providing electronic information where possible, or using recycled and recyclable
+ - Providing Compost and Recycling stations and ambassadors
+ - Offering creative experiences rather than cheap giveaways that end up in the landfill

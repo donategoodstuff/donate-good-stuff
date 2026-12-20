@@ -1,10 +1,10 @@
 ---
-title: 'Where Can I Donate Medical Supplies?'
-source_url: 'https://www.donategoodstuff.org/blog/where-can-i-donate-medical-supplies'
-nav: 'not in main menu'
-sitemap_lastmod: '2024-06-28T10:29:19-07:00'
-post_date: '6/28/2024'
-scraped: '2026-12-20'
+title: "Where Can I Donate Medical Supplies?"
+source_url: "https://www.donategoodstuff.org/blog/where-can-i-donate-medical-supplies"
+nav: "not in main menu"
+sitemap_lastmod: "2024-06-28T10:29:19-07:00"
+post_date: "6/28/2024"
+scraped: "2026-12-20"
 ---
 
 # Where Can I Donate Medical Supplies?
@@ -44,7 +44,7 @@ You should always double check the condition, packaging seals, age and expiratio
 Some medical supplies should not be donated because of the risk of injury or contamination. These require special care in disposal which may vary from city to city and state to state.
 
 'Sharps': Needles and Syringes:
-These should never be thrown directly into the trash and are often required to be disposed of at hazardous waste or other special collection sites. They should always be placed in a rigid plastic container (like a laundry detergent bottle) with a lid. You can check with your trash hauler, city, or county. [Safe Needle Disposal](https://safeneedledisposal.org/) has information for each state.
+These should never be thrown directly into the trash and are often required to be disposed of at hazardous waste or other special collection sites. They should always be placed in a rigid plastic container (like a laundry detergent bottle) with a lid. You can check with your trash hauler, city, or county.  [Safe Needle Disposal](https://safeneedledisposal.org/) has information for each state.
 
 **Medications:**
 Prescription medications cannot generally be donated if they are opened, expired or close to expiring, or controlled (i.e. opioids, etc). They require special disposal, as well. They should not be thrown directly into the trash and are often required to be disposed of at hazardous waste or other special collection sites. Check with your local board of pharmacy for proper disposal.
@@ -113,7 +113,7 @@ Here are possible places to check:
 - Childcare centers
 - Schools, colleges and universities
 
-You can also reach out directly to neighbors who may be in need through social media platforms like
+You can also reach out directly to neighbors who may be in need through  social  media platforms like
 
 - [Freecycle](https://www.freecycle.org/)
 - [Nextdoor](https://nextdoor.com/)
@@ -171,7 +171,7 @@ The process may be different for each. Some ask you to fill out a form, and then
 
 A few of the organizations above can take repairable equipment, depending on what it is and what kind of repair is needed. For items that are too damaged or there is no donation option, you can still dispose of them in a way that preserves as much as possible through recycling.
 
-Medical Equipment: Items that are primarily metal can be recycled at a scrap metal recycling facility. Motorized equipment should have batteries removed first to be disposed of at a hazardous waste facility. As a last resort, you can contact a junk removal company if you are unable to donate items. It is usually in their best interest to recycle as much as they can.
+Medical Equipment:  Items that are primarily metal can be recycled at a scrap metal recycling facility. Motorized equipment should have batteries removed first to be disposed of at a hazardous waste facility. As a last resort, you can contact a junk removal company if you are unable to donate items. It is usually in their best interest to recycle as much as they can.
 
 ## **Are Donations Tax Deductible?**
 

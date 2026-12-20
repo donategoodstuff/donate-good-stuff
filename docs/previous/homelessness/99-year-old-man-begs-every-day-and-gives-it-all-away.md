@@ -1,10 +1,10 @@
 ---
-title: '99-Year-Old Man Begs Every Day And Gives It All Away'
-source_url: 'https://www.donategoodstuff.org/homelessness/99-year-old-man-begs-every-day-and-gives-it-all-away'
-nav: 'not in main menu'
-sitemap_lastmod: '2014-03-01T14:55:42-08:00'
-post_date: '3/1/2014'
-scraped: '2026-12-20'
+title: "99-Year-Old Man Begs Every Day And Gives It All Away"
+source_url: "https://www.donategoodstuff.org/homelessness/99-year-old-man-begs-every-day-and-gives-it-all-away"
+nav: "not in main menu"
+sitemap_lastmod: "2014-03-01T14:55:42-08:00"
+post_date: "3/1/2014"
+scraped: "2026-12-20"
 ---
 
 # 99-Year-Old Man Begs Every Day And Gives It All Away

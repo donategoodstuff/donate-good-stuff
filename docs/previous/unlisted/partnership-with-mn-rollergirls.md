@@ -1,9 +1,9 @@
 ---
-title: 'Current Events'
-source_url: 'https://www.donategoodstuff.org/partnership-with-mn-rollergirls.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Current Events"
+source_url: "https://www.donategoodstuff.org/partnership-with-mn-rollergirls.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Current Events
@@ -34,7 +34,7 @@ Featured and Door Charity: [Hero Search](http://www.herosearch.org) and [Shoe Aw
 $50 Raised
 
 **Saturday, Dec 9, 2017**
-Featured and Door Charity: [Shoe Away Hunger](http://www.goodinthehood.org/Our-Programs/Shoe-Away-Hunger) and [Midwest Social Services](https://www.mwsservices.org/)
+Featured and Door Charity:  [Shoe Away Hunger](http://www.goodinthehood.org/Our-Programs/Shoe-Away-Hunger) and [Midwest Social Services](https://www.mwsservices.org/)
 $56 Raised
 
 **Saturday, Jan 13, 2018**
@@ -42,30 +42,30 @@ Featured and Door Charity: [Shoe Away Hunger](http://www.goodinthehood.org/Our-P
 Bring Shoes!
 
 **Saturday, Feb 10, 2018**
-Featured and Door Charity: [Shoe Away Hunger](http://www.goodinthehood.org/Our-Programs/Shoe-Away-Hunger) and [Youthlink](http://www.youthlinkmn.org/)
+Featured and Door Charity:  [Shoe Away Hunger](http://www.goodinthehood.org/Our-Programs/Shoe-Away-Hunger) and [Youthlink](http://www.youthlinkmn.org/)
 [](http://specialolympicsminnesota.org/)Bring Shoes!
 
 **Saturday, Mar 3, 2018**
-Featured and Door Charity: [Shoe Away Hunger](http://www.goodinthehood.org/Our-Programs/Shoe-Away-Hunger) and MN Pocket Pet Rescue
+Featured and Door Charity:  [Shoe Away Hunger](http://www.goodinthehood.org/Our-Programs/Shoe-Away-Hunger) and MN Pocket Pet Rescue
 [](http://specialolympicsminnesota.org/)Bring Shoes!
 
 **Saturday, April 7, 2018**
-Featured and Door Charity: [Shoe Away Hunger](http://www.goodinthehood.org/Our-Programs/Shoe-Away-Hunger)
+Featured and Door Charity:  [Shoe Away Hunger](http://www.goodinthehood.org/Our-Programs/Shoe-Away-Hunger)
 [](http://specialolympicsminnesota.org/)Bring Shoes!
 
 **2016-2017 Season**
 [](http://specialolympicsminnesota.org/)
 **Saturday, Mar 4, 2017**
-Featured and Door Charity: [**Camp Gratitude**](http://www.campgratitude.org)
+Featured and Door Charity:  [**Camp Gratitude**](http://www.campgratitude.org)
 
 **Saturday, Feb 4, 2017**
-Featured and Door Charity: **[Stomp Out Suicide](http://www.stompoutsuicide.org)**
+Featured and Door Charity:  **[Stomp Out Suicide](http://www.stompoutsuicide.org)**
 
 **Saturday, Jan 21, 2017**
 Featured and Door Charity: **[Open Arms](https://www.openarmsmn.org)**
 [](http://www.campgratitude.org)
 **Saturday, Dec 10, 2016**
-Featured and Door Charity: **[Special Olympics Minnesota](http://specialolympicsminnesota.org/)**
+Featured and Door Charity:  **[Special Olympics Minnesota](http://specialolympicsminnesota.org/)**
 $80 Raised!
 
 **Saturday, Nov 12, 2016**
@@ -87,6 +87,6 @@ Featured and Door Charity:**Best Friends Animal Society**
 $150 raised!
 
 **Saturday, Jan 23, 2016**
-**Featured Charity:** **[Stomp Out Suicide](http://www.stompoutsuicide.org)**
+**Featured Charity:**  **[Stomp Out Suicide](http://www.stompoutsuicide.org)**
 Donations items to Breaking Free
 $135 raised! Plus donated items!

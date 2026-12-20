@@ -1,10 +1,10 @@
 ---
-title: 'Answer the call for Good and Charity (And Cookies!)'
-source_url: 'https://www.donategoodstuff.org/blog/answer-the-call-for-good-and-charity-and-cookies'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-03-03T20:03:19-08:00'
-post_date: '6/8/2017'
-scraped: '2026-12-20'
+title: "Answer the call for Good and Charity (And Cookies!)"
+source_url: "https://www.donategoodstuff.org/blog/answer-the-call-for-good-and-charity-and-cookies"
+nav: "not in main menu"
+sitemap_lastmod: "2022-03-03T20:03:19-08:00"
+post_date: "6/8/2017"
+scraped: "2026-12-20"
 ---
 
 # Answer the call for Good and Charity (And Cookies!)

@@ -1,10 +1,10 @@
 ---
 title: "Not 'Enough' Stuff to Donate? Make it Social!"
-source_url: 'https://www.donategoodstuff.org/blog/not-enough-stuff-to-donate-make-it-social'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-03-03T19:59:01-08:00'
-post_date: '1/20/2020'
-scraped: '2026-12-20'
+source_url: "https://www.donategoodstuff.org/blog/not-enough-stuff-to-donate-make-it-social"
+nav: "not in main menu"
+sitemap_lastmod: "2022-03-03T19:59:01-08:00"
+post_date: "1/20/2020"
+scraped: "2026-12-20"
 ---
 
 # Not 'Enough' Stuff to Donate? Make it Social!
@@ -17,7 +17,7 @@ A friend recently posted this on Facebook and I was inspired! I've often had jus
 
 **Step 3)** Once collected, deliver to the organization/s and report back to the group.
 
-Maybe you'll find it so rewarding, you'll decide to make it an annual event, or do it several times a year! We'd love to hear from any of you who have done something like this -- Comment below and share your pics!
+Maybe you'll find it so rewarding, you'll decide to make it an annual event, or do it several times a year! We'd love to hear from any of you who have done something like this --  Comment below and share your pics!
 
 If you are interested in doing a bra collection specifically, check out these ideas:
 

@@ -1,10 +1,10 @@
 ---
-title: 'The Great Cookie Dunk Debate!'
-source_url: 'https://www.donategoodstuff.org/blog/the-great-cookie-dunk-debate'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T13:44:09-08:00'
-post_date: '5/12/2017'
-scraped: '2026-12-20'
+title: "The Great Cookie Dunk Debate!"
+source_url: "https://www.donategoodstuff.org/blog/the-great-cookie-dunk-debate"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T13:44:09-08:00"
+post_date: "5/12/2017"
+scraped: "2026-12-20"
 ---
 
 # The Great Cookie Dunk Debate!

@@ -1,10 +1,10 @@
 ---
-title: 'How to Play Santa'
-source_url: 'https://www.donategoodstuff.org/blog/play-santa'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-03-03T20:03:59-08:00'
-post_date: '11/28/2017'
-scraped: '2026-12-20'
+title: "How to Play Santa"
+source_url: "https://www.donategoodstuff.org/blog/play-santa"
+nav: "not in main menu"
+sitemap_lastmod: "2022-03-03T20:03:59-08:00"
+post_date: "11/28/2017"
+scraped: "2026-12-20"
 ---
 
 # How to Play Santa

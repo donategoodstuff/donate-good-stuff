@@ -1,9 +1,9 @@
 ---
-title: 'Hero Search Cookie 5K 2020'
-source_url: 'https://www.donategoodstuff.org/2020-donate-good-stuff-cookie-5k.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Hero Search Cookie 5K 2020"
+source_url: "https://www.donategoodstuff.org/2020-donate-good-stuff-cookie-5k.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Hero Search Cookie 5K 2020
@@ -19,7 +19,7 @@ Join the [Facebook Event!](https://www.facebook.com/events/3091416357591347/)
 **Date/Time:**June 17 - June 30th
 **Self-time due:** by 11:59pm CST on June 30th
 
-**Prizes:** Top finishers win 6-months of Cookie Cart cookies.
+**Prizes:**  Top finishers win 6-months of Cookie Cart cookies.
 Prize drawings throughout the day. Entered by submitting your finish time and photos.
 
 [More information about the race HERE](https://www.donategoodstuff.org/blog/the-race-is-on)

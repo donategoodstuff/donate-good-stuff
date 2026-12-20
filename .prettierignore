@@ -1,6 +1,7 @@
 package-lock.json
 pnpm-lock.yaml
-yarn.lockdocs/previous/
+yarn.lock
+docs/previous/
 src/generated/
 src/routeTree.gen.ts
 .output/

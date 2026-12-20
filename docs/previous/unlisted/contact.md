@@ -1,9 +1,9 @@
 ---
-title: 'Contact'
-source_url: 'https://www.donategoodstuff.org/contact.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Contact"
+source_url: "https://www.donategoodstuff.org/contact.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Contact
@@ -16,9 +16,9 @@ If you still have questions, just give us a shout.
 
 **Q & A**
 
-**Does Donate Good Stuff accept donation items?** No. Donate Good Stuff does not physically collect donations. Use our [SEARCH](https://www.donategoodstuff.org/search.html) to find nonprofits that collect items in your area. There, you will find hundreds of organizations and all the information you need with one click including distance from you, address, drop-off hours (or if they offer pick up), types of donations they accept, what they do with donations, and contact info.
+**Does Donate Good Stuff accept donation items?** No. Donate Good Stuff does not physically collect donations. Use our [SEARCH](https://www.donategoodstuff.org/search.html) to find nonprofits that collect items in your area. There, you will find hundreds of organizations and all the information you need with one click including distance from you, address, drop-off hours (or if they offer pick up), types of donations they accept,  what they do with donations, and contact info.
 
-**What if I can't find an organization that wants my donation?** You can find in-depth articles about [how and where to donate](https://www.donategoodstuff.org/blog/category/where-and-how-to-donate-stuff) specific items on our [Blog](https://www.donategoodstuff.org/blog/category/where-and-how-to-donate-stuff). There are also many great community resources for giving things away including the [Buy Nothing Project](https://buynothingproject.org/), [Facebook Marketplace](https://www.facebook.com/), [Freecycle](https://www.freecycle.org/), [Nextdoor](https://nextdoor.com/), or [Craigslist](https://www.craigslist.org/about/sites). Keep in mind, generally, organizations do not want items that are broken, stained, need any mending or repair, or that may have smells from sitting in a basement, attic or garage, or have been exposed to pet fur - This is where the above links may be helpful. You can also try searching for creative upcycling ideas.
+**What if I can't find an organization that wants my donation?**  You can find in-depth articles about [how and where to donate](https://www.donategoodstuff.org/blog/category/where-and-how-to-donate-stuff) specific items on our [Blog](https://www.donategoodstuff.org/blog/category/where-and-how-to-donate-stuff). There are also many great community resources for giving things away including the [Buy Nothing Project](https://buynothingproject.org/), [Facebook Marketplace](https://www.facebook.com/), [Freecycle](https://www.freecycle.org/), [Nextdoor](https://nextdoor.com/), or [Craigslist](https://www.craigslist.org/about/sites).  Keep in mind, generally, organizations do not want items that are broken, stained, need any mending or repair, or that may have smells from sitting in a basement, attic or garage, or have been exposed to pet fur - This is where the above links may be helpful. You can also try searching for creative upcycling ideas.
 
 PS.... We are always looking to add organizations that need donations, and we continue to grow into new cities across the US. Some items are more challenging. Please let us know of organizations that are not yet listed - It will help us provide an even better search in the future!
 

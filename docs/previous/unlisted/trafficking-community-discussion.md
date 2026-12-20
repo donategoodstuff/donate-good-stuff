@@ -1,9 +1,9 @@
 ---
-title: 'Trafficking Community Discussion'
-source_url: 'https://www.donategoodstuff.org/trafficking-community-discussion.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Trafficking Community Discussion"
+source_url: "https://www.donategoodstuff.org/trafficking-community-discussion.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Trafficking Community Discussion
@@ -17,7 +17,7 @@ Individual community members are invited to give input as part of the larger Min
 **Date:** July 18, 2015
 **Time:** 1:30 to 3:00
 **Location:** Roseville Library, Community Program room
-2180 North Hamline Ave. Roseville, MN 55113
+2180 North Hamline Ave. Roseville, MN  55113
 See map: [Google Maps](http://maps.google.com/?q=45.007108+-93.155849+%282180+North+Hamline+Ave%2C+Roseville%2C+MN%2C+55113%2C+us%29)
 
 **﻿﻿FREE AND OPEN TO THE PUBLIC﻿﻿**
@@ -27,7 +27,7 @@ Registration not required, but appreciated
 
 [Online Database](http://www.caspio.com) by Caspio
 
-[Click here](http://b5.caspio.com/dp.asp?AppKey=07563000c52fd2865c8f4f02a903) to load this Caspio [Online Database](http://www.caspio.com 'Online Database').
+[Click here](http://b5.caspio.com/dp.asp?AppKey=07563000c52fd2865c8f4f02a903) to load this Caspio [Online Database](http://www.caspio.com "Online Database").
 
 ---
 

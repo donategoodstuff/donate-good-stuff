@@ -1,10 +1,10 @@
 ---
-title: '5 Simple Steps for Spring Decluttering That You Can Do Today'
-source_url: 'https://www.donategoodstuff.org/blog/5-simple-steps-for-spring-decluttering-that-you-can-do-today'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-04-22T12:18:01-07:00'
-post_date: '4/23/2022'
-scraped: '2026-12-20'
+title: "5 Simple Steps for Spring Decluttering That You Can Do Today"
+source_url: "https://www.donategoodstuff.org/blog/5-simple-steps-for-spring-decluttering-that-you-can-do-today"
+nav: "not in main menu"
+sitemap_lastmod: "2022-04-22T12:18:01-07:00"
+post_date: "4/23/2022"
+scraped: "2026-12-20"
 ---
 
 # 5 Simple Steps for Spring Decluttering That You Can Do Today

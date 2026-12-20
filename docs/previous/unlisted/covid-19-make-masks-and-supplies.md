@@ -1,9 +1,9 @@
 ---
-title: 'Make Masks for COVID-19 near me'
-source_url: 'https://www.donategoodstuff.org/covid-19-make-masks-and-supplies.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Make Masks for COVID-19 near me"
+source_url: "https://www.donategoodstuff.org/covid-19-make-masks-and-supplies.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Make Masks for COVID-19 near me
@@ -51,8 +51,8 @@ Before making or delivering, ask yourself the following questions:
 1. Have you been in contact with anyone suspected or confirmed to have COVID-19 in the past 14 days?
 2. Do you have fever, cough or shortness of breath?
 
-**IF NO** to both - proceed.
-**If YES** to either, please wait and find other ways to help.
+**IF NO** to both -  proceed.
+**If  YES** to either, please wait and find other ways to help.
 If you are experiencing cough, fever, shortness of breath, and suspect COVID-19, call your provider for a risk assessment.
 
 ## RESOURCES

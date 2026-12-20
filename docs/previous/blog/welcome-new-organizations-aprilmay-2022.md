@@ -1,10 +1,10 @@
 ---
-title: 'Welcome New Organizations! - April/May 2022'
-source_url: 'https://www.donategoodstuff.org/blog/welcome-new-organizations-aprilmay-2022'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-05-18T12:42:47-07:00'
-post_date: '5/18/2022'
-scraped: '2026-12-20'
+title: "Welcome New Organizations! - April/May 2022"
+source_url: "https://www.donategoodstuff.org/blog/welcome-new-organizations-aprilmay-2022"
+nav: "not in main menu"
+sitemap_lastmod: "2022-05-18T12:42:47-07:00"
+post_date: "5/18/2022"
+scraped: "2026-12-20"
 ---
 
 # Welcome New Organizations! - April/May 2022

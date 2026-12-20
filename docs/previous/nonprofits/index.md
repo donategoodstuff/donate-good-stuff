@@ -1,9 +1,9 @@
 ---
-title: 'Nonprofit Login'
-source_url: 'https://www.donategoodstuff.org/nonprofits.html'
-nav: 'Nonprofits'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Nonprofit Login"
+source_url: "https://www.donategoodstuff.org/nonprofits.html"
+nav: "Nonprofits"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Nonprofit Login

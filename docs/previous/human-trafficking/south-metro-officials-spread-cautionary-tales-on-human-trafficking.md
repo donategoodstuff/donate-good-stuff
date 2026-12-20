@@ -1,22 +1,22 @@
 ---
-title: 'South-metro officials spread cautionary tales on human trafficking'
-source_url: 'https://www.donategoodstuff.org/human-trafficking/south-metro-officials-spread-cautionary-tales-on-human-trafficking'
-nav: 'not in main menu'
-sitemap_lastmod: '2014-04-29T18:19:11-07:00'
-post_date: '4/29/2014'
-scraped: '2026-12-20'
+title: "South-metro officials spread cautionary tales on human trafficking"
+source_url: "https://www.donategoodstuff.org/human-trafficking/south-metro-officials-spread-cautionary-tales-on-human-trafficking"
+nav: "not in main menu"
+sitemap_lastmod: "2014-04-29T18:19:11-07:00"
+post_date: "4/29/2014"
+scraped: "2026-12-20"
 ---
 
 # South-metro officials spread cautionary tales on human trafficking
 
 **South-metro officials spread cautionary tales on human trafficking**
-Erin Adler, Star Tribune
+ Erin Adler, Star Tribune
 The full Article, with any associated images and links can be viewed [here](http://www.startribune.com/local/south/257203241.html).
 
-A close call in Savage has opened the eyes of Scott County to the reality of sex trafficking, and now the police department and other partners are trying to address the problem through increased communication with the public.
+ A close call in Savage has opened the eyes of Scott County to the reality of sex trafficking, and now the police department and other partners are trying to address the problem through increased communication with the public.
 In mid-February, a young teenage girl in Savage ran away to meet someone she thought was a 15-year-old boy. She had met him over the Internet and he urged her to come to Texas with him. “The person she was communicating with in another state was obviously not a lovesick teenage boy,” said Jim Caauwe, the Savage Police Department’s crime prevention specialist.
 
-By working with the girl’s cellphone provider and various law enforcement agencies, authorities found the girl at a Minneapolis bus station the same day she left, said Rodney Seurer, Savage’s chief of police. Seurer and others now believe the young woman was on her way to being lured into forced prostitution.
+By working with the girl’s cellphone provider and various law enforcement agencies, authorities found the girl at a Minneapolis bus station the same day she left, said Rodney Seurer, Savage’s chief of police.  Seurer and others now believe the young woman was on her way to being lured into forced prostitution.
 
 The girl’s case isn’t unique, but it exemplifies the growing scope of sex trafficking in Minnesota, Caauwe said.
 It’s something people tend to think isn’t happening in Scott County, or in the suburbs generally, said Pat Ciliberto, Scott County Attorney, who mentioned the anecdote at a recent County Board meeting.

@@ -1,10 +1,10 @@
 ---
 title: "Decluttering New Year's Resolution? The 3 Easy Tips You Need"
-source_url: 'https://www.donategoodstuff.org/blog/decluttering-new-years-resolution-3-easy-tips-you-need'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T08:56:18-08:00'
-post_date: '1/7/2021'
-scraped: '2026-12-20'
+source_url: "https://www.donategoodstuff.org/blog/decluttering-new-years-resolution-3-easy-tips-you-need"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T08:56:18-08:00"
+post_date: "1/7/2021"
+scraped: "2026-12-20"
 ---
 
 # Decluttering New Year's Resolution? The 3 Easy Tips You Need
@@ -25,7 +25,7 @@ First, you need a strategy that work for you. Here are two steps you can start r
 
 **STEP 2:**Create a place where you can put things that need sorting between repair, giving, or trash. Set it somewhere you are regularly or are likely to do a passive activity. Hide it next to a couch where you'll be watching TV or under a chair where you'll be sitting with a child while she does homework. Get creative and find what works for you. When you sit down in that space, you are automatically reminded and the items are right there. Many find sorting a very satisfying activity, plus you make progress toward your decluttering routine.
 
-Now, how do you get through all of the stuff in a 'routine' way? Here are a couple of ideas that other people have found helpful depending on their personality:
+ Now, how do you get through all of the stuff in a 'routine' way? Here are a couple of ideas that other people have found helpful depending on their personality:
 
 **If you struggle with routine and scheduling tasks, try this:**
 When clutter frustrates you or makes you bad, deal with a little right away. Can't shut your utensil drawer? Right then and there, quickly identify one or a few things you don't use and plop them in the 'to donate' bin. That way, it doesn't have to derail what you are doing, and you get the satisfaction of removing a frustration in the moment. Yay!
@@ -69,7 +69,7 @@ Reducing excess consumption is critical to keep clutter at bay, and it has a pos
 How can you curb your shopping enthusiasm?
 Keep these questions in mind before you click 'buy now'
 
-- Is it more than I will use? can seem like exciting bargains, but not as fun once things pile up in your closets. It's still cheaper to spend $5 to buy one item than $10 on 2 you don't need.
-- Is it a quality item or 'fast fashion'? Poor quality and temporary styles of clothing and goods quickly become clutter and is a major source of [waste](https://www.centerforecotechnology.org/fast-fashion-textile-waste/).
+- Is it more than I will use?  can seem like exciting bargains, but not as fun once things pile up in your closets. It's still cheaper to spend $5 to buy one item than $10 on 2 you don't need.
+- Is it a quality item or 'fast fashion'?  Poor quality and temporary styles of clothing and goods quickly become clutter and is a major source of [waste](https://www.centerforecotechnology.org/fast-fashion-textile-waste/).
 - Is it kitschy or seasonal? Funny T-shirts and silly socks are popular gifts, but they tend to have a short shelf life and a long waste cycle. Steer toward experiences, or a useful gift based on a personal joke or shared experience
 - Do you expect to use it more than once or twice? If you don't plan to use something until it's worn out or used up, you may want to reconsider the purchase....or spend more time decluttering again next year. Consider borrowing an item from someone else or using a suitable alternative.

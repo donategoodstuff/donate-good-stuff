@@ -1,10 +1,10 @@
 ---
-title: 'How to Declutter Overwhelming Spaces in 3 Easy Steps'
-source_url: 'https://www.donategoodstuff.org/blog/how-to-declutter-overwhelming-spaces-in-3-easy-steps'
-nav: 'not in main menu'
-sitemap_lastmod: '2024-06-28T08:24:55-07:00'
-post_date: '5/6/2024'
-scraped: '2026-12-20'
+title: "How to Declutter Overwhelming Spaces in 3 Easy Steps"
+source_url: "https://www.donategoodstuff.org/blog/how-to-declutter-overwhelming-spaces-in-3-easy-steps"
+nav: "not in main menu"
+sitemap_lastmod: "2024-06-28T08:24:55-07:00"
+post_date: "5/6/2024"
+scraped: "2026-12-20"
 ---
 
 # How to Declutter Overwhelming Spaces in 3 Easy Steps

@@ -1,9 +1,9 @@
 ---
-title: 'Eco Fair - Powered by Donate Good Stuff'
-source_url: 'https://www.donategoodstuff.org/eco-fair---powered-by-donate-good-stuff.html'
-nav: 'Events > Eco Fair - Powered by Donate Good Stuff'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Eco Fair - Powered by Donate Good Stuff"
+source_url: "https://www.donategoodstuff.org/eco-fair---powered-by-donate-good-stuff.html"
+nav: "Events > Eco Fair - Powered by Donate Good Stuff"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Eco Fair - Powered by Donate Good Stuff
@@ -23,13 +23,13 @@ Experience sustainable living with creative & interactive exhibits, and activiti
 **[Minnesota Tool Library](https://www.mnpocketpetrescue.org/)**([For Wish-List, link HERE](https://docs.google.com/document/d/1-smePYeO3Av7EwSzozWZqTNIouAV7mrBieKpFYK4rG0/edit?usp=sharing))
 
 **Build a Birdfeeder!**
-from upcycled wood
+ from upcycled wood
 **[Elpis Enterprises](https://elpisenterprises.org/who-we-are/)**
 
 ---
 
 **Native Seed Make & Take
-[MNSEED Project](https://mnseedproject.org/)**
+ [MNSEED Project](https://mnseedproject.org/)**
 
 **Bring Writing Utensils!**
 -pens, markers, crayons, pencils- Sort & rehab for a good cause!
@@ -38,10 +38,9 @@ from upcycled wood
 
 **Ask a Master Gardener**Get all your questions answered!
 
-## **Free Mini Eco Classes!** [With Ramy Salim of Sunny Day Earth Solutions](https://www.sunnydaymn.org/)
+##  **Free Mini Eco Classes!** [With Ramy Salim of Sunny Day Earth Solutions](https://www.sunnydaymn.org/)
 
 **Green or Not, Save the planet 101
-
 - Ask the Eco-Expert**
 
 **Make Your Own Play-Dough
@@ -63,7 +62,7 @@ Land care
 Reduce your carbon footprint
 And More!..
 
-## Arrive Sustainably..... and FREE!
+## Arrive Sustainably.....  and FREE!
 
 [Get Free Pass](https://www.surveymonkey.com/r/2024EcoFairJune15)
 
@@ -80,7 +79,7 @@ The Eco Fair is made possible by our generous sponsors and community partners:
 
 ## Platinum
 
-## Gold
+##  Gold
 
 ## Silver
 
@@ -120,13 +119,12 @@ Join the team!
 
 Volunteer roles available before & during the event. [Contact Us](mailto:Jennifervl@donategoodstuff.org).
 
-** WEAR GREEN **
+**  WEAR GREEN  **
 show your love for our planet
 
 ***OUR ZERO WASTE COMMITMENT:**
-
-- Accessible from public transportation
-- Reused/Reusable/Up-cycled race equipment, signs, and set up
-- Limiting handout waste: Providing electronic information where possible, or using recycled and recyclable
-- Providing Compost and Recycling stations and ambassadors
-- Offering creative experiences rather than cheap giveaways that end up in the landfill
+ - Accessible from public transportation
+ - Reused/Reusable/Up-cycled race equipment, signs, and set up
+ - Limiting handout waste: Providing electronic information where possible, or using recycled and recyclable
+ - Providing Compost and Recycling stations and ambassadors
+ - Offering creative experiences rather than cheap giveaways that end up in the landfill

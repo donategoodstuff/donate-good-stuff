@@ -1,10 +1,10 @@
 ---
 title: "9\u00a0Amazingly\u00a0Simple\u00a0Items\u00a0You\u00a0Never Thought\u00a0To\u00a0Donate"
-source_url: 'https://www.donategoodstuff.org/blog/9-amazingly-simple-items-you-never-thought-to-donate'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-11-01T08:36:40-07:00'
-post_date: '11/1/2022'
-scraped: '2026-12-20'
+source_url: "https://www.donategoodstuff.org/blog/9-amazingly-simple-items-you-never-thought-to-donate"
+nav: "not in main menu"
+sitemap_lastmod: "2022-11-01T08:36:40-07:00"
+post_date: "11/1/2022"
+scraped: "2026-12-20"
 ---
 
 # 9 Amazingly Simple Items You Never Thought To Donate
@@ -32,11 +32,11 @@ When your car is no longer serving your needs don't just get send it to the junk
 ## #5 Bedding and Sheets
 
 Bedding and blankets are important in a disaster, emergency, and people in need. This is true year-round, and especially during the colder months.
-Consider donating bedding, sheets, linens, and blankets with lots of life still in them to transitional housing programs like [Haven Housing](http://www.havenhousing.org/), emergency programs like [STEP (Saint Louis Park Emergency Program)](http://stepslp.org/), or programs serving new neighbors like [MORE](http://www.more-empowerment.org/).
+Consider donating bedding, sheets, linens, and blankets with lots of life still in them to transitional housing  programs like [Haven Housing](http://www.havenhousing.org/), emergency programs like [STEP (Saint Louis Park Emergency Program)](http://stepslp.org/), or programs serving new neighbors like [MORE](http://www.more-empowerment.org/).
 
 ## #6 Clean Plastic Shopping Bags
 
-So many people just throw away plastics bags, but you can use them to help pets! Not only can you provide resources for animals, when you donate them to this [Animal Humane Society](http://www.animalhumanesociety.org/), you also can help keep plastic out of landfills and the ocean.
+So many people just throw away plastics bags, but you can use them to help pets! Not only can you provide resources for animals, when you donate them to this [Animal Humane Society](http://www.animalhumanesociety.org/),  you also can help keep plastic out of landfills and the ocean.
 If you can't find a place to donate them near you (note: in most cities you cannot include them with regular recycling), stores throughout the US will collect & recycle them like Target, Cub and also Goodwill. Find a convenient drop-off near you [HERE.](https://www.plasticfilmrecycling.org/)
 
 ## #7 Shoes

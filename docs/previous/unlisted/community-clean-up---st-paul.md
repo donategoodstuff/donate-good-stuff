@@ -1,9 +1,9 @@
 ---
-title: 'Donation Event'
-source_url: 'https://www.donategoodstuff.org/community-clean-up---st-paul.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Donation Event"
+source_url: "https://www.donategoodstuff.org/community-clean-up---st-paul.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Donation Event

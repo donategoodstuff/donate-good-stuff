@@ -1,9 +1,9 @@
 ---
-title: 'Donation Event'
-source_url: 'https://www.donategoodstuff.org/2018-community-clean-up---st-paul.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "Donation Event"
+source_url: "https://www.donategoodstuff.org/2018-community-clean-up---st-paul.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # Donation Event
@@ -11,7 +11,7 @@ scraped: '2026-12-20'
 ## St Paul Citywide Drop-off Events
 
 Each Spring and Fall, the city has a drop off event where residents can bring larger items for disposal and for re-use.
-Stop by the "Re-Use" area of the drop off with your good, working donation items - Local nonprofits will put them to good use!
+Stop by the "Re-Use" area of the drop off with your good, working donation items  - Local nonprofits will put them to good use!
 
 ## What to bring:
 
@@ -28,7 +28,7 @@ Many other items in good condition can be donated for other nonprofits to pick u
 **LOCATION**: MN State Fair Grounds (enter from Larpenteur Ave. just west of Snelling Ave.)District 10 Como Community Council
 **CHARITIES BENEFITTING**: various
 
-**DATE:** Saturday (May/June) - [District 1 Comm. Council](http://www.district1council.org/)
+**DATE:** Saturday (May/June)  - [District 1 Comm. Council](http://www.district1council.org/)
 **TIME:** 8am - 1pm
 **LOCATION**: Harding High School - 1540 6th St. E
 **CHARITIES** **BENEFITTING**: various

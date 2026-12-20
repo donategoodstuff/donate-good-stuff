@@ -1,10 +1,10 @@
 ---
 title: "10 Things You Didn't Know About Slavery, Human Trafficking (And What You Can Do About It)"
-source_url: 'https://www.donategoodstuff.org/human-trafficking/10-things-you-didnt-know-about-slavery-human-trafficking-and-what-you-can-do-about-it'
-nav: 'not in main menu'
-sitemap_lastmod: '2014-01-19T21:12:01-08:00'
-post_date: '1/19/2014'
-scraped: '2026-12-20'
+source_url: "https://www.donategoodstuff.org/human-trafficking/10-things-you-didnt-know-about-slavery-human-trafficking-and-what-you-can-do-about-it"
+nav: "not in main menu"
+sitemap_lastmod: "2014-01-19T21:12:01-08:00"
+post_date: "1/19/2014"
+scraped: "2026-12-20"
 ---
 
 # 10 Things You Didn't Know About Slavery, Human Trafficking (And What You Can Do About It)

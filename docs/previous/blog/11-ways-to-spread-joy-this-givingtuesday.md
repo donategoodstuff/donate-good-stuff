@@ -1,10 +1,10 @@
 ---
-title: '11 Ways to Spread Joy this #GivingTuesday'
-source_url: 'https://www.donategoodstuff.org/blog/11-ways-to-spread-joy-this-givingtuesday'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T09:26:44-08:00'
-post_date: '11/26/2019'
-scraped: '2026-12-20'
+title: "11 Ways to Spread Joy this #GivingTuesday"
+source_url: "https://www.donategoodstuff.org/blog/11-ways-to-spread-joy-this-givingtuesday"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T09:26:44-08:00"
+post_date: "11/26/2019"
+scraped: "2026-12-20"
 ---
 
 # 11 Ways to Spread Joy this #GivingTuesday
@@ -16,10 +16,10 @@ After the massive retail blitz from Black Friday through Cyber Monday, you might
 ## **Feed People**
 
 **Volunteer at a Food Shelf**
-You can make an enormous difference for the food shelves and the families they serve by spending a few hours sorting, packing, or stacking. Additionally, it can be a very fun and rewarding activity to share with family and friends. Reach out to your local food pantry and find out when they most need help.
+You can make an enormous difference for the food shelves and the families they serve by spending a few hours sorting, packing, or stacking.  Additionally, it can be a very fun and rewarding activity to share with family and friends. Reach out to your local food pantry and find out when they most need help.
 
 **Serve a Meal**
-Thanksgiving is one of the most popular days to volunteer at soup kitchens or food banks. However, Eileen Heisman, CEO and President of the National Philanthropic Trust suggests that “if you really want to volunteer, pick any day, but don’t pick Thanksgiving or the day after Thanksgiving,” and explains that many charities, especially smaller ones, can be overwhelmed by an influx of one-time volunteers. It takes charities time and resources to train volunteers, she said. Of course, that still leaves any of the other 363 days when volunteers are needed. And if you can make it a long-term commitment, it is the best way to help.
+Thanksgiving is one of the most popular days to volunteer at soup kitchens or food banks. However,  Eileen Heisman, CEO and President of the National Philanthropic Trust suggests that “if you really want to volunteer, pick any day, but don’t pick Thanksgiving or the day after Thanksgiving,” and explains that many charities, especially smaller ones, can be overwhelmed by an influx of one-time volunteers. It takes charities time and resources to train volunteers, she said. Of course, that still leaves any of the other 363 days when volunteers are needed. And if you can make it a long-term commitment, it is the best way to help.
 
 Where can you find a place to serve and volunteer?
 Check the [Map Of Food Banks](https://www.feedingamerica.org/find-your-local-foodbank)
@@ -48,7 +48,7 @@ Studies show mental health and wellbeing, as well as success after release, are 
 
 Find someone to write to [Here.](https://writeaprisoner.com/)
 
-Remember those in your own life who might be more isolated or for whom this time of year can be difficult due to loss of loved ones. A phone call, letter, or a simple text can bring a spark of joy.
+Remember those in your own life who might be more isolated or for whom this time of year can be difficult due to loss of loved ones.  A phone call, letter, or a simple text can bring a spark of joy.
 
 ## **DONATE GOOD STUFF**
 

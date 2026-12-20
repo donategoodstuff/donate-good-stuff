@@ -1,10 +1,10 @@
 ---
-title: 'Help Us With COVID-19 response'
-source_url: 'https://www.donategoodstuff.org/blog/help-us-with-covid-19-response'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T09:58:05-08:00'
-post_date: '5/5/2020'
-scraped: '2026-12-20'
+title: "Help Us With COVID-19 response"
+source_url: "https://www.donategoodstuff.org/blog/help-us-with-covid-19-response"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T09:58:05-08:00"
+post_date: "5/5/2020"
+scraped: "2026-12-20"
 ---
 
 # Help Us With COVID-19 response
@@ -13,7 +13,7 @@ scraped: '2026-12-20'
 
 Just months ago, we couldn't have anticipated what the coronavirus pandemic would bring. The need for PPE, masks, supplies, food and daily necessities grew exponentially. Donate Good Stuff was ready to help and we already had the infrastructure in place.
 
-We mobilized, and partnered, and gathered volunteers. In just weeks, we created the largest comprehensive donation-focused response in the US to connect donors and organizations in need. And we will continue our work, responding to the economic as well as the public health crisis.
+We mobilized, and partnered, and gathered volunteers. In just weeks, we created the largest comprehensive donation-focused response in the US to connect donors and organizations in need.  And we will continue our work, responding to the economic  as well as the public health crisis.
 
 ## **Stand with us**
 

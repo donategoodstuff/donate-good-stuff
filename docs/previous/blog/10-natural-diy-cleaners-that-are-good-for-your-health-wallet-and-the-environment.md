@@ -1,10 +1,10 @@
 ---
-title: '10 Natural DIY Cleaners that are Good for Your Health, Wallet, and the Environment'
-source_url: 'https://www.donategoodstuff.org/blog/10-natural-diy-cleaners-that-are-good-for-your-health-wallet-and-the-environment'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-05-14T09:45:12-07:00'
-post_date: '5/24/2022'
-scraped: '2026-12-20'
+title: "10 Natural DIY Cleaners that are Good for Your Health, Wallet, and the Environment"
+source_url: "https://www.donategoodstuff.org/blog/10-natural-diy-cleaners-that-are-good-for-your-health-wallet-and-the-environment"
+nav: "not in main menu"
+sitemap_lastmod: "2022-05-14T09:45:12-07:00"
+post_date: "5/24/2022"
+scraped: "2026-12-20"
 ---
 
 # 10 Natural DIY Cleaners that are Good for Your Health, Wallet, and the Environment
@@ -39,7 +39,7 @@ Empty the oven, combine ¾ cup of baking soda with ¼ cup of warm water to creat
 
 ## Stovetop Cleaner
 
-Remove burner caps and plates and clean the crumbs. Dampen the stove, mix ¼ cup of water and ¾ cup of baking soda, spread the paste over the stains, spray vinegar on top of the paste, let it sit for 30 minutes and scrub it. If the stain is stubborn, mix one part vinegar and one part Dr Bronner's Castille soap and scrub the stain.
+Remove burner caps and plates and clean the crumbs. Dampen the stove, mix  ¼ cup of water and ¾ cup of baking soda, spread the paste over the stains, spray vinegar on top of the paste, let it sit for 30 minutes and scrub it. If the stain is stubborn, mix one part vinegar and one part Dr Bronner's Castille soap and scrub the stain.
 
 ## In the Bathroom
 

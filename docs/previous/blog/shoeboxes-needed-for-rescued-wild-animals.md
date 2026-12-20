@@ -1,10 +1,10 @@
 ---
-title: 'Shoeboxes needed for rescued wild animals'
-source_url: 'https://www.donategoodstuff.org/blog/shoeboxes-needed-for-rescued-wild-animals'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-03-03T20:01:36-08:00'
-post_date: '11/15/2017'
-scraped: '2026-12-20'
+title: "Shoeboxes needed for rescued wild animals"
+source_url: "https://www.donategoodstuff.org/blog/shoeboxes-needed-for-rescued-wild-animals"
+nav: "not in main menu"
+sitemap_lastmod: "2022-03-03T20:01:36-08:00"
+post_date: "11/15/2017"
+scraped: "2026-12-20"
 ---
 
 # Shoeboxes needed for rescued wild animals

@@ -1,10 +1,10 @@
 ---
-title: '8 Best Holiday Giving Ideas (Not Impacted by the Supply Chain Crisis)'
-source_url: 'https://www.donategoodstuff.org/blog/8-best-holiday-giving-ideas-not-impacted-by-the-supply-chain-crisis'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T07:51:34-08:00'
-post_date: '11/10/2021'
-scraped: '2026-12-20'
+title: "8 Best Holiday Giving Ideas (Not Impacted by the Supply Chain Crisis)"
+source_url: "https://www.donategoodstuff.org/blog/8-best-holiday-giving-ideas-not-impacted-by-the-supply-chain-crisis"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T07:51:34-08:00"
+post_date: "11/10/2021"
+scraped: "2026-12-20"
 ---
 
 # 8 Best Holiday Giving Ideas (Not Impacted by the Supply Chain Crisis)
@@ -22,7 +22,7 @@ Experiences can be the best gifts for creating connections and memories that las
 Here are some experiences to consider from across the web:
 
 - Memberships - When you buy a membership to a museum, music, or theater, you are supporting the local arts community, and giving the joy of art and learning all year.
-- Season passes - You can find passes to everything from nature centers to amusement parks, sporting & entertainment events, or skating, ski hills, and other recreation venues.
+- Season passes - You can find passes to everything from nature centers to amusement parks, sporting & entertainment events,  or skating, ski hills, and other recreation venues.
 - Escape rooms. You can find these all over now and can find them with fun themes or even rotating themes.
 
 DIY Experience gifts:
@@ -70,7 +70,7 @@ As with the donation gift, you can add a personal touch with a handwritten or ev
 Almost no gift is more meaningful or special than something you created yourself. If you have a talent or skill, put it to use creating something unique, fun, and creative. There are DIY projects for all skill levels, even for children to make.
 
 **Frame a photograph** - Make a lasting gift from a beautiful landscape or a moment shared with the person for whom you are creating the gift.
-**C\****reate a shadowbox** - use one or a couple of small items that are meaningful to both of you. It could be a lock of hair, tickets from an event you shared, a wrapper from your favorite shared treat, or a pressed leaf or bits of nature from a special place. Use your imagination.
+**C****reate a shadowbox** - use one or a couple of small items that are meaningful to both of you. It could be a lock of hair, tickets from an event you shared, a wrapper from your favorite shared treat, or a pressed leaf or bits of nature from a special place. Use your imagination.
 **Write and frame a poem**- Make it short and sassy, deep, or clever. Good words written specially for someone else will always be valued.
 **Write and record a song** or even a fun ringtone
 **Holiday ornament or decor** - There are a million ideas for creating adorable and beautiful ornaments, candle holders, holiday hangings, and all kinds of things - Just check out Pinterest or search 'DIY Holiday decor'

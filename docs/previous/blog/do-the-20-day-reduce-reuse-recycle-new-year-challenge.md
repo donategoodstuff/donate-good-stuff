@@ -1,10 +1,10 @@
 ---
-title: 'Do the 15-day Reduce, Reuse, Recycle New Year Challenge!'
-source_url: 'https://www.donategoodstuff.org/blog/do-the-20-day-reduce-reuse-recycle-new-year-challenge'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T07:50:59-08:00'
-post_date: '1/4/2022'
-scraped: '2026-12-20'
+title: "Do the 15-day Reduce, Reuse, Recycle New Year Challenge!"
+source_url: "https://www.donategoodstuff.org/blog/do-the-20-day-reduce-reuse-recycle-new-year-challenge"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T07:50:59-08:00"
+post_date: "1/4/2022"
+scraped: "2026-12-20"
 ---
 
 # Do the 15-day Reduce, Reuse, Recycle New Year Challenge!

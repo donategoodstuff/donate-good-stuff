@@ -1,10 +1,10 @@
 ---
-title: 'Your Gift Goes Further on Giving Tuesday (Dec 3)'
-source_url: 'https://www.donategoodstuff.org/blog/your-gift-goes-further-on-giving-tuesday-dec-3'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T09:27:08-08:00'
-post_date: '11/13/2019'
-scraped: '2026-12-20'
+title: "Your Gift Goes Further on Giving Tuesday (Dec 3)"
+source_url: "https://www.donategoodstuff.org/blog/your-gift-goes-further-on-giving-tuesday-dec-3"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T09:27:08-08:00"
+post_date: "11/13/2019"
+scraped: "2026-12-20"
 ---
 
 # Your Gift Goes Further on Giving Tuesday (Dec 3)

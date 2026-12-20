@@ -1,9 +1,9 @@
 ---
-title: 'What we do'
-source_url: 'https://www.donategoodstuff.org/what-we-do.html'
-nav: 'not in main menu'
-sitemap_lastmod: '2026-07-27T19:20:45+00:00'
-scraped: '2026-12-20'
+title: "What we do"
+source_url: "https://www.donategoodstuff.org/what-we-do.html"
+nav: "not in main menu"
+sitemap_lastmod: "2026-07-27T19:20:45+00:00"
+scraped: "2026-12-20"
 ---
 
 # What we do
@@ -16,7 +16,7 @@ scraped: '2026-12-20'
 **We help you find the best home for your donation items.**
 
 **Our Vision:
-To Create\****a more connected, generous, and greener world**
+To Create****a more connected, generous, and greener world**
 
 **Our Value Pillars:**
 Our choices positively impact the wellbeing of our planet.

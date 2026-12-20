@@ -1,10 +1,10 @@
 ---
-title: 'Spotlight: Breaking Free'
-source_url: 'https://www.donategoodstuff.org/blog/spotlight-breaking-free'
-nav: 'not in main menu'
-sitemap_lastmod: '2022-02-16T08:49:16-08:00'
-post_date: '2/22/2021'
-scraped: '2026-12-20'
+title: "Spotlight: Breaking Free"
+source_url: "https://www.donategoodstuff.org/blog/spotlight-breaking-free"
+nav: "not in main menu"
+sitemap_lastmod: "2022-02-16T08:49:16-08:00"
+post_date: "2/22/2021"
+scraped: "2026-12-20"
 ---
 
 # Spotlight: Breaking Free
@@ -21,7 +21,7 @@ Breaking Free was founded in 1996 by Vednita Carter. A survivor herself, her mis
 
 ## Impact
 
-"The single greatest barrier to escaping sex trafficking and prostitution is a lack of safe housing." Terry Forliti, Executive Director of Breaking Free
+"The single greatest barrier to escaping sex trafficking and prostitution is a lack of safe housing."  Terry Forliti, Executive Director of Breaking Free
 Breaking Free is a survivor-led provider of housing services to victims of sex trafficking and their children in Minnesota, including week-day Drop-In Center, permanent supportive housing, and an emergency shelter.
 
 ## Donations

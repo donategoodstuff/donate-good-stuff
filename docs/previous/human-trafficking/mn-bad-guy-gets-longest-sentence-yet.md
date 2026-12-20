@@ -1,10 +1,10 @@
 ---
-title: 'MN Bad Guy Gets Longest Sentence Yet'
-source_url: 'https://www.donategoodstuff.org/human-trafficking/mn-bad-guy-gets-longest-sentence-yet'
-nav: 'not in main menu'
-sitemap_lastmod: '2014-01-01T21:01:04-08:00'
-post_date: '1/1/2014'
-scraped: '2026-12-20'
+title: "MN Bad Guy Gets Longest Sentence Yet"
+source_url: "https://www.donategoodstuff.org/human-trafficking/mn-bad-guy-gets-longest-sentence-yet"
+nav: "not in main menu"
+sitemap_lastmod: "2014-01-01T21:01:04-08:00"
+post_date: "1/1/2014"
+scraped: "2026-12-20"
 ---
 
 # MN Bad Guy Gets Longest Sentence Yet
@@ -28,7 +28,7 @@ Based on the statistics, we all know consumers.
 One of the greatest things we can do as individuals is not to be afraid to talk about this.
 It is hiding in plain sight.
 
-Posted by [Hero Search](http://www.blogger.com/profile/05654106287738100691 'author profile') at [7:18 PM](http://herosearch.blogspot.com/2013/12/mn-bad-guy-gets-longest-sentence-yet-36.html 'permanent link')
+ Posted by [Hero Search](http://www.blogger.com/profile/05654106287738100691 "author profile") at [7:18 PM](http://herosearch.blogspot.com/2013/12/mn-bad-guy-gets-longest-sentence-yet-36.html "permanent link")
 
 ---
 

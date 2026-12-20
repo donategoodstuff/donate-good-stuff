@@ -1,10 +1,10 @@
 ---
-title: '15 Year Old Rescued from Traffickers'
-source_url: 'https://www.donategoodstuff.org/human-trafficking/15-year-old-rescued-from-traffickers'
-nav: 'not in main menu'
-sitemap_lastmod: '2014-01-01T21:00:41-08:00'
-post_date: '1/1/2014'
-scraped: '2026-12-20'
+title: "15 Year Old Rescued from Traffickers"
+source_url: "https://www.donategoodstuff.org/human-trafficking/15-year-old-rescued-from-traffickers"
+nav: "not in main menu"
+sitemap_lastmod: "2014-01-01T21:00:41-08:00"
+post_date: "1/1/2014"
+scraped: "2026-12-20"
 ---
 
 # 15 Year Old Rescued from Traffickers
@@ -24,7 +24,7 @@ I'll be posting just some of those things in the weeks to come.
 In the spirit of the Hero in HeroSearch.org (and nod to Hobbit 2 out today), a quote:
 (Saruman) believes it is only great power that can hold evil in check, but that is not what I have found. I found it is the small everyday deeds of ordinary folk that keep the darkness at bay. Small acts of kindness and love.
 I agree with Gandalf.
-Posted by [Hero Search](http://www.blogger.com/profile/05654106287738100691) at [2:06 AM](http://herosearch.blogspot.com/2013/12/15-year-old-girl-rescued-from.html)
+ Posted by [Hero Search](http://www.blogger.com/profile/05654106287738100691) at [2:06 AM](http://herosearch.blogspot.com/2013/12/15-year-old-girl-rescued-from.html)
 
 ---
 
