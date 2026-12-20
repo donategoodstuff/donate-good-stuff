@@ -2,11 +2,11 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { FormError, errorMessage } from '#/components/auth-card'
-import { NO_STATE, StateSelect } from '#/components/form-controls'
+import { NO_STATE, StateSelect, TextField } from '#/components/form-controls'
 import { Alert, AlertDescription } from '#/components/ui/alert'
+import { PageHeader } from '#/components/page'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
-import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
 import { submitNomination } from '#/functions/nominations'
 import { nominationInputSchema } from '#/lib/nomination-schema'
@@ -62,7 +62,7 @@ function NominatePage() {
   if (done) {
     return (
       <div className="grid max-w-prose gap-4">
-        <h1 className="text-2xl font-semibold">Thank you!</h1>
+        <PageHeader title="Thank you!" />
         <Alert>
           <AlertDescription>
             We got your nomination. Our volunteers will reach out to the
@@ -78,14 +78,10 @@ function NominatePage() {
 
   return (
     <div className="grid gap-6">
-      <div className="grid gap-1">
-        <h1 className="text-2xl font-semibold">Nominate an organization</h1>
-        <p className="max-w-prose text-sm text-muted-foreground">
-          Know a nonprofit that should be listed? Tell us and we'll invite them.
-          There are places where we don't have organizations listed yet, so this
-          helps a lot.
-        </p>
-      </div>
+      <PageHeader
+        title="Nominate an organization"
+        description="Know a nonprofit that should be listed? Tell us and we'll invite them. There are places where we don't have organizations listed yet, so this helps a lot."
+      />
       <form method="post" onSubmit={onSubmit} className="grid gap-6" noValidate>
         <FormError message={error} />
         {/* Honeypot: hidden from people; bots fill it in. */}
@@ -99,15 +95,19 @@ function NominatePage() {
         />
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">The organization</CardTitle>
+            <CardTitle>The organization</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 md:grid-cols-2">
-            <Field label="Organization name" name="orgName" required />
-            <Field label="Website" name="website" placeholder="example.org" />
+            <TextField label="Organization name" name="orgName" required />
+            <TextField
+              label="Website"
+              name="website"
+              placeholder="example.org"
+            />
             <div className="md:col-span-2">
-              <Field label="Street address" name="address" />
+              <TextField label="Street address" name="address" />
             </div>
-            <Field label="City" name="city" />
+            <TextField label="City" name="city" />
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-2">
                 <Label htmlFor="state">State</Label>
@@ -118,7 +118,7 @@ function NominatePage() {
                   allowNone
                 />
               </div>
-              <Field
+              <TextField
                 label="ZIP code"
                 name="zip"
                 inputMode="numeric"
@@ -129,27 +129,31 @@ function NominatePage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">You</CardTitle>
+            <CardTitle>You</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 md:grid-cols-2">
-            <Field
+            <TextField
               label="First name"
               name="nominatorFirstName"
               autoComplete="given-name"
             />
-            <Field
+            <TextField
               label="Last name"
               name="nominatorLastName"
               autoComplete="family-name"
             />
-            <Field
+            <TextField
               label="Email"
               name="nominatorEmail"
               type="email"
               autoComplete="email"
               required
             />
-            <Field label="Phone (optional)" name="nominatorPhone" type="tel" />
+            <TextField
+              label="Phone (optional)"
+              name="nominatorPhone"
+              type="tel"
+            />
             <p className="text-xs text-muted-foreground md:col-span-2">
               We only use your contact details if we have a question about the
               nomination.
@@ -160,18 +164,6 @@ function NominatePage() {
           {pending ? 'Sending…' : 'Send nomination'}
         </Button>
       </form>
-    </div>
-  )
-}
-
-function Field(
-  props: { label: string; name: string } & React.ComponentProps<typeof Input>,
-) {
-  const { label, name, ...rest } = props
-  return (
-    <div className="grid gap-2">
-      <Label htmlFor={name}>{label}</Label>
-      <Input id={name} name={name} {...rest} />
     </div>
   )
 }

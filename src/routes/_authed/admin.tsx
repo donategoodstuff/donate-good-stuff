@@ -1,4 +1,6 @@
 import { Link, Outlet, createFileRoute, redirect } from '@tanstack/react-router'
+import { SectionNav, sectionNavItem } from '#/components/page'
+import { Button } from '#/components/ui/button'
 
 // Admin area. UI gate only; admin server functions use `requireAdmin`.
 export const Route = createFileRoute('/_authed/admin')({
@@ -8,30 +10,29 @@ export const Route = createFileRoute('/_authed/admin')({
   component: AdminLayout,
 })
 
+const ITEMS = [
+  { to: '/admin/organizations', label: 'Organizations' },
+  { to: '/admin/nominations', label: 'Nominations' },
+  { to: '/admin/users', label: 'Users' },
+] as const
+
 function AdminLayout() {
   return (
     <div className="grid gap-6">
-      <nav className="flex gap-4 border-b pb-2 text-sm text-muted-foreground">
-        <span className="font-medium text-foreground">Admin</span>
-        <Link
-          to="/admin/users"
-          activeProps={{ className: 'text-foreground underline' }}
-        >
-          Users
-        </Link>
-        <Link
-          to="/admin/organizations"
-          activeProps={{ className: 'text-foreground underline' }}
-        >
-          Organizations
-        </Link>
-        <Link
-          to="/admin/nominations"
-          activeProps={{ className: 'text-foreground underline' }}
-        >
-          Nominations
-        </Link>
-      </nav>
+      <SectionNav label="Admin">
+        <span className="mr-2 text-sm font-semibold">Admin</span>
+        {ITEMS.map((item) => (
+          <Button
+            key={item.to}
+            asChild
+            variant="ghost"
+            size="sm"
+            className={sectionNavItem}
+          >
+            <Link to={item.to}>{item.label}</Link>
+          </Button>
+        ))}
+      </SectionNav>
       <Outlet />
     </div>
   )

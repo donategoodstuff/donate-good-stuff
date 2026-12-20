@@ -9,12 +9,12 @@ import { useState } from 'react'
 import { z } from 'zod'
 import {
   AuthCard,
-  Field,
   FormError,
   errorMessage,
   formValues,
 } from '#/components/auth-card'
 import { Alert, AlertDescription } from '#/components/ui/alert'
+import { TextField } from '#/components/form-controls'
 import { Button } from '#/components/ui/button'
 import { signUp } from '#/functions/auth'
 import { safeRedirect } from '#/lib/safe-redirect'
@@ -88,22 +88,26 @@ function SignupPage() {
       <form method="post" onSubmit={onSubmit} className="grid gap-4">
         <FormError message={error} />
         <div className="grid grid-cols-2 gap-3">
-          <Field
+          <TextField
             label="First name"
             name="firstName"
             autoComplete="given-name"
             required
           />
-          <Field label="Last name" name="lastName" autoComplete="family-name" />
+          <TextField
+            label="Last name"
+            name="lastName"
+            autoComplete="family-name"
+          />
         </div>
-        <Field
+        <TextField
           label="Email"
           name="email"
           type="email"
           autoComplete="email"
           required
         />
-        <Field
+        <TextField
           label="Password (8+ characters)"
           name="password"
           type="password"

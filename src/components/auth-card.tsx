@@ -7,8 +7,6 @@ import {
   CardTitle,
 } from '#/components/ui/card'
 import { Alert, AlertDescription } from '#/components/ui/alert'
-import { Input } from '#/components/ui/input'
-import { Label } from '#/components/ui/label'
 
 export function AuthCard(props: {
   title: string
@@ -31,18 +29,6 @@ export function AuthCard(props: {
         </CardFooter>
       )}
     </Card>
-  )
-}
-
-export function Field(
-  props: { label: string; name: string } & React.ComponentProps<typeof Input>,
-) {
-  const { label, name, ...rest } = props
-  return (
-    <div className="grid gap-2">
-      <Label htmlFor={name}>{label}</Label>
-      <Input id={name} name={name} {...rest} />
-    </div>
   )
 }
 

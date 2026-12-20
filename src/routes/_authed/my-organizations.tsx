@@ -1,9 +1,14 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
-import { OrgStatusBadge } from '#/components/status-badge'
+import {
+  DetailList,
+  EmptyState,
+  PageHeader,
+  RecordCard,
+} from '#/components/page'
+import { OrgStatusBadge, RoleBadge } from '#/components/status-badge'
 import { Alert, AlertDescription } from '#/components/ui/alert'
 import { Button } from '#/components/ui/button'
-import { Card, CardContent } from '#/components/ui/card'
 import { listMyOrgs } from '#/functions/organizations'
 
 export const Route = createFileRoute('/_authed/my-organizations')({
@@ -22,12 +27,14 @@ function MyOrganizationsPage() {
 
   return (
     <div className="grid gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-2xl font-semibold">My organizations</h1>
-        <Button asChild>
-          <Link to="/register-organization">Register an organization</Link>
-        </Button>
-      </div>
+      <PageHeader
+        title="My organizations"
+        actions={
+          <Button asChild>
+            <Link to="/register-organization">Register an organization</Link>
+          </Button>
+        }
+      />
 
       {registered && (
         <Alert>
@@ -41,49 +48,61 @@ function MyOrganizationsPage() {
       )}
 
       {orgs.length === 0 ? (
-        <p className="text-muted-foreground">
+        <EmptyState
+          action={
+            <Button asChild variant="outline" size="sm">
+              <Link to="/register-organization">
+                Register your organization
+              </Link>
+            </Button>
+          }
+        >
           You are not part of any organization yet.
-        </p>
+        </EmptyState>
       ) : (
         <div className="grid gap-3">
           {orgs.map((o) => (
-            <Card key={o.slug} className="py-4">
-              <CardContent className="grid gap-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-medium">{o.name}</span>
+            <RecordCard
+              key={o.slug}
+              title={o.name}
+              meta={`${o.city}, ${o.state} · registered ${new Date(o.createdAt).toLocaleDateString()}`}
+              aside={
+                <>
+                  <RoleBadge role={o.role} />
                   <OrgStatusBadge status={o.status} />
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  {o.city}, {o.state} ·{' '}
-                  {o.role === 'OWNER' ? 'Owner' : 'Member'} · {o.listingCount}{' '}
-                  {o.listingCount === 1 ? 'listing' : 'listings'} · registered{' '}
-                  {new Date(o.createdAt).toLocaleDateString()}
-                </p>
-                {o.statusReason &&
-                  (o.status === 'REJECTED' || o.status === 'SUSPENDED') && (
-                    <p className="text-sm">
-                      <span className="text-muted-foreground">Reason: </span>
-                      {o.statusReason}
-                    </p>
+                </>
+              }
+              actions={
+                <>
+                  <Button asChild size="sm">
+                    <Link to="/manage/$slug" params={{ slug: o.slug }}>
+                      Manage listings and profile
+                    </Link>
+                  </Button>
+                  {o.status === 'APPROVED' && (
+                    <Button asChild size="sm" variant="ghost">
+                      <Link to="/orgs/$slug" params={{ slug: o.slug }}>
+                        View public page
+                      </Link>
+                    </Button>
                   )}
-                <Link
-                  to="/manage/$slug"
-                  params={{ slug: o.slug }}
-                  className="text-sm underline"
-                >
-                  Manage listings and profile
-                </Link>
-                {o.status === 'APPROVED' && (
-                  <Link
-                    to="/orgs/$slug"
-                    params={{ slug: o.slug }}
-                    className="text-sm underline"
-                  >
-                    View public page
-                  </Link>
-                )}
-              </CardContent>
-            </Card>
+                </>
+              }
+            >
+              <DetailList
+                items={[
+                  [
+                    'Listings',
+                    `${o.listingCount} ${o.listingCount === 1 ? 'listing' : 'listings'}`,
+                  ],
+                  [
+                    'Reason',
+                    (o.status === 'REJECTED' || o.status === 'SUSPENDED') &&
+                      o.statusReason,
+                  ],
+                ]}
+              />
+            </RecordCard>
           ))}
         </div>
       )}

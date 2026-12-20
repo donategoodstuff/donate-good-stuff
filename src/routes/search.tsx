@@ -1,9 +1,14 @@
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Alert, AlertDescription } from '#/components/ui/alert'
-import { Badge } from '#/components/ui/badge'
+import {
+  EmptyState,
+  PageHeader,
+  RecordCard,
+  SectionTitle,
+} from '#/components/page'
+import { ServiceBadges } from '#/components/status-badge'
 import { Button } from '#/components/ui/button'
-import { Card, CardContent } from '#/components/ui/card'
 import { Checkbox } from '#/components/ui/checkbox'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
@@ -96,12 +101,10 @@ function SearchPage() {
 
   return (
     <div className="grid gap-6">
-      <div>
-        <h1 className="text-4xl font-semibold">Where can I donate?</h1>
-        <p className="text-sm text-muted-foreground">
-          Find nearby organizations that need what you have.
-        </p>
-      </div>
+      <PageHeader
+        title="Where can I donate?"
+        description="Find nearby organizations that need what you have."
+      />
 
       <form
         method="get"
@@ -230,10 +233,10 @@ function Results({
 }) {
   if (results.status === 'idle' || !hasOrigin(params)) {
     return (
-      <p className="text-sm text-muted-foreground">
+      <EmptyState>
         Enter your ZIP code, or use your location, to see organizations near
         you.
-      </p>
+      </EmptyState>
     )
   }
   if (results.status === 'unknown-zip') {
@@ -250,27 +253,30 @@ function Results({
   return (
     <div className="grid gap-8">
       <section className="grid gap-3">
-        <h2 className="text-lg font-medium">
+        <SectionTitle>
           {nearby.length}{' '}
           {nearby.length === 1 ? 'organization' : 'organizations'} within{' '}
           {radiusMiles} miles
-        </h2>
+        </SectionTitle>
         {nearby.length === 0 ? (
-          <div className="text-sm text-muted-foreground">
+          <EmptyState
+            action={
+              <p className="text-sm">
+                Know an organization that should be here?{' '}
+                <Link to="/nominate" className="text-primary underline">
+                  Nominate it
+                </Link>
+                .
+              </p>
+            }
+          >
             <p>No matches nearby. Try:</p>
             <ul className="ml-5 list-disc">
               <li>a larger distance</li>
               <li>a broader word, like "instrument" instead of "flute"</li>
               <li>a category instead of an item</li>
             </ul>
-            <p className="mt-2">
-              Know an organization that should be here?{' '}
-              <Link to="/nominate" className="underline">
-                Nominate it
-              </Link>
-              .
-            </p>
-          </div>
+          </EmptyState>
         ) : (
           nearby.map((o) => <ResultCard key={o.id} org={o} />)
         )}
@@ -278,10 +284,9 @@ function Results({
 
       {mailIn.length > 0 && (
         <section className="grid gap-3">
-          <h2 className="text-lg font-medium">Accepts donations by mail</h2>
-          <p className="-mt-2 text-sm text-muted-foreground">
-            These organizations are farther away but take mailed donations.
-          </p>
+          <SectionTitle description="These organizations are farther away but take mailed donations.">
+            Accepts donations by mail
+          </SectionTitle>
           {mailIn.map((o) => (
             <ResultCard key={o.id} org={o} />
           ))}
@@ -293,34 +298,31 @@ function Results({
 
 function ResultCard({ org }: { org: SearchResultOrg }) {
   return (
-    <Card className="py-4">
-      <CardContent className="grid gap-2">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <Link
-            to="/orgs/$slug"
-            params={{ slug: org.slug }}
-            className="font-medium underline-offset-4 hover:underline"
-          >
-            {org.name}
-          </Link>
-          <span className="text-sm text-muted-foreground">
-            {org.city}, {org.state} · {org.miles.toFixed(1)} mi
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {org.pickup && <Badge variant="soft">Pickup available</Badge>}
-          {org.mailIn && <Badge variant="soft">Accepts mail-in</Badge>}
-          {org.byAppointment && <Badge variant="outline">By appointment</Badge>}
-        </div>
-        {org.matchedListings.length > 0 && (
-          <p className="text-sm">
-            <span className="text-muted-foreground">Needs: </span>
-            {org.matchedListings.join(' · ')}
-            {org.matchCount > org.matchedListings.length &&
-              ` · +${org.matchCount - org.matchedListings.length} more`}
-          </p>
-        )}
-      </CardContent>
-    </Card>
+    <RecordCard
+      title={
+        <Link
+          to="/orgs/$slug"
+          params={{ slug: org.slug }}
+          className="text-primary underline-offset-4 hover:underline"
+        >
+          {org.name}
+        </Link>
+      }
+      aside={`${org.city}, ${org.state} · ${org.miles.toFixed(1)} mi`}
+    >
+      <ServiceBadges
+        pickup={org.pickup}
+        mailIn={org.mailIn}
+        byAppointment={org.byAppointment}
+      />
+      {org.matchedListings.length > 0 && (
+        <p>
+          <span className="text-muted-foreground">Needs: </span>
+          {org.matchedListings.join(' · ')}
+          {org.matchCount > org.matchedListings.length &&
+            ` · +${org.matchCount - org.matchedListings.length} more`}
+        </p>
+      )}
+    </RecordCard>
   )
 }

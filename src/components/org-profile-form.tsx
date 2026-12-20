@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { FormError, errorMessage } from '#/components/auth-card'
-import { CheckboxField, StateSelect } from '#/components/form-controls'
+import {
+  CheckboxField,
+  StateSelect,
+  TextField,
+} from '#/components/form-controls'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import { Input } from '#/components/ui/input'
@@ -127,23 +131,23 @@ export function OrgProfileForm({
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Organization</CardTitle>
+          <CardTitle>Organization</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
-          <Field
+          <TextField
             label="Name of organization"
             name="name"
             defaultValue={initial?.name}
             required
-            error={fe('name')}
+            error={fieldErrors.name}
           />
-          <Field
+          <TextField
             label="Nonprofit tax ID (EIN)"
             name="ein"
             placeholder="12-3456789"
             defaultValue={initial?.ein}
             required
-            error={fe('ein')}
+            error={fieldErrors.ein}
           />
           <div className="grid gap-2 md:col-span-2">
             <Label htmlFor="mission">Mission (one sentence)</Label>
@@ -156,52 +160,52 @@ export function OrgProfileForm({
             />
             {fe('mission')}
           </div>
-          <Field
+          <TextField
             label="Website"
             name="website"
             placeholder="example.org"
             defaultValue={initial?.website}
-            error={fe('website')}
+            error={fieldErrors.website}
           />
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Contact and address</CardTitle>
+          <CardTitle>Contact and address</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
-          <Field
+          <TextField
             label="Email"
             name="email"
             type="email"
             defaultValue={initial?.email}
             required
-            error={fe('email')}
+            error={fieldErrors.email}
           />
-          <Field
+          <TextField
             label="Phone"
             name="phone"
             type="tel"
             defaultValue={initial?.phone}
             required
-            error={fe('phone')}
+            error={fieldErrors.phone}
           />
           <div className="md:col-span-2">
-            <Field
+            <TextField
               label="Street address"
               name="address"
               defaultValue={initial?.address}
               required
-              error={fe('address')}
+              error={fieldErrors.address}
             />
           </div>
-          <Field
+          <TextField
             label="City"
             name="city"
             defaultValue={initial?.city}
             required
-            error={fe('city')}
+            error={fieldErrors.city}
           />
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
@@ -213,14 +217,14 @@ export function OrgProfileForm({
               />
               {fe('state')}
             </div>
-            <Field
+            <TextField
               label="ZIP code"
               name="zip"
               defaultValue={initial?.zip}
               inputMode="numeric"
               maxLength={5}
               required
-              error={fe('zip')}
+              error={fieldErrors.zip}
             />
           </div>
         </CardContent>
@@ -228,7 +232,7 @@ export function OrgProfileForm({
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Donation drop-off</CardTitle>
+          <CardTitle>Donation drop-off</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4">
           <div className="flex flex-wrap gap-6">
@@ -308,7 +312,7 @@ export function OrgProfileForm({
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Cause areas</CardTitle>
+          <CardTitle>Cause areas</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {causes.map((c) => (
@@ -327,27 +331,5 @@ export function OrgProfileForm({
         {pending ? pendingLabel : submitLabel}
       </Button>
     </form>
-  )
-}
-
-function Field(
-  props: {
-    label: string
-    name: string
-    error?: React.ReactNode
-  } & React.ComponentProps<typeof Input>,
-) {
-  const { label, name, error, ...rest } = props
-  return (
-    <div className="grid gap-2">
-      <Label htmlFor={name}>{label}</Label>
-      <Input
-        id={name}
-        name={name}
-        aria-invalid={error ? true : undefined}
-        {...rest}
-      />
-      {error}
-    </div>
   )
 }

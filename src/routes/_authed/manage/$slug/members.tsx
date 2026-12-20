@@ -3,17 +3,19 @@ import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { FormError, errorMessage } from '#/components/auth-card'
-import { Badge } from '#/components/ui/badge'
+import { TextField } from '#/components/form-controls'
+import { RecordCard, SectionTitle } from '#/components/page'
+import { RoleBadge } from '#/components/status-badge'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import { Input } from '#/components/ui/input'
-import { Label } from '#/components/ui/label'
 import {
   getMembers,
   inviteMember,
   removeOrgMember,
   revokeMemberInvite,
 } from '#/functions/members'
+import { useAction } from '#/hooks/use-action'
 
 export const Route = createFileRoute('/_authed/manage/$slug/members')({
   loader: ({ params }) => getMembers({ data: { slug: params.slug } }),
@@ -35,6 +37,7 @@ function MembersPage() {
   const [error, setError] = useState<string | null>(null)
   const [link, setLink] = useState<{ email: string; url: string } | null>(null)
   const [pending, setPending] = useState(false)
+  const run = useAction()
 
   async function onInvite(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -56,26 +59,12 @@ function MembersPage() {
     }
   }
 
-  async function run(
-    fn: () => Promise<{ ok: boolean; error?: string }>,
-    done: string,
-  ) {
-    try {
-      const r = await fn()
-      if (!r.ok) return toast.error(r.error ?? 'Failed')
-      toast.success(done)
-      await router.invalidate()
-    } catch (err) {
-      toast.error(errorMessage(err))
-    }
-  }
-
   return (
     <div className="grid gap-6">
       {canAdminister && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Invite a member</CardTitle>
+            <CardTitle>Invite a member</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4">
             <p className="text-sm text-muted-foreground">
@@ -87,16 +76,13 @@ function MembersPage() {
               onSubmit={onInvite}
               className="flex flex-wrap items-end gap-2"
             >
-              <div className="grid gap-2">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  className="w-72"
-                />
-              </div>
+              <TextField
+                label="Email"
+                name="email"
+                type="email"
+                required
+                className="w-72"
+              />
               <Button type="submit" disabled={pending}>
                 {pending ? 'Creating…' : 'Create invite link'}
               </Button>
@@ -132,71 +118,62 @@ function MembersPage() {
       )}
 
       <section className="grid gap-3">
-        <h2 className="text-lg font-medium">Members ({members.length})</h2>
+        <SectionTitle count={members.length}>Members</SectionTitle>
         {members.map((m) => {
           const isMe = m.id === user?.id
           // The last owner can't leave or be removed (the server enforces this too).
           const lastOwner = m.role === 'OWNER' && ownerCount <= 1
           const canRemove = (canAdminister || isMe) && !lastOwner
           return (
-            <Card key={m.id} className="py-3">
-              <CardContent className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div className="font-medium">
-                    {[m.firstName, m.lastName].filter(Boolean).join(' ') ||
-                      m.email}
-                    {isMe && (
-                      <span className="ml-2 text-xs text-muted-foreground">
-                        (you)
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-sm text-muted-foreground">{m.email}</div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Badge variant={m.role === 'OWNER' ? 'default' : 'secondary'}>
-                    {m.role === 'OWNER' ? 'Owner' : 'Member'}
-                  </Badge>
-                  {canRemove && (
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={() =>
-                        run(
-                          () =>
-                            remove({ data: { slug: org.slug, userId: m.id } }),
-                          isMe ? 'You left the organization' : 'Member removed',
-                        ).then(() => {
-                          if (isMe) router.navigate({ to: '/my-organizations' })
-                        })
-                      }
-                    >
-                      {isMe ? 'Leave' : 'Remove'}
-                    </Button>
+            <RecordCard
+              key={m.id}
+              title={
+                <>
+                  {[m.firstName, m.lastName].filter(Boolean).join(' ') ||
+                    m.email}
+                  {isMe && (
+                    <span className="ml-2 text-sm font-normal text-muted-foreground">
+                      (you)
+                    </span>
                   )}
-                </div>
-              </CardContent>
-            </Card>
+                </>
+              }
+              meta={m.email}
+              aside={<RoleBadge role={m.role} />}
+              actions={
+                canRemove && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={async () => {
+                      const ok = await run(
+                        () =>
+                          remove({ data: { slug: org.slug, userId: m.id } }),
+                        isMe ? 'You left the organization' : 'Member removed',
+                      )
+                      if (ok && isMe)
+                        router.navigate({ to: '/my-organizations' })
+                    }}
+                  >
+                    {isMe ? 'Leave' : 'Remove'}
+                  </Button>
+                )
+              }
+            />
           )
         })}
       </section>
 
       {invites.length > 0 && (
         <section className="grid gap-3">
-          <h2 className="text-lg font-medium">
-            Waiting to accept ({invites.length})
-          </h2>
+          <SectionTitle count={invites.length}>Waiting to accept</SectionTitle>
           {invites.map((i) => (
-            <Card key={i.id} className="py-3">
-              <CardContent className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div className="font-medium">{i.email}</div>
-                  <div className="text-sm text-muted-foreground">
-                    Invited {new Date(i.createdAt).toLocaleDateString()} ·
-                    expires {new Date(i.expiresAt).toLocaleDateString()}
-                  </div>
-                </div>
-                {canAdminister && (
+            <RecordCard
+              key={i.id}
+              title={i.email}
+              meta={`Invited ${new Date(i.createdAt).toLocaleDateString()} · expires ${new Date(i.expiresAt).toLocaleDateString()}`}
+              actions={
+                canAdminister && (
                   <Button
                     size="sm"
                     variant="ghost"
@@ -209,9 +186,9 @@ function MembersPage() {
                   >
                     Cancel invite
                   </Button>
-                )}
-              </CardContent>
-            </Card>
+                )
+              }
+            />
           ))}
         </section>
       )}

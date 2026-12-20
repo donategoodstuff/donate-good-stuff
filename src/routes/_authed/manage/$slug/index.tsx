@@ -1,9 +1,10 @@
 import { createFileRoute, getRouteApi, useRouter } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
+import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { errorMessage } from '#/components/auth-card'
 import { ListingForm } from '#/components/listing-form'
+import { EmptyState, RecordCard, SectionTitle } from '#/components/page'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
@@ -15,6 +16,7 @@ import {
   updateOrgListing,
 } from '#/functions/manage'
 import { listCategories } from '#/functions/search'
+import { useAction } from '#/hooks/use-action'
 import { toDateInput } from '#/lib/dates'
 import { isListingActive } from '#/lib/listing-schema'
 
@@ -41,7 +43,7 @@ function ManageListingsPage() {
       {adding ? (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Add a need</CardTitle>
+            <CardTitle>Add a need</CardTitle>
           </CardHeader>
           <CardContent>
             <ListingForm
@@ -62,14 +64,14 @@ function ManageListingsPage() {
         </Card>
       ) : (
         <Button className="justify-self-start" onClick={() => setAdding(true)}>
-          Add a need
+          <Plus aria-hidden /> Add a need
         </Button>
       )}
 
       <section className="grid gap-3">
-        <h2 className="text-lg font-medium">Current needs ({active.length})</h2>
+        <SectionTitle count={active.length}>Current needs</SectionTitle>
         {active.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No current listings.</p>
+          <EmptyState>No current listings.</EmptyState>
         ) : (
           active.map((l) => (
             <ListingRow key={l.id} listing={l} categories={categories} />
@@ -79,11 +81,12 @@ function ManageListingsPage() {
 
       {ended.length > 0 && (
         <section className="grid gap-3">
-          <h2 className="text-lg font-medium">Ended ({ended.length})</h2>
-          <p className="-mt-2 text-sm text-muted-foreground">
-            Not shown to donors. Edit one and set a new date, or leave the date
-            empty, to post it again.
-          </p>
+          <SectionTitle
+            count={ended.length}
+            description="Not shown to donors. Edit one and set a new date, or leave the date empty, to post it again."
+          >
+            Ended
+          </SectionTitle>
           {ended.map((l) => (
             <ListingRow key={l.id} listing={l} categories={categories} ended />
           ))}
@@ -106,22 +109,9 @@ function ListingRow({
   const update = useServerFn(updateOrgListing)
   const end = useServerFn(endOrgListing)
   const remove = useServerFn(deleteOrgListing)
+  const run = useAction()
   const [editing, setEditing] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
-
-  async function run(
-    fn: () => Promise<{ ok: boolean; error?: string }>,
-    done: string,
-  ) {
-    try {
-      const r = await fn()
-      if (!r.ok) return toast.error(r.error ?? 'Failed')
-      toast.success(done)
-      await router.invalidate()
-    } catch (err) {
-      toast.error(errorMessage(err))
-    }
-  }
 
   if (editing) {
     return (
@@ -158,30 +148,16 @@ function ListingRow({
   }
 
   return (
-    <Card className={`py-4 ${ended ? 'opacity-70' : ''}`}>
-      <CardContent className="grid gap-2">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="font-medium">
-            {listing.title}
-            {listing.quantity ? ` (${listing.quantity})` : ''}
-          </span>
-          <span className="text-xs text-muted-foreground">
-            {listing.expiresAt
-              ? `${ended ? 'Ended' : 'Needed until'} ${new Date(listing.expiresAt).toLocaleDateString()}`
-              : 'Ongoing need'}
-          </span>
-        </div>
-        {listing.description && (
-          <p className="text-sm">{listing.description}</p>
-        )}
-        <div className="flex flex-wrap gap-1">
-          {listing.categories.map((c) => (
-            <Badge key={c.slug} variant="outline" className="text-xs">
-              {c.name}
-            </Badge>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
+    <RecordCard
+      muted={ended}
+      title={`${listing.title}${listing.quantity ? ` (${listing.quantity})` : ''}`}
+      aside={
+        listing.expiresAt
+          ? `${ended ? 'Ended' : 'Needed until'} ${new Date(listing.expiresAt).toLocaleDateString()}`
+          : 'Ongoing need'
+      }
+      actions={
+        <>
           <Button size="sm" variant="outline" onClick={() => setEditing(true)}>
             {ended ? 'Edit and repost' : 'Edit'}
           </Button>
@@ -230,8 +206,17 @@ function ListingRow({
               Delete
             </Button>
           )}
-        </div>
-      </CardContent>
-    </Card>
+        </>
+      }
+    >
+      {listing.description && <p>{listing.description}</p>}
+      <div className="flex flex-wrap gap-1">
+        {listing.categories.map((c) => (
+          <Badge key={c.slug} variant="outline">
+            {c.name}
+          </Badge>
+        ))}
+      </div>
+    </RecordCard>
   )
 }

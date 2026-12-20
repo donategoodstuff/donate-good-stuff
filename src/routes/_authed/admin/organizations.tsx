@@ -1,20 +1,23 @@
-import {
-  Link,
-  createFileRoute,
-  useNavigate,
-  useRouter,
-} from '@tanstack/react-router'
+import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
-import { toast } from 'sonner'
 import { z } from 'zod'
-import { errorMessage } from '#/components/auth-card'
+import {
+  DetailList,
+  EmptyState,
+  FilterTab,
+  FilterTabs,
+  PageHeader,
+  RecordCard,
+  SearchBox,
+  TabCount,
+} from '#/components/page'
 import { OrgStatusBadge } from '#/components/status-badge'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
-import { Card, CardContent } from '#/components/ui/card'
 import { Input } from '#/components/ui/input'
 import { adminChangeOrgStatus, adminListOrgs } from '#/functions/organizations'
+import { useAction } from '#/hooks/use-action'
 import { STATUS_TRANSITIONS } from '#/lib/org-schema'
 import type { OrgStatus, StatusAction } from '#/lib/org-schema'
 
@@ -65,55 +68,39 @@ function AdminOrganizationsPage() {
   const navigate = useNavigate({ from: Route.fullPath })
 
   return (
-    <div className="grid gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-2xl font-semibold">Organizations</h1>
-        <form
-          method="get"
-          className="flex gap-2"
-          onSubmit={(e) => {
-            e.preventDefault()
-            const q = String(
-              new FormData(e.currentTarget).get('q') ?? '',
-            ).trim()
-            navigate({ search: (prev) => ({ ...prev, q: q || undefined }) })
-          }}
-        >
-          <Input
-            name="q"
+    <div className="grid gap-6">
+      <PageHeader
+        title="Organizations"
+        description="Review new organizations and manage the directory."
+        actions={
+          <SearchBox
             placeholder="Name, EIN, or city"
-            defaultValue={search.q ?? ''}
-            className="w-56"
+            defaultValue={search.q}
+            onSearch={(q) => navigate({ search: (prev) => ({ ...prev, q }) })}
           />
-          <Button type="submit" variant="outline">
-            Search
-          </Button>
-        </form>
-      </div>
+        }
+      />
 
-      <nav className="flex flex-wrap gap-2">
+      <FilterTabs label="Status">
         {TABS.map((t) => (
-          <Button
-            key={t.status}
-            asChild
-            size="sm"
-            variant={t.status === status ? 'default' : 'outline'}
-          >
+          <FilterTab key={t.status} active={t.status === status}>
             <Link
               from={Route.fullPath}
               search={(prev) => ({ ...prev, status: t.status })}
             >
-              {t.label} ({counts[t.status] ?? 0})
+              {t.label} <TabCount n={counts[t.status]} />
             </Link>
-          </Button>
+          </FilterTab>
         ))}
-      </nav>
+      </FilterTabs>
 
-      {orgs.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Nothing here.</p>
-      ) : (
-        orgs.map((o) => <OrgReviewCard key={o.id} org={o} />)
-      )}
+      <div className="grid gap-3">
+        {orgs.length === 0 ? (
+          <EmptyState>No organizations here.</EmptyState>
+        ) : (
+          orgs.map((o) => <OrgReviewCard key={o.id} org={o} />)
+        )}
+      </div>
     </div>
   )
 }
@@ -121,8 +108,8 @@ function AdminOrganizationsPage() {
 type Org = Awaited<ReturnType<typeof adminListOrgs>>['orgs'][number]
 
 function OrgReviewCard({ org }: { org: Org }) {
-  const router = useRouter()
   const changeStatus = useServerFn(adminChangeOrgStatus)
+  const run = useAction()
   const [reasonFor, setReasonFor] = useState<StatusAction | null>(null)
   const [reason, setReason] = useState('')
   const [busy, setBusy] = useState(false)
@@ -130,125 +117,56 @@ function OrgReviewCard({ org }: { org: Org }) {
     STATUS_TRANSITIONS[org.status],
   ) as Array<StatusAction>
 
-  async function run(action: StatusAction) {
+  async function act(action: StatusAction) {
     if (NEEDS_REASON.includes(action) && reasonFor !== action) {
       setReasonFor(action)
       return
     }
     setBusy(true)
-    try {
-      const result = await changeStatus({
-        data: { organizationId: org.id, action, reason: reason || undefined },
-      })
-      if (!result.ok) {
-        toast.error(result.error)
-        return
-      }
-      toast.success(`${org.name}: ${ACTION_DONE[action]}`)
+    const ok = await run(
+      () =>
+        changeStatus({
+          data: { organizationId: org.id, action, reason: reason || undefined },
+        }),
+      `${org.name}: ${ACTION_DONE[action]}`,
+    )
+    setBusy(false)
+    if (ok) {
       setReasonFor(null)
       setReason('')
-      await router.invalidate()
-    } catch (err) {
-      toast.error(errorMessage(err))
-    } finally {
-      setBusy(false)
     }
   }
 
+  const owners =
+    org.owners
+      .map(
+        (u) => [u.firstName, u.lastName].filter(Boolean).join(' ') || u.email,
+      )
+      .join(', ') || '—'
+
   return (
-    <Card className="py-4">
-      <CardContent className="grid gap-3">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <div className="font-medium">{org.name}</div>
-            <div className="text-sm text-muted-foreground">
-              EIN {org.ein} · registered{' '}
-              {new Date(org.createdAt).toLocaleDateString()}
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {!org.hasLocation && (
-              <Badge
-                variant="destructive"
-                title="ZIP code not in the zip table"
-              >
-                No map location
-              </Badge>
-            )}
-            <OrgStatusBadge status={org.status} />
-          </div>
-        </div>
-        <p className="text-sm">{org.mission}</p>
-        <div className="grid gap-1 text-sm text-muted-foreground md:grid-cols-2">
-          <span>
-            {org.address}, {org.city}, {org.state} {org.zip}
-          </span>
-          <span>
-            {org.email} · {org.phone}
-          </span>
-          {org.website && (
-            <a
-              href={org.website}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="underline"
-            >
-              {org.website}
-            </a>
+    <RecordCard
+      title={org.name}
+      meta={`EIN ${org.ein} · registered ${new Date(org.createdAt).toLocaleDateString()}`}
+      aside={
+        <>
+          {!org.hasLocation && (
+            <Badge variant="destructive" title="ZIP code not in the zip table">
+              No map location
+            </Badge>
           )}
-          <span>
-            Owner:{' '}
-            {org.owners
-              .map(
-                (u) =>
-                  [u.firstName, u.lastName].filter(Boolean).join(' ') ||
-                  u.email,
-              )
-              .join(', ') || '—'}
-          </span>
-        </div>
-        {org.statusReason && (
-          <p className="text-sm">
-            <span className="text-muted-foreground">Reason: </span>
-            {org.statusReason}
-          </p>
-        )}
-
-        {reasonFor && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Input
-              autoFocus
-              placeholder={`Reason to ${reasonFor} (shown to the organization)`}
-              value={reason}
-              onChange={(e) => setReason(e.target.value)}
-              className="max-w-md"
-            />
-            <Button
-              size="sm"
-              variant="destructive"
-              disabled={busy}
-              onClick={() => run(reasonFor)}
-            >
-              Confirm {ACTION_LABEL[reasonFor].toLowerCase()}
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setReasonFor(null)}
-            >
-              Cancel
-            </Button>
-          </div>
-        )}
-
-        <div className="flex flex-wrap gap-2">
+          <OrgStatusBadge status={org.status} />
+        </>
+      }
+      actions={
+        <>
           {actions.map((a) => (
             <Button
               key={a}
               size="sm"
               variant={NEEDS_REASON.includes(a) ? 'outline' : 'default'}
               disabled={busy || reasonFor === a}
-              onClick={() => run(a)}
+              onClick={() => act(a)}
             >
               {ACTION_LABEL[a]}
             </Button>
@@ -265,8 +183,54 @@ function OrgReviewCard({ org }: { org: Org }) {
               </Link>
             </Button>
           )}
+        </>
+      }
+    >
+      <p>{org.mission}</p>
+      <DetailList
+        items={[
+          ['Address', `${org.address}, ${org.city}, ${org.state} ${org.zip}`],
+          ['Contact', `${org.email} · ${org.phone}`],
+          [
+            'Website',
+            org.website && (
+              <a
+                href={org.website}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="text-primary underline"
+              >
+                {org.website}
+              </a>
+            ),
+          ],
+          ['Owner', owners],
+          ['Reason', org.statusReason],
+        ]}
+      />
+      {reasonFor && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Input
+            autoFocus
+            aria-label={`Reason to ${reasonFor}`}
+            placeholder={`Reason to ${reasonFor} (shown to the organization)`}
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            className="max-w-md"
+          />
+          <Button
+            size="sm"
+            variant="destructive"
+            disabled={busy}
+            onClick={() => act(reasonFor)}
+          >
+            Confirm {ACTION_LABEL[reasonFor].toLowerCase()}
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => setReasonFor(null)}>
+            Cancel
+          </Button>
         </div>
-      </CardContent>
-    </Card>
+      )}
+    </RecordCard>
   )
 }

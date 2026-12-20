@@ -2,13 +2,10 @@ import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import {
-  Field,
-  FormError,
-  errorMessage,
-  formValues,
-} from '#/components/auth-card'
-import { Badge } from '#/components/ui/badge'
+import { FormError, errorMessage, formValues } from '#/components/auth-card'
+import { PageHeader } from '#/components/page'
+import { RoleBadge } from '#/components/status-badge'
+import { TextField } from '#/components/form-controls'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import { updatePassword, updateProfile } from '#/functions/auth'
@@ -53,10 +50,10 @@ function AccountPage() {
 
   return (
     <div className="grid gap-6">
-      <div className="flex items-center gap-3">
-        <h1 className="text-2xl font-semibold">Your account</h1>
-        {user.role === 'ADMIN' && <Badge>Admin</Badge>}
-      </div>
+      <PageHeader
+        title="Your account"
+        badge={user.role === 'ADMIN' && <RoleBadge role="ADMIN" />}
+      />
       <Card>
         <CardHeader>
           <CardTitle>Profile</CardTitle>
@@ -68,7 +65,7 @@ function AccountPage() {
             className="grid max-w-md gap-4"
           >
             <FormError message={profileError} />
-            <Field
+            <TextField
               label="Email"
               name="email"
               value={user.email}
@@ -76,13 +73,13 @@ function AccountPage() {
               readOnly
             />
             <div className="grid grid-cols-2 gap-3">
-              <Field
+              <TextField
                 label="First name"
                 name="firstName"
                 defaultValue={user.firstName ?? ''}
                 required
               />
-              <Field
+              <TextField
                 label="Last name"
                 name="lastName"
                 defaultValue={user.lastName ?? ''}
@@ -105,7 +102,7 @@ function AccountPage() {
             className="grid max-w-md gap-4"
           >
             <FormError message={passwordError} />
-            <Field
+            <TextField
               label="New password (8+ characters)"
               name="password"
               type="password"

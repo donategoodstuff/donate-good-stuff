@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { OrgProfileForm } from '#/components/org-profile-form'
+import { PageHeader } from '#/components/page'
 import { listCauseAreas, registerOrg } from '#/functions/organizations'
 
 export const Route = createFileRoute('/_authed/register-organization')({
@@ -18,12 +19,10 @@ function RegisterOrganizationPage() {
 
   return (
     <div className="grid gap-6">
-      <div className="grid gap-1">
-        <h1 className="text-2xl font-semibold">Register your organization</h1>
-        <p className="text-sm text-muted-foreground">
-          It's free. Once an admin approves it, donors can find you in search.
-        </p>
-      </div>
+      <PageHeader
+        title="Register your organization"
+        description="It's free. Once an admin approves it, donors can find you in search."
+      />
       <OrgProfileForm
         causes={causes}
         submitLabel="Register organization"

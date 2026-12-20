@@ -9,11 +9,11 @@ import { useState } from 'react'
 import { z } from 'zod'
 import {
   AuthCard,
-  Field,
   FormError,
   errorMessage,
   formValues,
 } from '#/components/auth-card'
+import { TextField } from '#/components/form-controls'
 import { Button } from '#/components/ui/button'
 import { signIn } from '#/functions/auth'
 import { safeRedirect } from '#/lib/safe-redirect'
@@ -69,14 +69,14 @@ function LoginPage() {
     >
       <form method="post" onSubmit={onSubmit} className="grid gap-4">
         <FormError message={error} />
-        <Field
+        <TextField
           label="Email"
           name="email"
           type="email"
           autoComplete="email"
           required
         />
-        <Field
+        <TextField
           label="Password"
           name="password"
           type="password"

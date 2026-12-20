@@ -42,6 +42,29 @@ Rules:
 - **IconBadge / Panel / Section** in `src/components/prose.tsx` build the warm pages.
 - **Logo** (`src/components/logo.tsx`): today the old site's 155×154 PNG on a white circle (`public/brand/logo-155.png`, downloaded from donategoodstuff.org 2026-12-20). Replace with an SVG from Jen; keep the white circle only if the SVG has no background.
 
+## Layout components
+
+Every page is built from the shared parts in `src/components/page.tsx`, `status-badge.tsx`, `form-controls.tsx` and `prose.tsx`. Do not hand-style these patterns in a page.
+
+| Pattern                         | Component                                                          | Style                                       |
+| ------------------------------- | ------------------------------------------------------------------ | ------------------------------------------- |
+| Page title                      | `PageHeader` (title, description, actions, eyebrow, badge)         | Lora 3xl/4xl. Only the home hero is larger. |
+| Content-page section            | `Section` (prose.tsx)                                              | Lora 2xl, optional icon badge               |
+| App section / list heading      | `SectionTitle` (count, description)                                | Lora xl                                     |
+| Card heading                    | shadcn `CardTitle`                                                 | Lora lg                                     |
+| List item                       | `RecordCard` (title, meta, aside, body, actions)                   | Card; title Source Sans semibold            |
+| Label/value rows                | `DetailList`                                                       |                                             |
+| Sub-navigation                  | `SectionNav` + `Button asChild variant="ghost"` + `sectionNavItem` | Active page: pale green                     |
+| Status filter                   | `FilterTabs` / `FilterTab` / `TabCount`                            | Active: deep green; others outline          |
+| List search                     | `SearchBox`                                                        |                                             |
+| Empty list                      | `EmptyState`                                                       | Dashed border                               |
+| Status                          | `OrgStatusBadge`, `NominationStatusBadge`, `RoleBadge`             |                                             |
+| How an org takes donations      | `ServiceBadges`                                                    | `soft` chips                                |
+| Categories, cause areas         | `TagList`                                                          | `outline` chips                             |
+| Text input                      | `TextField`                                                        | Label + Input + hint/error                  |
+| Checkbox / state picker         | `CheckboxField`, `StateSelect`                                     | shadcn Checkbox / Select                    |
+| Toast + refresh after an action | `useAction()` (src/hooks)                                          |                                             |
+
 ## Waiting on Jen
 
 1. **Logo source file** (SVG or AI). The PNG blurs above ~56px.

@@ -3,12 +3,12 @@ import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import {
   AuthCard,
-  Field,
   FormError,
   errorMessage,
   formValues,
 } from '#/components/auth-card'
 import { Alert, AlertDescription } from '#/components/ui/alert'
+import { TextField } from '#/components/form-controls'
 import { Button } from '#/components/ui/button'
 import { requestPasswordReset } from '#/functions/auth'
 
@@ -47,7 +47,7 @@ function ForgotPasswordPage() {
       ) : (
         <form method="post" onSubmit={onSubmit} className="grid gap-4">
           <FormError message={error} />
-          <Field
+          <TextField
             label="Email"
             name="email"
             type="email"

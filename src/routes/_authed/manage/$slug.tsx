@@ -1,6 +1,12 @@
 import { Link, Outlet, createFileRoute } from '@tanstack/react-router'
+import {
+  EmptyState,
+  PageHeader,
+  SectionNav,
+  sectionNavItem,
+} from '#/components/page'
 import { OrgStatusBadge } from '#/components/status-badge'
-import { Alert, AlertDescription } from '#/components/ui/alert'
+import { Button } from '#/components/ui/button'
 import { getManagedOrg } from '#/functions/manage'
 
 // Layout for an org's manage pages. Access is checked on the server
@@ -11,85 +17,75 @@ export const Route = createFileRoute('/_authed/manage/$slug')({
     meta: [{ title: `Manage ${loaderData?.name ?? ''} · Donate Good Stuff` }],
   }),
   notFoundComponent: () => (
-    <Alert variant="destructive">
-      <AlertDescription>
-        You can't manage this organization.{' '}
-        <Link to="/my-organizations" className="underline">
-          Back to my organizations
-        </Link>
-      </AlertDescription>
-    </Alert>
+    <div className="grid gap-6">
+      <PageHeader title="Organization not found" />
+      <EmptyState
+        action={
+          <Button asChild variant="outline" size="sm">
+            <Link to="/my-organizations">Back to my organizations</Link>
+          </Button>
+        }
+      >
+        You can't manage this organization.
+      </EmptyState>
+    </div>
   ),
   component: ManageLayout,
 })
 
 function ManageLayout() {
   const org = Route.useLoaderData()
-  const tab = 'text-muted-foreground hover:text-foreground'
-  const active = { className: 'text-foreground underline underline-offset-4' }
+  const showReason =
+    org.statusReason &&
+    (org.status === 'REJECTED' || org.status === 'SUSPENDED')
   return (
     <div className="grid gap-6">
-      <div className="grid gap-2">
-        <Link
-          to="/my-organizations"
-          className="text-sm text-muted-foreground underline"
-        >
-          ← My organizations
-        </Link>
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold">{org.name}</h1>
-          <OrgStatusBadge status={org.status} />
-        </div>
-        {org.status === 'PENDING' && (
-          <p className="text-sm text-muted-foreground">
-            You can add listings now. They appear in search once an admin
-            approves your organization.
-          </p>
-        )}
-        {org.statusReason &&
-          (org.status === 'REJECTED' || org.status === 'SUSPENDED') && (
-            <p className="text-sm">
-              <span className="text-muted-foreground">Reason: </span>
-              {org.statusReason}
-            </p>
-          )}
-      </div>
-      <nav className="flex gap-4 border-b pb-2 text-sm">
-        <Link
-          to="/manage/$slug"
-          params={{ slug: org.slug }}
-          className={tab}
-          activeProps={active}
-          activeOptions={{ exact: true }}
-        >
-          Listings
-        </Link>
-        <Link
-          to="/manage/$slug/profile"
-          params={{ slug: org.slug }}
-          className={tab}
-          activeProps={active}
-        >
-          Profile
-        </Link>
-        <Link
-          to="/manage/$slug/members"
-          params={{ slug: org.slug }}
-          className={tab}
-          activeProps={active}
-        >
-          Members
-        </Link>
-        {org.status === 'APPROVED' && (
-          <Link
-            to="/orgs/$slug"
-            params={{ slug: org.slug }}
-            className={`${tab} ml-auto`}
-          >
-            View public page
+      <PageHeader
+        eyebrow={
+          <Link to="/my-organizations" className="underline">
+            ← My organizations
           </Link>
-        )}
-      </nav>
+        }
+        title={org.name}
+        badge={<OrgStatusBadge status={org.status} />}
+        description={
+          org.status === 'PENDING'
+            ? 'You can add listings now. They appear in search once an admin approves your organization.'
+            : showReason
+              ? `Reason: ${org.statusReason}`
+              : undefined
+        }
+        actions={
+          org.status === 'APPROVED' && (
+            <Button asChild variant="outline" size="sm">
+              <Link to="/orgs/$slug" params={{ slug: org.slug }}>
+                View public page
+              </Link>
+            </Button>
+          )
+        }
+      />
+      <SectionNav label="Manage organization">
+        <Button asChild variant="ghost" size="sm" className={sectionNavItem}>
+          <Link
+            to="/manage/$slug"
+            params={{ slug: org.slug }}
+            activeOptions={{ exact: true }}
+          >
+            Listings
+          </Link>
+        </Button>
+        <Button asChild variant="ghost" size="sm" className={sectionNavItem}>
+          <Link to="/manage/$slug/profile" params={{ slug: org.slug }}>
+            Profile
+          </Link>
+        </Button>
+        <Button asChild variant="ghost" size="sm" className={sectionNavItem}>
+          <Link to="/manage/$slug/members" params={{ slug: org.slug }}>
+            Members
+          </Link>
+        </Button>
+      </SectionNav>
       <Outlet />
     </div>
   )

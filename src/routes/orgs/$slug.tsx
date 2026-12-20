@@ -1,6 +1,14 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import {
+  EmptyState,
+  PageHeader,
+  RecordCard,
+  SectionTitle,
+} from '#/components/page'
+import { ServiceBadges, TagList } from '#/components/status-badge'
 import { Badge } from '#/components/ui/badge'
+import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import { getOrgProfile } from '#/functions/search'
 import { DAY_NAMES, formatTime, isOpenNow } from '#/lib/hours'
@@ -14,14 +22,17 @@ export const Route = createFileRoute('/orgs/$slug')({
     ],
   }),
   notFoundComponent: () => (
-    <div className="grid gap-2">
-      <h1 className="text-2xl font-semibold">Organization not found</h1>
-      <p className="text-muted-foreground">
-        It may have moved, or it is not listed yet.{' '}
-        <Link to="/search" className="underline">
-          Search again
-        </Link>
-      </p>
+    <div className="grid gap-6">
+      <PageHeader title="Organization not found" />
+      <EmptyState
+        action={
+          <Button asChild variant="outline" size="sm">
+            <Link to="/search">Search again</Link>
+          </Button>
+        }
+      >
+        It may have moved, or it is not listed yet.
+      </EmptyState>
     </div>
   ),
   component: OrgProfilePage,
@@ -31,58 +42,45 @@ function OrgProfilePage() {
   const org = Route.useLoaderData()
   return (
     <div className="grid gap-6">
+      <PageHeader
+        eyebrow={
+          <Link to="/search" className="underline">
+            ← Back to search
+          </Link>
+        }
+        title={org.name}
+        description={org.mission}
+      />
       <div className="grid gap-2">
-        <Link to="/search" className="text-sm text-muted-foreground underline">
-          ← Back to search
-        </Link>
-        <h1 className="text-4xl font-semibold">{org.name}</h1>
-        <p className="max-w-prose text-muted-foreground">{org.mission}</p>
-        <div className="flex flex-wrap gap-2">
-          {org.pickup && <Badge variant="soft">Pickup available</Badge>}
-          {org.mailIn && <Badge variant="soft">Accepts mail-in</Badge>}
-          {org.byAppointment && (
-            <Badge variant="outline">Drop-off by appointment</Badge>
-          )}
-          {org.causes.map((c) => (
-            <Badge key={c} variant="outline">
-              {c}
-            </Badge>
-          ))}
-        </div>
+        <ServiceBadges
+          pickup={org.pickup}
+          mailIn={org.mailIn}
+          byAppointment={org.byAppointment}
+        />
+        <TagList tags={org.causes} />
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
         <section className="grid content-start gap-3 md:col-span-2">
-          <h2 className="text-lg font-medium">What they need now</h2>
+          <SectionTitle count={org.listings.length}>
+            What they need now
+          </SectionTitle>
           {org.listings.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No current requests.
-            </p>
+            <EmptyState>No current requests.</EmptyState>
           ) : (
             org.listings.map((l) => (
-              <Card key={l.id} className="py-4">
-                <CardContent className="grid gap-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-medium">
-                      {l.title}
-                      {l.quantity ? ` (${l.quantity})` : ''}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      {l.expiresAt
-                        ? `Needed until ${new Date(l.expiresAt).toLocaleDateString()}`
-                        : 'Ongoing need'}
-                    </span>
-                  </div>
-                  {l.description && <p className="text-sm">{l.description}</p>}
-                  <div className="flex flex-wrap gap-1">
-                    {l.categories.map((c) => (
-                      <Badge key={c} variant="outline" className="text-xs">
-                        {c}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              <RecordCard
+                key={l.id}
+                title={`${l.title}${l.quantity ? ` (${l.quantity})` : ''}`}
+                aside={
+                  l.expiresAt
+                    ? `Needed until ${new Date(l.expiresAt).toLocaleDateString()}`
+                    : 'Ongoing need'
+                }
+              >
+                {l.description && <p>{l.description}</p>}
+                <TagList tags={l.categories} />
+              </RecordCard>
             ))
           )}
         </section>
@@ -90,7 +88,7 @@ function OrgProfilePage() {
         <aside className="grid content-start gap-4">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Drop-off</CardTitle>
+              <CardTitle>Drop-off</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 text-sm">
               <address className="not-italic">
@@ -103,19 +101,22 @@ function OrgProfilePage() {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Contact</CardTitle>
+              <CardTitle>Contact</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-1 text-sm">
-              <a href={`tel:${org.phone}`} className="underline">
+              <a href={`tel:${org.phone}`} className="text-primary underline">
                 {org.phone}
               </a>
-              <a href={`mailto:${org.email}`} className="underline">
+              <a
+                href={`mailto:${org.email}`}
+                className="text-primary underline"
+              >
                 {org.email}
               </a>
               {org.website && (
                 <a
                   href={org.website}
-                  className="underline"
+                  className="text-primary underline"
                   target="_blank"
                   rel="noreferrer noopener"
                 >

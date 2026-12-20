@@ -177,7 +177,7 @@ function Home() {
       {/* Support our work */}
       <section className="grid gap-6">
         <div className="mx-auto grid max-w-3xl gap-3 text-center">
-          <h2 className="text-3xl font-semibold">Support Our Work</h2>
+          <h2 className="text-2xl font-semibold">Support Our Work</h2>
           <p className="text-lg">
             We run 100% on donations and volunteers. When we say 'you make this
             happen', we truly mean it. We wouldn't exist without your support.

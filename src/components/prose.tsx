@@ -1,3 +1,4 @@
+import { PageHeader } from '#/components/page'
 import { cn } from '#/lib/utils'
 import type { LucideIcon } from 'lucide-react'
 
@@ -42,10 +43,7 @@ export function ContentPage({
 }) {
   return (
     <article className="mx-auto grid max-w-3xl gap-10">
-      <header className="grid gap-3 border-b pb-8">
-        <h1 className="text-4xl font-semibold md:text-5xl">{title}</h1>
-        {lead && <p className="text-xl text-muted-foreground">{lead}</p>}
-      </header>
+      <PageHeader title={title} description={lead} className="border-b pb-8" />
       {children}
     </article>
   )

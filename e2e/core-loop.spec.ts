@@ -125,7 +125,9 @@ test('register → approve → list → find', async ({ page }) => {
   await page.getByLabel('Item needed').fill(ITEM)
   await page.getByLabel('Sports and Recreation').check()
   await page.getByRole('button', { name: 'Add listing' }).click()
-  await expect(page.getByText('Current needs (1)')).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: /Current needs\s*\(1\)/ }),
+  ).toBeVisible()
 
   // 5. A donor (signed out) finds it by ZIP and item.
   await signOut(page)

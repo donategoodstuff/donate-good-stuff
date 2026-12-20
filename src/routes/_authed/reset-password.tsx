@@ -4,11 +4,11 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import {
   AuthCard,
-  Field,
   FormError,
   errorMessage,
   formValues,
 } from '#/components/auth-card'
+import { TextField } from '#/components/form-controls'
 import { Button } from '#/components/ui/button'
 import { updatePassword } from '#/functions/auth'
 
@@ -40,7 +40,7 @@ function ResetPasswordPage() {
     <AuthCard title="Choose a new password">
       <form method="post" onSubmit={onSubmit} className="grid gap-4">
         <FormError message={error} />
-        <Field
+        <TextField
           label="New password (8+ characters)"
           name="password"
           type="password"
