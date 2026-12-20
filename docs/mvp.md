@@ -78,7 +78,7 @@ OrganizationHours  organizationId, dayOfWeek 0–6, opensAt, closesAt
 Membership         userId, organizationId, role OWNER|MEMBER
 Invitation         organizationId, email, role, tokenHash, invitedById,
                    expiresAt, acceptedAt
-CauseArea          slug, name                (17, from the old signup form)
+CauseArea          slug, name                (17 + Other, from the old signup form)
 Category           slug, name, sortOrder, active   (admin-managed, ~18)
 Listing            organizationId, title, description, quantity?,
                    expiresAt?, searchVector (tsvector)

@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { prisma } from '#/db'
-import { requireAdmin } from '#/server/auth'
+import { requireAdmin } from '#/server/middleware'
 import { supabaseAdmin } from '#/server/supabase'
 import type { Prisma } from '#/generated/prisma/client'
 

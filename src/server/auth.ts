@@ -1,4 +1,3 @@
-import { createMiddleware } from '@tanstack/react-start'
 import { prisma } from '#/db'
 import { serverEnv } from './env'
 import { supabaseForRequest } from './supabase'
@@ -18,70 +17,57 @@ const sessionSelect = {
   status: true,
 } as const
 
-export class AuthError extends Error {
-  constructor(
-    message: string,
-    public readonly code: 'UNAUTHENTICATED' | 'FORBIDDEN',
-  ) {
-    super(message)
-  }
+type AuthIdentity = {
+  id: string
+  email?: string | null
+  userMetadata?: Record<string, unknown> | null
+}
+
+/**
+ * Load the Profile for a Supabase Auth user, creating it on first sight.
+ * Emails in BOOTSTRAP_ADMIN_EMAILS start as ADMIN.
+ */
+export async function ensureProfile(identity: AuthIdentity): Promise<SessionUser> {
+  const existing = await prisma.profile.findUnique({
+    where: { id: identity.id },
+    select: sessionSelect,
+  })
+  if (existing) return existing
+
+  const email = String(identity.email ?? '').toLowerCase()
+  const meta = identity.userMetadata ?? {}
+  return prisma.profile.upsert({
+    where: { id: identity.id },
+    update: {},
+    create: {
+      id: identity.id,
+      email,
+      firstName: typeof meta.first_name === 'string' ? meta.first_name : null,
+      lastName: typeof meta.last_name === 'string' ? meta.last_name : null,
+      role: serverEnv.bootstrapAdminEmails.includes(email) ? 'ADMIN' : 'USER',
+    },
+    select: sessionSelect,
+  })
 }
 
 /**
  * Who is signed in for this request, or null.
- * Verifies the Supabase JWT (getClaims), then loads or creates the Profile row.
- * A DISABLED profile counts as signed out.
+ * Verifies the Supabase JWT from the request cookies (getClaims).
+ * A DISABLED profile counts as signed out, and its session is cleared.
  */
 export async function getSessionUser(): Promise<SessionUser | null> {
   const supabase = supabaseForRequest()
   const { data, error } = await supabase.auth.getClaims()
   if (error || !data?.claims.sub) return null
 
-  const id = data.claims.sub
-  const email = String(data.claims.email ?? '').toLowerCase()
-
-  let profile = await prisma.profile.findUnique({
-    where: { id },
-    select: sessionSelect,
+  const profile = await ensureProfile({
+    id: data.claims.sub,
+    email: data.claims.email,
+    userMetadata: data.claims.user_metadata,
   })
-  if (!profile) {
-    const meta = (data.claims.user_metadata ?? {}) as Record<string, unknown>
-    profile = await prisma.profile.upsert({
-      where: { id },
-      update: {},
-      create: {
-        id,
-        email,
-        firstName: typeof meta.first_name === 'string' ? meta.first_name : null,
-        lastName: typeof meta.last_name === 'string' ? meta.last_name : null,
-        role: serverEnv.bootstrapAdminEmails.includes(email) ? 'ADMIN' : 'USER',
-      },
-      select: sessionSelect,
-    })
-  }
-
   if (profile.status === 'DISABLED') {
     await supabase.auth.signOut()
     return null
   }
   return profile
 }
-
-/** Server-function middleware: requires a signed-in, active user. */
-export const requireUser = createMiddleware({ type: 'function' }).server(
-  async ({ next }) => {
-    const user = await getSessionUser()
-    if (!user) throw new AuthError('Sign in required', 'UNAUTHENTICATED')
-    return next({ context: { user } })
-  },
-)
-
-/** Server-function middleware: requires a platform admin. */
-export const requireAdmin = createMiddleware({ type: 'function' })
-  .middleware([requireUser])
-  .server(async ({ next, context }) => {
-    if (context.user.role !== 'ADMIN') {
-      throw new AuthError('Admins only', 'FORBIDDEN')
-    }
-    return next()
-  })

@@ -1,7 +1,8 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { prisma } from '#/db'
-import { getSessionUser, requireUser } from '#/server/auth'
+import { ensureProfile, getSessionUser } from '#/server/auth'
+import { requireUser } from '#/server/middleware'
 import { serverEnv } from '#/server/env'
 import { supabaseForRequest } from '#/server/supabase'
 
@@ -18,10 +19,23 @@ export const signIn = createServerFn({ method: 'POST' })
     z.object({ email, password: z.string().min(1) }).parse(input),
   )
   .handler(async ({ data }) => {
-    const { error } = await supabaseForRequest().auth.signInWithPassword(data)
+    const supabase = supabaseForRequest()
+    const { data: session, error } = await supabase.auth.signInWithPassword(data)
+    if (error?.code === 'user_banned') {
+      return { ok: false as const, error: 'This account is disabled.' }
+    }
     if (error) return { ok: false as const, error: 'Email or password is wrong.' }
-    const user = await getSessionUser()
-    if (!user) return { ok: false as const, error: 'This account is disabled.' }
+    // The new session cookies are on the response, not this request, so check
+    // the profile by the user id that sign-in returned.
+    const profile = await ensureProfile({
+      id: session.user.id,
+      email: session.user.email,
+      userMetadata: session.user.user_metadata,
+    })
+    if (profile.status === 'DISABLED') {
+      await supabase.auth.signOut()
+      return { ok: false as const, error: 'This account is disabled.' }
+    }
     return { ok: true as const }
   })
 
