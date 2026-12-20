@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FormError, errorMessage } from '#/components/auth-card'
+import { CheckboxField } from '#/components/form-controls'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
@@ -101,18 +102,15 @@ export function ListingForm({
         <legend className="mb-2 text-sm font-medium">
           Categories (1 to 5)
         </legend>
-        <div className="grid grid-cols-2 gap-2 text-sm md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {categories.map((c) => (
-            <label key={c.slug} className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                name="categories"
-                value={c.slug}
-                defaultChecked={initial?.categorySlugs.includes(c.slug)}
-                className="size-4"
-              />
-              {c.name}
-            </label>
+            <CheckboxField
+              key={c.slug}
+              name="categories"
+              value={c.slug}
+              label={c.name}
+              defaultChecked={initial?.categorySlugs.includes(c.slug)}
+            />
           ))}
         </div>
       </fieldset>

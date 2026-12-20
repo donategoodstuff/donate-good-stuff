@@ -8,6 +8,13 @@ import { Button } from '#/components/ui/button'
 import { Card, CardContent } from '#/components/ui/card'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '#/components/ui/select'
 import { Textarea } from '#/components/ui/textarea'
 import {
   adminListNominations,
@@ -32,9 +39,6 @@ export const Route = createFileRoute('/_authed/admin/nominations')({
   head: () => ({ meta: [{ title: 'Admin: nominations · Donate Good Stuff' }] }),
   component: AdminNominationsPage,
 })
-
-const selectClass =
-  'h-9 rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50'
 
 function AdminNominationsPage() {
   const { counts, nominations } = Route.useLoaderData()
@@ -150,18 +154,18 @@ function NominationCard({ nomination: n }: { nomination: Nomination }) {
         >
           <div className="grid gap-2">
             <Label htmlFor={`status-${n.id}`}>Status</Label>
-            <select
-              id={`status-${n.id}`}
-              name="status"
-              defaultValue={n.status}
-              className={selectClass}
-            >
-              {NOMINATION_STATUSES.map((s) => (
-                <option key={s} value={s}>
-                  {LABEL[s]}
-                </option>
-              ))}
-            </select>
+            <Select name="status" defaultValue={n.status}>
+              <SelectTrigger id={`status-${n.id}`} className="w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {NOMINATION_STATUSES.map((s) => (
+                  <SelectItem key={s} value={s}>
+                    {LABEL[s]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <div className="grid gap-2">
             <Label htmlFor={`notes-${n.id}`}>Notes</Label>

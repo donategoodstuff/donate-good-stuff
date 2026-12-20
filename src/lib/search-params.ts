@@ -2,6 +2,8 @@ import { z } from 'zod'
 
 export const DISTANCE_OPTIONS = [5, 10, 25, 50, 100] as const
 export const DEFAULT_DISTANCE = 25
+/** Select value for "All categories" (Radix Select items cannot be ''). */
+export const ALL_CATEGORIES = 'all'
 
 // The router parses search params as JSON, so "55104" arrives as a number.
 // Turn numbers back into strings before validating text fields.
@@ -27,7 +29,10 @@ export const searchParamsSchema = z.object({
   lng: z.coerce.number().min(-180).max(180).optional().catch(undefined),
   mi: z.coerce.number().int().min(1).max(500).optional().catch(undefined),
   q: text(100).catch(undefined),
-  cat: text(60).catch(undefined),
+  cat: text(60)
+    .transform((v) => (v === ALL_CATEGORIES ? undefined : v))
+    .optional()
+    .catch(undefined),
   org: text(100).catch(undefined),
   pickup: z.coerce.boolean().optional().catch(undefined),
 })

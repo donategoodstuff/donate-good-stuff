@@ -2,6 +2,7 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { FormError, errorMessage } from '#/components/auth-card'
+import { NO_STATE, StateSelect } from '#/components/form-controls'
 import { Alert, AlertDescription } from '#/components/ui/alert'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
@@ -9,7 +10,6 @@ import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
 import { submitNomination } from '#/functions/nominations'
 import { nominationInputSchema } from '#/lib/nomination-schema'
-import { US_STATES } from '#/lib/org-schema'
 import type { NominationInput } from '#/lib/nomination-schema'
 
 export const Route = createFileRoute('/nominate')({
@@ -18,9 +18,6 @@ export const Route = createFileRoute('/nominate')({
   }),
   component: NominatePage,
 })
-
-const selectClass =
-  'h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50'
 
 function NominatePage() {
   const submit = useServerFn(submitNomination)
@@ -38,7 +35,7 @@ function NominatePage() {
       website: s('website'),
       address: s('address'),
       city: s('city'),
-      state: s('state'),
+      state: s('state') === NO_STATE ? '' : s('state'),
       zip: s('zip'),
       nominatorFirstName: s('nominatorFirstName'),
       nominatorLastName: s('nominatorLastName'),
@@ -114,19 +111,12 @@ function NominatePage() {
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-2">
                 <Label htmlFor="state">State</Label>
-                <select
+                <StateSelect
                   id="state"
                   name="state"
-                  className={selectClass}
                   defaultValue="MN"
-                >
-                  <option value="">—</option>
-                  {US_STATES.map(([code, name]) => (
-                    <option key={code} value={code}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
+                  allowNone
+                />
               </div>
               <Field
                 label="ZIP code"

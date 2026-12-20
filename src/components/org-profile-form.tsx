@@ -1,17 +1,15 @@
 import { useState } from 'react'
 import { FormError, errorMessage } from '#/components/auth-card'
+import { CheckboxField, StateSelect } from '#/components/form-controls'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
 import { Textarea } from '#/components/ui/textarea'
 import { DAY_NAMES } from '#/lib/hours'
-import { US_STATES, organizationInputSchema } from '#/lib/org-schema'
+import { organizationInputSchema } from '#/lib/org-schema'
 import type { DayHours } from '#/lib/hours'
 import type { OrganizationInput } from '#/lib/org-schema'
-
-const selectClass =
-  'h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50'
 
 // Monday first, Sunday last.
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0]
@@ -208,18 +206,11 @@ export function OrgProfileForm({
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
               <Label htmlFor="state">State</Label>
-              <select
+              <StateSelect
                 id="state"
                 name="state"
-                className={selectClass}
                 defaultValue={initial?.state ?? 'MN'}
-              >
-                {US_STATES.map(([code, name]) => (
-                  <option key={code} value={code}>
-                    {name}
-                  </option>
-                ))}
-              </select>
+              />
               {fe('state')}
             </div>
             <Field
@@ -240,18 +231,18 @@ export function OrgProfileForm({
           <CardTitle className="text-base">Donation drop-off</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4">
-          <div className="flex flex-wrap gap-6 text-sm">
-            <Check
+          <div className="flex flex-wrap gap-6">
+            <CheckboxField
               name="byAppointment"
               label="Drop-off by appointment"
               defaultChecked={initial?.byAppointment}
             />
-            <Check
+            <CheckboxField
               name="mailIn"
               label="Mail-in donations accepted"
               defaultChecked={initial?.mailIn}
             />
-            <Check
+            <CheckboxField
               name="pickup"
               label="We can pick up donations"
               defaultChecked={initial?.pickup}
@@ -265,20 +256,17 @@ export function OrgProfileForm({
                   key={d}
                   className="flex flex-wrap items-center gap-3 text-sm"
                 >
-                  <label className="flex w-32 items-center gap-2">
-                    <input
-                      type="checkbox"
-                      className="size-4"
-                      checked={days[d].open}
-                      onChange={(e) =>
-                        setDays((prev) => ({
-                          ...prev,
-                          [d]: { ...prev[d], open: e.target.checked },
-                        }))
-                      }
-                    />
-                    {DAY_NAMES[d]}
-                  </label>
+                  <CheckboxField
+                    className="w-32"
+                    label={DAY_NAMES[d]}
+                    checked={days[d].open}
+                    onCheckedChange={(checked) =>
+                      setDays((prev) => ({
+                        ...prev,
+                        [d]: { ...prev[d], open: checked === true },
+                      }))
+                    }
+                  />
                   {days[d].open ? (
                     <>
                       <Input
@@ -322,18 +310,15 @@ export function OrgProfileForm({
         <CardHeader>
           <CardTitle className="text-base">Cause areas</CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-2 text-sm md:grid-cols-3">
+        <CardContent className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {causes.map((c) => (
-            <label key={c.slug} className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                name="causes"
-                value={c.slug}
-                defaultChecked={initial?.causeSlugs.includes(c.slug)}
-                className="size-4"
-              />
-              {c.name}
-            </label>
+            <CheckboxField
+              key={c.slug}
+              name="causes"
+              value={c.slug}
+              label={c.name}
+              defaultChecked={initial?.causeSlugs.includes(c.slug)}
+            />
           ))}
         </CardContent>
       </Card>
@@ -364,27 +349,5 @@ function Field(
       />
       {error}
     </div>
-  )
-}
-
-function Check({
-  name,
-  label,
-  defaultChecked,
-}: {
-  name: string
-  label: string
-  defaultChecked?: boolean
-}) {
-  return (
-    <label className="flex items-center gap-2">
-      <input
-        type="checkbox"
-        name={name}
-        defaultChecked={defaultChecked}
-        className="size-4"
-      />
-      {label}
-    </label>
   )
 }

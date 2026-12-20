@@ -10,6 +10,10 @@ describe('searchParamsSchema', () => {
   it('drops an invalid zip instead of failing', () => {
     expect(searchParamsSchema.parse({ zip: 'abc' }).zip).toBeUndefined()
   })
+  it('treats the "All categories" select value as no category', () => {
+    expect(searchParamsSchema.parse({ cat: 'all' }).cat).toBeUndefined()
+    expect(searchParamsSchema.parse({ cat: 'clothing' }).cat).toBe('clothing')
+  })
   it('keeps numeric item text as a string', () => {
     expect(searchParamsSchema.parse({ q: 2020 }).q).toBe('2020')
   })

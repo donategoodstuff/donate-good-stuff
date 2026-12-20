@@ -4,10 +4,19 @@ import { Alert, AlertDescription } from '#/components/ui/alert'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent } from '#/components/ui/card'
+import { Checkbox } from '#/components/ui/checkbox'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '#/components/ui/select'
 import { listCategories, searchOrgs } from '#/functions/search'
 import {
+  ALL_CATEGORIES,
   DEFAULT_DISTANCE,
   DISTANCE_OPTIONS,
   hasOrigin,
@@ -31,9 +40,6 @@ export const Route = createFileRoute('/search')({
   component: SearchPage,
 })
 
-const selectClass =
-  'h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50'
-
 function SearchPage() {
   const search = Route.useSearch()
   const { categories, results } = Route.useLoaderData()
@@ -54,7 +60,7 @@ function SearchPage() {
       lng: zip ? undefined : search.lng,
       mi: Number(f.get('mi')) || DEFAULT_DISTANCE,
       q: text('q'),
-      cat: text('cat'),
+      cat: text('cat') === ALL_CATEGORIES ? undefined : text('cat'),
       org: text('org'),
       pickup: f.get('pickup') === 'on' ? true : undefined,
     }
@@ -129,18 +135,21 @@ function SearchPage() {
         </div>
         <div className="grid gap-2">
           <Label htmlFor="mi">Distance</Label>
-          <select
-            id="mi"
+          <Select
             name="mi"
-            className={selectClass}
             defaultValue={String(search.mi ?? DEFAULT_DISTANCE)}
           >
-            {DISTANCE_OPTIONS.map((d) => (
-              <option key={d} value={d}>
-                {d} miles
-              </option>
-            ))}
-          </select>
+            <SelectTrigger id="mi" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {DISTANCE_OPTIONS.map((d) => (
+                <SelectItem key={d} value={String(d)}>
+                  {d} miles
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <div className="grid gap-2 md:col-span-3">
           <Label htmlFor="q">Item</Label>
@@ -153,19 +162,19 @@ function SearchPage() {
         </div>
         <div className="grid gap-2 md:col-span-2">
           <Label htmlFor="cat">Category</Label>
-          <select
-            id="cat"
-            name="cat"
-            className={selectClass}
-            defaultValue={search.cat ?? ''}
-          >
-            <option value="">All categories</option>
-            {categories.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          <Select name="cat" defaultValue={search.cat ?? ALL_CATEGORIES}>
+            <SelectTrigger id="cat" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL_CATEGORIES}>All categories</SelectItem>
+              {categories.map((c) => (
+                <SelectItem key={c.slug} value={c.slug}>
+                  {c.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <div className="grid gap-2 md:col-span-2">
           <Label htmlFor="org">Organization</Label>
@@ -177,15 +186,16 @@ function SearchPage() {
           />
         </div>
         <div className="flex items-end gap-4 md:col-span-2">
-          <label className="flex h-9 items-center gap-2 text-sm">
-            <input
-              type="checkbox"
+          <div className="flex h-9 items-center gap-2">
+            <Checkbox
+              id="pickup"
               name="pickup"
               defaultChecked={search.pickup === true}
-              className="size-4"
             />
-            Pickup available
-          </label>
+            <Label htmlFor="pickup" className="font-normal">
+              Pickup available
+            </Label>
+          </div>
           <Button type="submit" className="ml-auto">
             Search
           </Button>
