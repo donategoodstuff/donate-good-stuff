@@ -62,7 +62,11 @@ function AccountPage() {
           <CardTitle>Profile</CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={onProfile} className="grid max-w-md gap-4">
+          <form
+            method="post"
+            onSubmit={onProfile}
+            className="grid max-w-md gap-4"
+          >
             <FormError message={profileError} />
             <Field
               label="Email"
@@ -95,7 +99,11 @@ function AccountPage() {
           <CardTitle>Change password</CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={onPassword} className="grid max-w-md gap-4">
+          <form
+            method="post"
+            onSubmit={onPassword}
+            className="grid max-w-md gap-4"
+          >
             <FormError message={passwordError} />
             <Field
               label="New password (8+ characters)"

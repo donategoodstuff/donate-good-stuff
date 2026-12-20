@@ -85,7 +85,7 @@ function SignupPage() {
         </span>
       }
     >
-      <form onSubmit={onSubmit} className="grid gap-4">
+      <form method="post" onSubmit={onSubmit} className="grid gap-4">
         <FormError message={error} />
         <div className="grid grid-cols-2 gap-3">
           <Field

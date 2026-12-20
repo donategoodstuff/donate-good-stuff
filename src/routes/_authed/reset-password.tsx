@@ -38,7 +38,7 @@ function ResetPasswordPage() {
 
   return (
     <AuthCard title="Choose a new password">
-      <form onSubmit={onSubmit} className="grid gap-4">
+      <form method="post" onSubmit={onSubmit} className="grid gap-4">
         <FormError message={error} />
         <Field
           label="New password (8+ characters)"

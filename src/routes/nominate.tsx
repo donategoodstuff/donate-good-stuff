@@ -89,7 +89,7 @@ function NominatePage() {
           helps a lot.
         </p>
       </div>
-      <form onSubmit={onSubmit} className="grid gap-6" noValidate>
+      <form method="post" onSubmit={onSubmit} className="grid gap-6" noValidate>
         <FormError message={error} />
         {/* Honeypot: hidden from people; bots fill it in. */}
         <input

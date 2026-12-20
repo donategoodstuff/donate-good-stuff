@@ -69,6 +69,7 @@ function AdminOrganizationsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-2xl font-semibold">Organizations</h1>
         <form
+          method="get"
           className="flex gap-2"
           onSubmit={(e) => {
             e.preventDefault()

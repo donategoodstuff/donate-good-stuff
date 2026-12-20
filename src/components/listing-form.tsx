@@ -62,7 +62,7 @@ export function ListingForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4" noValidate>
+    <form method="post" onSubmit={onSubmit} className="grid gap-4" noValidate>
       <FormError message={error} />
       <div className="grid gap-4 md:grid-cols-3">
         <div className="grid gap-2 md:col-span-2">

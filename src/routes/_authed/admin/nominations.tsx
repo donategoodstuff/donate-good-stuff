@@ -144,6 +144,7 @@ function NominationCard({ nomination: n }: { nomination: Nomination }) {
           )}
         </div>
         <form
+          method="post"
           onSubmit={onSubmit}
           className="grid gap-3 md:grid-cols-[auto_1fr_auto_auto] md:items-end"
         >

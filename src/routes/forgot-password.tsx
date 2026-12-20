@@ -45,7 +45,7 @@ function ForgotPasswordPage() {
           </AlertDescription>
         </Alert>
       ) : (
-        <form onSubmit={onSubmit} className="grid gap-4">
+        <form method="post" onSubmit={onSubmit} className="grid gap-4">
           <FormError message={error} />
           <Field
             label="Email"

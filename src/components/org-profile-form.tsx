@@ -124,7 +124,7 @@ export function OrgProfileForm({
     ) : null
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-6" noValidate>
+    <form method="post" onSubmit={onSubmit} className="grid gap-6" noValidate>
       <FormError message={error} />
 
       <Card>

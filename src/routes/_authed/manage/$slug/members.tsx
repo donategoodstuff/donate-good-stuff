@@ -83,6 +83,7 @@ function MembersPage() {
               in with the email you invite.
             </p>
             <form
+              method="post"
               onSubmit={onInvite}
               className="flex flex-wrap items-end gap-2"
             >

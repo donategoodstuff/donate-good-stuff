@@ -98,6 +98,7 @@ function SearchPage() {
       </div>
 
       <form
+        method="get"
         key={JSON.stringify(search)}
         onSubmit={onSubmit}
         className="grid gap-4 rounded-lg border p-4 md:grid-cols-6"

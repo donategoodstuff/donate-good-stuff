@@ -21,7 +21,8 @@ Vanilla app. No branding yet.
 | Org registration, My organizations, admin approval queue                          | done  |
 | Manage org: listings (add, edit, end, repost, delete) and profile                 | done  |
 | Member invites (copyable link), members tab, nominations + admin queue            | done  |
-| Resend emails, Caspio import, full US zip table, redirects, smoke test            | next  |
+| Old-URL 301 redirects; Playwright core-loop smoke test                            | done  |
+| Resend emails, Caspio import, full US zip table, content pages                    | next  |
 
 ## Local development
 
@@ -42,15 +43,16 @@ Local URLs: Studio http://127.0.0.1:54423 · Mailpit (auth emails) http://127.0.
 
 ### Scripts
 
-| Script                         | Does                                              |
-| ------------------------------ | ------------------------------------------------- |
-| `pnpm dev`                     | Dev server                                        |
-| `pnpm build`                   | Production build (Vercel preset via Nitro)        |
-| `pnpm test`                    | Vitest unit tests                                 |
-| `pnpm typecheck` / `pnpm lint` | Type check / ESLint                               |
-| `pnpm db:migrate`              | `prisma migrate dev` (create + apply a migration) |
-| `pnpm db:seed`                 | Seed invented data                                |
-| `pnpm db:studio`               | Prisma Studio                                     |
+| Script                         | Does                                                                      |
+| ------------------------------ | ------------------------------------------------------------------------- |
+| `pnpm dev`                     | Dev server                                                                |
+| `pnpm build`                   | Production build (Vercel preset via Nitro)                                |
+| `pnpm test`                    | Vitest unit + DB integration tests                                        |
+| `pnpm test:e2e`                | Playwright smoke test of the core loop (local Supabase; installed Chrome) |
+| `pnpm typecheck` / `pnpm lint` | Type check / ESLint                                                       |
+| `pnpm db:migrate`              | `prisma migrate dev` (create + apply a migration)                         |
+| `pnpm db:seed`                 | Seed invented data                                                        |
+| `pnpm db:studio`               | Prisma Studio                                                             |
 
 ## How it fits together
 

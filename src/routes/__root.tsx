@@ -6,6 +6,7 @@ import {
 import { SiteHeader } from '#/components/site-header'
 import { Toaster } from '#/components/ui/sonner'
 import { fetchSessionUser } from '#/functions/auth'
+import { useEffect } from 'react'
 import type { SessionUser } from '#/server/auth'
 
 import appCss from '../styles.css?url'
@@ -26,6 +27,10 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  // Marks the page as interactive (used by the e2e smoke test).
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = 'true'
+  }, [])
   return (
     <html lang="en">
       <head>

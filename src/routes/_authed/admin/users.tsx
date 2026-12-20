@@ -70,6 +70,7 @@ function AdminUsersPage() {
           <p className="text-sm text-muted-foreground">{data.total} total</p>
         </div>
         <form
+          method="get"
           className="flex gap-2"
           onSubmit={(e) => {
             e.preventDefault()
