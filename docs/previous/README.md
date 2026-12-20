@@ -1,6 +1,8 @@
 # donategoodstuff.org — text archive
 
 Text-only scrape of the public site, taken 2026-12-20.
+**Not covered by this repo's MIT license.** This content is owned by Hero Search (Donate Good Stuff) and is kept here as reference for the rebuild.
+
 Made by [scripts/scrape-previous-site.py](../../scripts/scrape-previous-site.py). Images are not kept.
 
 ## How the folders map to the site
