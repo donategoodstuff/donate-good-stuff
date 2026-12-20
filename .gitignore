@@ -25,3 +25,20 @@ coverage/
 # supabase local
 supabase/.branches/
 supabase/.temp/
+
+# tanstack / vite / vercel
+dist-ssr/
+.wrangler/
+.vercel/
+__unconfig*
+*.local
+
+# prisma client (generated)
+src/generated/
+
+# private import data (real nonprofit contacts) — never commit
+data/import/
+
+# test output
+test-results/
+playwright-report/
