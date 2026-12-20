@@ -1,0 +1,27 @@
+# deps / build
+node_modules/
+dist/
+.output/
+.vinxi/
+.tanstack/
+.nitro/
+coverage/
+
+# env
+.env
+.env.*
+!.env.example
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# claude code
+.claude/worktrees/
+.claude/settings.local.json
+
+# supabase local
+supabase/.branches/
+supabase/.temp/
