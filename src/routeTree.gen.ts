@@ -25,6 +25,9 @@ import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as OrgsSlugRouteImport } from './routes/orgs/$slug'
 import { Route as AuthedAdminOrganizationsRouteImport } from './routes/_authed/admin/organizations'
 import { Route as AuthedAdminUsersRouteImport } from './routes/_authed/admin/users'
+import { Route as AuthedManageSlugRouteImport } from './routes/_authed/manage/$slug'
+import { Route as AuthedManageSlugIndexRouteImport } from './routes/_authed/manage/$slug/index'
+import { Route as AuthedManageSlugProfileRouteImport } from './routes/_authed/manage/$slug/profile'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -107,6 +110,21 @@ const AuthedAdminUsersRoute = AuthedAdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AuthedAdminRoute,
 } as any)
+const AuthedManageSlugRoute = AuthedManageSlugRouteImport.update({
+  id: '/manage/$slug',
+  path: '/manage/$slug',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedManageSlugIndexRoute = AuthedManageSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthedManageSlugRoute,
+} as any)
+const AuthedManageSlugProfileRoute = AuthedManageSlugProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthedManageSlugRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -124,6 +142,9 @@ export interface FileRoutesByFullPath {
   '/orgs/$slug': typeof OrgsSlugRoute
   '/admin/organizations': typeof AuthedAdminOrganizationsRoute
   '/admin/users': typeof AuthedAdminUsersRoute
+  '/manage/$slug': typeof AuthedManageSlugRouteWithChildren
+  '/manage/$slug/profile': typeof AuthedManageSlugProfileRoute
+  '/manage/$slug/': typeof AuthedManageSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -141,6 +162,8 @@ export interface FileRoutesByTo {
   '/orgs/$slug': typeof OrgsSlugRoute
   '/admin/organizations': typeof AuthedAdminOrganizationsRoute
   '/admin/users': typeof AuthedAdminUsersRoute
+  '/manage/$slug/profile': typeof AuthedManageSlugProfileRoute
+  '/manage/$slug': typeof AuthedManageSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,6 +183,9 @@ export interface FileRoutesById {
   '/orgs/$slug': typeof OrgsSlugRoute
   '/_authed/admin/organizations': typeof AuthedAdminOrganizationsRoute
   '/_authed/admin/users': typeof AuthedAdminUsersRoute
+  '/_authed/manage/$slug': typeof AuthedManageSlugRouteWithChildren
+  '/_authed/manage/$slug/profile': typeof AuthedManageSlugProfileRoute
+  '/_authed/manage/$slug/': typeof AuthedManageSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -179,6 +205,9 @@ export interface FileRouteTypes {
     | '/orgs/$slug'
     | '/admin/organizations'
     | '/admin/users'
+    | '/manage/$slug'
+    | '/manage/$slug/profile'
+    | '/manage/$slug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -196,6 +225,8 @@ export interface FileRouteTypes {
     | '/orgs/$slug'
     | '/admin/organizations'
     | '/admin/users'
+    | '/manage/$slug/profile'
+    | '/manage/$slug'
   id:
     | '__root__'
     | '/'
@@ -214,6 +245,9 @@ export interface FileRouteTypes {
     | '/orgs/$slug'
     | '/_authed/admin/organizations'
     | '/_authed/admin/users'
+    | '/_authed/manage/$slug'
+    | '/_authed/manage/$slug/profile'
+    | '/_authed/manage/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -342,6 +376,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedAdminUsersRouteImport
       parentRoute: typeof AuthedAdminRoute
     }
+    '/_authed/manage/$slug': {
+      id: '/_authed/manage/$slug'
+      path: '/manage/$slug'
+      fullPath: '/manage/$slug'
+      preLoaderRoute: typeof AuthedManageSlugRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/manage/$slug/': {
+      id: '/_authed/manage/$slug/'
+      path: '/'
+      fullPath: '/manage/$slug/'
+      preLoaderRoute: typeof AuthedManageSlugIndexRouteImport
+      parentRoute: typeof AuthedManageSlugRoute
+    }
+    '/_authed/manage/$slug/profile': {
+      id: '/_authed/manage/$slug/profile'
+      path: '/profile'
+      fullPath: '/manage/$slug/profile'
+      preLoaderRoute: typeof AuthedManageSlugProfileRouteImport
+      parentRoute: typeof AuthedManageSlugRoute
+    }
   }
 }
 
@@ -359,12 +414,26 @@ const AuthedAdminRouteWithChildren = AuthedAdminRoute._addFileChildren(
   AuthedAdminRouteChildren,
 )
 
+interface AuthedManageSlugRouteChildren {
+  AuthedManageSlugProfileRoute: typeof AuthedManageSlugProfileRoute
+  AuthedManageSlugIndexRoute: typeof AuthedManageSlugIndexRoute
+}
+
+const AuthedManageSlugRouteChildren: AuthedManageSlugRouteChildren = {
+  AuthedManageSlugProfileRoute: AuthedManageSlugProfileRoute,
+  AuthedManageSlugIndexRoute: AuthedManageSlugIndexRoute,
+}
+
+const AuthedManageSlugRouteWithChildren =
+  AuthedManageSlugRoute._addFileChildren(AuthedManageSlugRouteChildren)
+
 interface AuthedRouteChildren {
   AuthedAccountRoute: typeof AuthedAccountRoute
   AuthedAdminRoute: typeof AuthedAdminRouteWithChildren
   AuthedMyOrganizationsRoute: typeof AuthedMyOrganizationsRoute
   AuthedRegisterOrganizationRoute: typeof AuthedRegisterOrganizationRoute
   AuthedResetPasswordRoute: typeof AuthedResetPasswordRoute
+  AuthedManageSlugRoute: typeof AuthedManageSlugRouteWithChildren
 }
 
 const AuthedRouteChildren: AuthedRouteChildren = {
@@ -373,6 +442,7 @@ const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedMyOrganizationsRoute: AuthedMyOrganizationsRoute,
   AuthedRegisterOrganizationRoute: AuthedRegisterOrganizationRoute,
   AuthedResetPasswordRoute: AuthedResetPasswordRoute,
+  AuthedManageSlugRoute: AuthedManageSlugRouteWithChildren,
 }
 
 const AuthedRouteWithChildren =

@@ -19,7 +19,8 @@ Vanilla app. No branding yet.
 | Donor search (zip/location, distance, item, category, org, pickup; mail-in group) | done  |
 | Org profile pages (listings, hours, open now)                                     | done  |
 | Org registration, My organizations, admin approval queue                          | done  |
-| Listings management, member invites, nominations, emails                          | next  |
+| Manage org: listings (add, edit, end, repost, delete) and profile                 | done  |
+| Member invites, nominations, Resend emails                                        | next  |
 
 ## Local development
 

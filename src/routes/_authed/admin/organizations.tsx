@@ -252,6 +252,11 @@ function OrgReviewCard({ org }: { org: Org }) {
               {ACTION_LABEL[a]}
             </Button>
           ))}
+          <Button asChild size="sm" variant="ghost">
+            <Link to="/manage/$slug" params={{ slug: org.slug }}>
+              Manage
+            </Link>
+          </Button>
           {org.status === 'APPROVED' && (
             <Button asChild size="sm" variant="ghost">
               <Link to="/orgs/$slug" params={{ slug: org.slug }}>

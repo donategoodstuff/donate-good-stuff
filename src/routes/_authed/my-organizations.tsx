@@ -66,6 +66,13 @@ function MyOrganizationsPage() {
                       {o.statusReason}
                     </p>
                   )}
+                <Link
+                  to="/manage/$slug"
+                  params={{ slug: o.slug }}
+                  className="text-sm underline"
+                >
+                  Manage listings and profile
+                </Link>
                 {o.status === 'APPROVED' && (
                   <Link
                     to="/orgs/$slug"

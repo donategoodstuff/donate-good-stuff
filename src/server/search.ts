@@ -58,7 +58,7 @@ export async function searchOrganizations(
                     where lc.listing_id = l.id), '')
         ) as doc
       ) d
-      where (l.expires_at is null or l.expires_at > now())
+      where (l.expires_at is null or l.expires_at > statement_timestamp())
         ${q ? Prisma.sql`and d.doc @@ websearch_to_tsquery('english', ${q})` : Prisma.empty}
         ${
           cat
