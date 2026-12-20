@@ -18,7 +18,8 @@ Vanilla app. No branding yet.
 | Domain schema + seed (orgs, listings, categories, nominations, zips)              | done  |
 | Donor search (zip/location, distance, item, category, org, pickup; mail-in group) | done  |
 | Org profile pages (listings, hours, open now)                                     | done  |
-| Org registration, approval queue, listings, nominations                           | next  |
+| Org registration, My organizations, admin approval queue                          | done  |
+| Listings management, member invites, nominations, emails                          | next  |
 
 ## Local development
 

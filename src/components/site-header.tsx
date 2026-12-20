@@ -39,6 +39,9 @@ export function SiteHeader() {
           <Link to="/search" activeProps={{ className: 'text-foreground' }}>
             Find where to donate
           </Link>
+          <Link to="/nonprofits" activeProps={{ className: 'text-foreground' }}>
+            For nonprofits
+          </Link>
         </nav>
         <div className="ml-auto flex items-center gap-2">
           {user ? (
@@ -56,6 +59,14 @@ export function SiteHeader() {
                 <DropdownMenuItem asChild>
                   <Link to="/account">Account</Link>
                 </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/my-organizations">My organizations</Link>
+                </DropdownMenuItem>
+                {user.role === 'ADMIN' && (
+                  <DropdownMenuItem asChild>
+                    <Link to="/admin/organizations">Admin: organizations</Link>
+                  </DropdownMenuItem>
+                )}
                 {user.role === 'ADMIN' && (
                   <DropdownMenuItem asChild>
                     <Link to="/admin/users">Admin: users</Link>

@@ -19,6 +19,12 @@ function AdminLayout() {
         >
           Users
         </Link>
+        <Link
+          to="/admin/organizations"
+          activeProps={{ className: 'text-foreground underline' }}
+        >
+          Organizations
+        </Link>
       </nav>
       <Outlet />
     </div>

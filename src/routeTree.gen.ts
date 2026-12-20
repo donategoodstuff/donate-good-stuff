@@ -13,13 +13,17 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as NonprofitsRouteImport } from './routes/nonprofits'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AuthedAccountRouteImport } from './routes/_authed/account'
 import { Route as AuthedAdminRouteImport } from './routes/_authed/admin'
+import { Route as AuthedMyOrganizationsRouteImport } from './routes/_authed/my-organizations'
+import { Route as AuthedRegisterOrganizationRouteImport } from './routes/_authed/register-organization'
 import { Route as AuthedResetPasswordRouteImport } from './routes/_authed/reset-password'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as OrgsSlugRouteImport } from './routes/orgs/$slug'
+import { Route as AuthedAdminOrganizationsRouteImport } from './routes/_authed/admin/organizations'
 import { Route as AuthedAdminUsersRouteImport } from './routes/_authed/admin/users'
 
 const IndexRoute = IndexRouteImport.update({
@@ -39,6 +43,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NonprofitsRoute = NonprofitsRouteImport.update({
+  id: '/nonprofits',
+  path: '/nonprofits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -61,6 +70,17 @@ const AuthedAdminRoute = AuthedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthedRoute,
 } as any)
+const AuthedMyOrganizationsRoute = AuthedMyOrganizationsRouteImport.update({
+  id: '/my-organizations',
+  path: '/my-organizations',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedRegisterOrganizationRoute =
+  AuthedRegisterOrganizationRouteImport.update({
+    id: '/register-organization',
+    path: '/register-organization',
+    getParentRoute: () => AuthedRoute,
+  } as any)
 const AuthedResetPasswordRoute = AuthedResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -76,6 +96,12 @@ const OrgsSlugRoute = OrgsSlugRouteImport.update({
   path: '/orgs/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthedAdminOrganizationsRoute =
+  AuthedAdminOrganizationsRouteImport.update({
+    id: '/organizations',
+    path: '/organizations',
+    getParentRoute: () => AuthedAdminRoute,
+  } as any)
 const AuthedAdminUsersRoute = AuthedAdminUsersRouteImport.update({
   id: '/users',
   path: '/users',
@@ -86,26 +112,34 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/nonprofits': typeof NonprofitsRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
   '/account': typeof AuthedAccountRoute
   '/admin': typeof AuthedAdminRouteWithChildren
+  '/my-organizations': typeof AuthedMyOrganizationsRoute
+  '/register-organization': typeof AuthedRegisterOrganizationRoute
   '/reset-password': typeof AuthedResetPasswordRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/orgs/$slug': typeof OrgsSlugRoute
+  '/admin/organizations': typeof AuthedAdminOrganizationsRoute
   '/admin/users': typeof AuthedAdminUsersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/nonprofits': typeof NonprofitsRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
   '/account': typeof AuthedAccountRoute
   '/admin': typeof AuthedAdminRouteWithChildren
+  '/my-organizations': typeof AuthedMyOrganizationsRoute
+  '/register-organization': typeof AuthedRegisterOrganizationRoute
   '/reset-password': typeof AuthedResetPasswordRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/orgs/$slug': typeof OrgsSlugRoute
+  '/admin/organizations': typeof AuthedAdminOrganizationsRoute
   '/admin/users': typeof AuthedAdminUsersRoute
 }
 export interface FileRoutesById {
@@ -114,13 +148,17 @@ export interface FileRoutesById {
   '/_authed': typeof AuthedRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/nonprofits': typeof NonprofitsRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
   '/_authed/account': typeof AuthedAccountRoute
   '/_authed/admin': typeof AuthedAdminRouteWithChildren
+  '/_authed/my-organizations': typeof AuthedMyOrganizationsRoute
+  '/_authed/register-organization': typeof AuthedRegisterOrganizationRoute
   '/_authed/reset-password': typeof AuthedResetPasswordRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/orgs/$slug': typeof OrgsSlugRoute
+  '/_authed/admin/organizations': typeof AuthedAdminOrganizationsRoute
   '/_authed/admin/users': typeof AuthedAdminUsersRoute
 }
 export interface FileRouteTypes {
@@ -129,26 +167,34 @@ export interface FileRouteTypes {
     | '/'
     | '/forgot-password'
     | '/login'
+    | '/nonprofits'
     | '/search'
     | '/signup'
     | '/account'
     | '/admin'
+    | '/my-organizations'
+    | '/register-organization'
     | '/reset-password'
     | '/auth/callback'
     | '/orgs/$slug'
+    | '/admin/organizations'
     | '/admin/users'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/forgot-password'
     | '/login'
+    | '/nonprofits'
     | '/search'
     | '/signup'
     | '/account'
     | '/admin'
+    | '/my-organizations'
+    | '/register-organization'
     | '/reset-password'
     | '/auth/callback'
     | '/orgs/$slug'
+    | '/admin/organizations'
     | '/admin/users'
   id:
     | '__root__'
@@ -156,13 +202,17 @@ export interface FileRouteTypes {
     | '/_authed'
     | '/forgot-password'
     | '/login'
+    | '/nonprofits'
     | '/search'
     | '/signup'
     | '/_authed/account'
     | '/_authed/admin'
+    | '/_authed/my-organizations'
+    | '/_authed/register-organization'
     | '/_authed/reset-password'
     | '/auth/callback'
     | '/orgs/$slug'
+    | '/_authed/admin/organizations'
     | '/_authed/admin/users'
   fileRoutesById: FileRoutesById
 }
@@ -171,6 +221,7 @@ export interface RootRouteChildren {
   AuthedRoute: typeof AuthedRouteWithChildren
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
+  NonprofitsRoute: typeof NonprofitsRoute
   SearchRoute: typeof SearchRoute
   SignupRoute: typeof SignupRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
@@ -207,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nonprofits': {
+      id: '/nonprofits'
+      path: '/nonprofits'
+      fullPath: '/nonprofits'
+      preLoaderRoute: typeof NonprofitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
@@ -235,6 +293,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedAdminRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/_authed/my-organizations': {
+      id: '/_authed/my-organizations'
+      path: '/my-organizations'
+      fullPath: '/my-organizations'
+      preLoaderRoute: typeof AuthedMyOrganizationsRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/register-organization': {
+      id: '/_authed/register-organization'
+      path: '/register-organization'
+      fullPath: '/register-organization'
+      preLoaderRoute: typeof AuthedRegisterOrganizationRouteImport
+      parentRoute: typeof AuthedRoute
+    }
     '/_authed/reset-password': {
       id: '/_authed/reset-password'
       path: '/reset-password'
@@ -256,6 +328,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrgsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authed/admin/organizations': {
+      id: '/_authed/admin/organizations'
+      path: '/organizations'
+      fullPath: '/admin/organizations'
+      preLoaderRoute: typeof AuthedAdminOrganizationsRouteImport
+      parentRoute: typeof AuthedAdminRoute
+    }
     '/_authed/admin/users': {
       id: '/_authed/admin/users'
       path: '/users'
@@ -267,10 +346,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthedAdminRouteChildren {
+  AuthedAdminOrganizationsRoute: typeof AuthedAdminOrganizationsRoute
   AuthedAdminUsersRoute: typeof AuthedAdminUsersRoute
 }
 
 const AuthedAdminRouteChildren: AuthedAdminRouteChildren = {
+  AuthedAdminOrganizationsRoute: AuthedAdminOrganizationsRoute,
   AuthedAdminUsersRoute: AuthedAdminUsersRoute,
 }
 
@@ -281,12 +362,16 @@ const AuthedAdminRouteWithChildren = AuthedAdminRoute._addFileChildren(
 interface AuthedRouteChildren {
   AuthedAccountRoute: typeof AuthedAccountRoute
   AuthedAdminRoute: typeof AuthedAdminRouteWithChildren
+  AuthedMyOrganizationsRoute: typeof AuthedMyOrganizationsRoute
+  AuthedRegisterOrganizationRoute: typeof AuthedRegisterOrganizationRoute
   AuthedResetPasswordRoute: typeof AuthedResetPasswordRoute
 }
 
 const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedAccountRoute: AuthedAccountRoute,
   AuthedAdminRoute: AuthedAdminRouteWithChildren,
+  AuthedMyOrganizationsRoute: AuthedMyOrganizationsRoute,
+  AuthedRegisterOrganizationRoute: AuthedRegisterOrganizationRoute,
   AuthedResetPasswordRoute: AuthedResetPasswordRoute,
 }
 
@@ -298,6 +383,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthedRoute: AuthedRouteWithChildren,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
+  NonprofitsRoute: NonprofitsRoute,
   SearchRoute: SearchRoute,
   SignupRoute: SignupRoute,
   AuthCallbackRoute: AuthCallbackRoute,
