@@ -1,83 +1,76 @@
-/* Vanilla shadcn theme (zinc). Branding comes later. */
+/*
+ * Donate Good Stuff brand tokens. Rules and rationale: docs/brand.md.
+ * Contrast of every text/background pair is checked in src/lib/contrast.test.ts.
+ */
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 @import 'tw-animate-css';
+@import '@fontsource-variable/lora';
+@import '@fontsource-variable/source-sans-3';
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.21 0.006 285.885);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.871 0.006 286.286);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.21 0.006 285.885);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.871 0.006 286.286);
-}
+  /* Surfaces: warm cream page, near-white cards. */
+  --background: #fbf7ef;
+  --foreground: #1e2a1a;
+  --card: #fffdf9;
+  --card-foreground: #1e2a1a;
+  --popover: #fffdf9;
+  --popover-foreground: #1e2a1a;
 
-.dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.141 0.005 285.823);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.141 0.005 285.823);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.21 0.006 285.885);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.274 0.006 286.033);
-  --input: oklch(0.274 0.006 286.033);
-  --ring: oklch(0.442 0.017 285.786);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.274 0.006 286.033);
-  --sidebar-ring: oklch(0.442 0.017 285.786);
+  /* Deep green: buttons, links, focus. Readable on cream and white. */
+  --primary: #2e6a10;
+  --primary-foreground: #ffffff;
+
+  /* Pale green panels and chips. */
+  --secondary: #e6efda;
+  --secondary-foreground: #1f4a0c;
+
+  /* Quiet text and warm neutral panels. */
+  --muted: #f1eadc;
+  --muted-foreground: #565e4f;
+
+  /* Hover/selected backgrounds in menus and lists. */
+  --accent: #edf3e3;
+  --accent-foreground: #1e2a1a;
+
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+
+  --border: #e4dacb;
+  --input: #d6cab5;
+  --ring: #2e6a10;
+
+  /* Brand greens from the logo: decoration, icons, never body text. */
+  --brand: #48a038;
+  --brand-light: #80b828;
+
+  /* Warm accent, used sparingly: donate, "Open now". */
+  --amber: #f2b84b;
+  --amber-foreground: #3d2a05;
+
+  /* Soft and round. Tool screens set a smaller radius (see .tool-ui). */
+  --radius: 1rem;
+
+  --chart-1: #2e6a10;
+  --chart-2: #48a038;
+  --chart-3: #f2b84b;
+  --chart-4: #80b828;
+  --chart-5: #565e4f;
+  --sidebar: #fffdf9;
+  --sidebar-foreground: #1e2a1a;
+  --sidebar-primary: #2e6a10;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #edf3e3;
+  --sidebar-accent-foreground: #1e2a1a;
+  --sidebar-border: #e4dacb;
+  --sidebar-ring: #2e6a10;
 }
 
 @theme inline {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Lora Variable', ui-serif, Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -97,15 +90,19 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-amber: var(--amber);
+  --color-amber-foreground: var(--amber-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -116,14 +113,34 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-html,
-body,
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
+  html {
+    -webkit-text-size-adjust: 100%;
   }
+  body {
+    @apply bg-background font-sans text-[17px] leading-relaxed text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif tracking-tight text-foreground;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+/* Tool screens (manage, admin, account, auth): tighter corners, denser type. */
+.tool-ui {
+  --radius: 0.5rem;
+  font-size: 16px;
+}
+.tool-ui [data-slot='button'] {
+  border-radius: var(--radius);
 }

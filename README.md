@@ -3,6 +3,7 @@
 Rebuild of [donategoodstuff.org](https://www.donategoodstuff.org): find the nearest nonprofit that needs the item you have.
 
 - **Spec:** [docs/mvp.md](docs/mvp.md)
+- **Brand:** [docs/brand.md](docs/brand.md) · **Copy questions for Jen:** [docs/copy-review.md](docs/copy-review.md)
 - **Old site, as text:** [docs/previous/](docs/previous/README.md) (reference only, not MIT)
 - **Stack:** TanStack Start (React) · shadcn/ui · Tailwind v4 · Prisma 7 · Supabase (Postgres + PostGIS, Auth) · Vercel
 
@@ -23,7 +24,8 @@ Vanilla app. No branding yet.
 | Member invites (copyable link), members tab, nominations + admin queue            | done  |
 | Old-URL 301 redirects; Playwright core-loop smoke test                            | done  |
 | Content pages: home, What we do, Our story, How to donate, Support us             | done  |
-| Branding and design; Resend emails; Caspio import; full US zip table              | next  |
+| Brand pass: tokens, type, logo, warm pages, crisp tool screens                    | done  |
+| Resend emails; Caspio import; full US zip table; Jen photos and SVG               | next  |
 
 ## Local development
 

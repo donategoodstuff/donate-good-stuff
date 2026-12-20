@@ -17,7 +17,7 @@ export function AuthCard(props: {
   footer?: React.ReactNode
 }) {
   return (
-    <Card className="mx-auto w-full max-w-sm">
+    <Card className="tool-ui mx-auto w-full max-w-sm">
       <CardHeader>
         <CardTitle>{props.title}</CardTitle>
         {props.description && (

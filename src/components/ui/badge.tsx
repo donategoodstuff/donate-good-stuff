@@ -18,6 +18,10 @@ const badgeVariants = cva(
           'border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground',
         ghost: '[a&]:hover:bg-accent [a&]:hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 [a&]:hover:underline',
+        /** Warm accent: "Open now". */
+        amber: 'border-transparent bg-amber text-amber-foreground',
+        /** Pale green chip: pickup, mail-in, categories. */
+        soft: 'border-transparent bg-secondary text-secondary-foreground',
       },
     },
     defaultVariants: {

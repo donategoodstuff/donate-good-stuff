@@ -91,7 +91,7 @@ function SearchPage() {
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Where can I donate?</h1>
+        <h1 className="text-4xl font-semibold">Where can I donate?</h1>
         <p className="text-sm text-muted-foreground">
           Find nearby organizations that need what you have.
         </p>
@@ -101,7 +101,7 @@ function SearchPage() {
         method="get"
         key={JSON.stringify(search)}
         onSubmit={onSubmit}
-        className="grid gap-4 rounded-lg border p-4 md:grid-cols-6"
+        className="grid gap-4 rounded-[calc(var(--radius)*1.5)] border bg-card p-5 shadow-sm md:grid-cols-6"
       >
         <div className="grid gap-2 md:col-span-2">
           <Label htmlFor="zip">ZIP code</Label>
@@ -298,8 +298,8 @@ function ResultCard({ org }: { org: SearchResultOrg }) {
           </span>
         </div>
         <div className="flex flex-wrap gap-2">
-          {org.pickup && <Badge variant="secondary">Pickup available</Badge>}
-          {org.mailIn && <Badge variant="secondary">Accepts mail-in</Badge>}
+          {org.pickup && <Badge variant="soft">Pickup available</Badge>}
+          {org.mailIn && <Badge variant="soft">Accepts mail-in</Badge>}
           {org.byAppointment && <Badge variant="outline">By appointment</Badge>}
         </div>
         {org.matchedListings.length > 0 && (

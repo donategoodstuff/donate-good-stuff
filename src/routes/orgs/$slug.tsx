@@ -35,11 +35,11 @@ function OrgProfilePage() {
         <Link to="/search" className="text-sm text-muted-foreground underline">
           ← Back to search
         </Link>
-        <h1 className="text-3xl font-semibold">{org.name}</h1>
+        <h1 className="text-4xl font-semibold">{org.name}</h1>
         <p className="max-w-prose text-muted-foreground">{org.mission}</p>
         <div className="flex flex-wrap gap-2">
-          {org.pickup && <Badge variant="secondary">Pickup available</Badge>}
-          {org.mailIn && <Badge variant="secondary">Accepts mail-in</Badge>}
+          {org.pickup && <Badge variant="soft">Pickup available</Badge>}
+          {org.mailIn && <Badge variant="soft">Accepts mail-in</Badge>}
           {org.byAppointment && (
             <Badge variant="outline">Drop-off by appointment</Badge>
           )}
@@ -156,7 +156,7 @@ function Hours({
     <div className="grid gap-2">
       {openNow !== null && (
         <Badge
-          variant={openNow ? 'default' : 'outline'}
+          variant={openNow ? 'amber' : 'outline'}
           className="justify-self-start"
         >
           {openNow ? 'Open now' : 'Closed now'}

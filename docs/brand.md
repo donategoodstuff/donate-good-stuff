@@ -1,0 +1,61 @@
+# Donate Good Stuff — brand and design
+
+Decided 2026-12-20 (branding session). Tokens live in [src/styles.css](../src/styles.css); contrast is enforced by [src/lib/contrast.test.ts](../src/lib/contrast.test.ts).
+
+## Direction
+
+| Area     | Decision                                                                                                                                              |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity | Keep the 2019 logo (green circle-arrow + lowercase wordmark) and its green. Modernize everything else.                                                |
+| Feel     | **Warm and neighborly** on pages people read (home, about, search, profiles). **Crisp** on tool pages (manage, admin, account, sign-in).              |
+| Type     | **Lora** (headings) + **Source Sans 3** (body). Self-hosted via `@fontsource-variable/*` — no Google Fonts requests.                                  |
+| Shapes   | Soft and round: pill buttons, large rounded panels, circular icon badges (the logo's circle as motif). Tool pages use smaller corners via `.tool-ui`. |
+| Imagery  | Real photos from Jen (shot list below). Until then: line icons (lucide) in circular badges on cream/green panels. No stock photos.                    |
+| Mode     | Light only for launch. Colors are named tokens, so dark mode can be added later.                                                                      |
+
+## Color tokens
+
+| Token                | Hex       | Use                                                                   |
+| -------------------- | --------- | --------------------------------------------------------------------- |
+| `--background`       | `#fbf7ef` | Warm cream page                                                       |
+| `--card`             | `#fffdf9` | Cards, panels, inputs                                                 |
+| `--foreground`       | `#1e2a1a` | Body text (14.0:1 on cream)                                           |
+| `--muted-foreground` | `#565e4f` | Secondary text                                                        |
+| `--primary`          | `#2e6a10` | Deep green: buttons, links, focus (6.2:1 on cream; white on it 6.6:1) |
+| `--secondary`        | `#e6efda` | Pale green panels, chips, active nav                                  |
+| `--muted`            | `#f1eadc` | Warm neutral panels, footer                                           |
+| `--brand`            | `#48a038` | **Logo green. Decoration only** — 3.1:1 on cream, fails text contrast |
+| `--brand-light`      | `#80b828` | Logo arrow tip; decoration only                                       |
+| `--amber`            | `#f2b84b` | Warm accent, sparingly: donate buttons, "Open now"                    |
+| `--destructive`      | `#b42318` | Errors, destructive actions                                           |
+
+Rules:
+
+- Text and controls never use `--brand` or `--brand-light`.
+- Amber appears at most once or twice per screen (donate, "Open now"). It is not a second primary.
+- Every new text/background pair goes into `contrast.test.ts` and must pass 4.5:1.
+
+## Components
+
+- **Buttons** are pills (`rounded-full`); inside `.tool-ui` they use the smaller radius. Variants: `default` (deep green), `outline`, `ghost`, `secondary`, `donate` (amber), `destructive`, `link`.
+- **Badges**: `soft` (pale green: pickup, mail-in, categories), `amber` ("Open now"), `outline`.
+- **IconBadge / Panel / Section** in `src/components/prose.tsx` build the warm pages.
+- **Logo** (`src/components/logo.tsx`): today the old site's 155×154 PNG on a white circle (`public/brand/logo-155.png`, downloaded from donategoodstuff.org 2026-12-20). Replace with an SVG from Jen; keep the white circle only if the SVG has no background.
+
+## Waiting on Jen
+
+1. **Logo source file** (SVG or AI). The PNG blurs above ~56px.
+2. **Photos.** Shot list:
+   - A donor carrying a box or bag into a nonprofit's door
+   - A car trunk with sorted donations (coats, toys, books)
+   - A volunteer sorting donated items on a table
+   - Nonprofit staff receiving a donation, smiling, facing the donor
+   - A family (with kids) bringing items together — for "Little Givers"
+   - A group (friends, faith group, book club) with collected items — "Super Groups"
+   - Close-ups: folded coats, a stack of books, a bike, a car seat
+   - Jennifer (founder), for Our Story
+   - Eco Fair / community event, wide shot
+
+   Landscape, natural light, real people with permission, no logos of other brands. Send originals (not phone-compressed) if possible.
+
+3. **Copy questions:** [docs/copy-review.md](copy-review.md).

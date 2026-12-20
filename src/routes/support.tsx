@@ -1,9 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ContentPage, Section } from '#/components/prose'
+import { HandHeart, Handshake, Mail, Users } from 'lucide-react'
+import { ContentPage, Panel, Section } from '#/components/prose'
 import { Button } from '#/components/ui/button'
 import { SITE } from '#/lib/site'
 
-// Copy adapted from docs/previous/supportourwork/*.md.
+// Copy: old Support Our Work, Donate, Sponsorship and Volunteer pages, word for
+// word (docs/previous/supportourwork/*.md). Omissions: docs/copy-review.md.
 export const Route = createFileRoute('/support')({
   head: () => ({ meta: [{ title: 'Support our work · Donate Good Stuff' }] }),
   component: SupportPage,
@@ -11,64 +13,106 @@ export const Route = createFileRoute('/support')({
 
 function SupportPage() {
   return (
-    <ContentPage
-      title="Support our work"
-      lead="Together we do more. When you give, we get more donations to great nonprofits and do more good for the planet."
-    >
-      <p className="text-sm text-muted-foreground">
-        {SITE.name} is a 501(c)(3) charitable organization (EIN {SITE.ein}).
-      </p>
-
-      <Section title="Donate" id="donate">
+    <ContentPage title="Support Our Work" lead="Together we do more!">
+      <div className="grid gap-2 text-lg">
         <p>
-          We use Zeffy, which charges no processing fees, so 100% of your gift
-          goes to our work.
+          Whether you are an individual who wants to contribute or a community
+          partner who wants to sponsor our work, we appreciate your help so we
+          can do more good on the planet.
         </p>
-        <Button asChild className="justify-self-start">
-          <a href={SITE.donateUrl} target="_blank" rel="noreferrer noopener">
-            Give with Zeffy
-          </a>
-        </Button>
-        <p>Or mail a check to:</p>
-        <address className="not-italic">
-          {SITE.mailingAddress.map((line) => (
-            <div key={line}>{line}</div>
-          ))}
-        </address>
-      </Section>
-
-      <Section title="Become a sponsor" id="sponsor">
-        <p>
-          We are looking for a small number of businesses that share our mission
-          to be sustaining sponsors. A sponsorship helps us both: you reach the
-          people you want to serve, and we get more donations where they are
-          needed.
+        <p>Thank you for your support!</p>
+        <p className="text-base text-muted-foreground">
+          Donate Good Stuff is a 501c3 charitable organization
         </p>
-        <p>
-          <a
-            href={`mailto:${SITE.contactEmail}?subject=Sponsorship`}
-            className="underline"
+      </div>
+
+      <Panel id="donate">
+        <Section title="Donate" icon={HandHeart}>
+          <p>
+            We use Zeffy, which has no processing fees so you can choose to have
+            100% of your donation go toward doing good.
+          </p>
+          <Button
+            asChild
+            variant="donate"
+            size="lg"
+            className="justify-self-start"
           >
-            Email us about sponsoring
-          </a>
-        </p>
-      </Section>
+            <a
+              href={SITE.supportDonateUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Support DGS
+            </a>
+          </Button>
+          <div className="grid gap-1 pt-2">
+            <p className="flex items-center gap-2 font-semibold">
+              <Mail className="size-4 text-primary" aria-hidden /> Send a check
+            </p>
+            <address className="not-italic text-muted-foreground">
+              Mail to:
+              {SITE.mailingAddress.map((line) => (
+                <div key={line}>{line}</div>
+              ))}
+            </address>
+          </div>
+        </Section>
+      </Panel>
 
-      <Section title="Volunteer" id="volunteer">
-        <p>
-          We are all volunteers. Ongoing roles include research and blog
-          writing, grant research and writing, and researching nonprofits to add
-          to the directory. We also need help at events.
-        </p>
-        <p>
-          <a
-            href={`mailto:${SITE.contactEmail}?subject=Volunteering`}
-            className="underline"
-          >
-            Email us about volunteering
-          </a>
-        </p>
-      </Section>
+      <Panel id="sponsor">
+        <Section title="Sponsor Us" icon={Handshake}>
+          <p>
+            When you sponsor us, we form a partnership that helps us both meet
+            our mission.
+          </p>
+          <p>You reach the people you want to serve.</p>
+          <p>
+            We can get donations where they are needed....and do more good on
+            the planet.
+          </p>
+          <p>Thank you for your support!</p>
+          <Button asChild variant="outline" className="justify-self-start">
+            <a href={`mailto:${SITE.contactEmail}?subject=Sponsorship`}>
+              Sponsor Now
+            </a>
+          </Button>
+        </Section>
+      </Panel>
+
+      <Panel id="volunteer">
+        <Section title="Volunteer" icon={Users}>
+          <p className="font-medium">
+            Volunteer for one-time events &amp; opportunities
+          </p>
+          <ul className="list-disc pl-5">
+            <li>Eco Fair - St. Paul</li>
+            <li>MN State Fair Eco Experience</li>
+          </ul>
+          <p className="font-medium">Ongoing volunteer jobs</p>
+          <ul className="list-disc pl-5">
+            <li>Research &amp; Blog Writing</li>
+            <li>Grant Research &amp; Writing</li>
+            <li>Research - nonprofits registrations</li>
+          </ul>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Button asChild variant="outline">
+              <a
+                href={SITE.volunteerMatchUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                View Opportunities
+              </a>
+            </Button>
+            <Button asChild variant="ghost">
+              <a href={`mailto:${SITE.contactEmail}?subject=Volunteering`}>
+                Contact us
+              </a>
+            </Button>
+          </div>
+        </Section>
+      </Panel>
     </ContentPage>
   )
 }
