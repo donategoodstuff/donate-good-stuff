@@ -57,11 +57,15 @@ Local URLs: Studio http://127.0.0.1:54423 · Mailpit (auth emails) http://127.0.
 
 ## Environments
 
-| Env        | Supabase                                                      | App               |
-| ---------- | ------------------------------------------------------------- | ----------------- |
-| Local      | `supabase start`                                              | `pnpm dev`        |
-| Staging    | project `donate-good-stuff-staging` (org "Donate Good Stuff") | Vercel previews   |
-| Production | created on Jen's account at launch                            | Vercel production |
+| Env        | Supabase                                                      | App                                                                               |
+| ---------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Local      | `supabase start`                                              | `pnpm dev`                                                                        |
+| Staging    | project `donate-good-stuff-staging` (org "Donate Good Stuff") | Vercel project `donategoodstuff`: https://donategoodstuff.vercel.app and previews |
+| Production | created on Jen's account at launch                            | Vercel production                                                                 |
+
+Until launch, the Vercel project's Production slot serves staging. At launch, its Production env vars move to Jen's Supabase project.
+
+Deploy by hand: `vercel deploy --prod` (Git deploys need the Vercel GitHub app on the `donategoodstuff` org). Migrate staging: `DATABASE_URL=<staging session pooler URL> pnpm exec prisma migrate deploy`.
 
 Env vars: see [.env.example](.env.example). Hosted `DATABASE_URL` should be the Supavisor session pooler URL.
 

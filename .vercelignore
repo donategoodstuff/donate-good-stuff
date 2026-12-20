@@ -1,0 +1,13 @@
+# Never upload local secrets or build output with `vercel deploy`.
+.env
+.env.*
+!.env.example
+node_modules
+.output
+.nitro
+.tanstack
+src/generated
+supabase/.temp
+supabase/.branches
+data/import
+docs/previous
