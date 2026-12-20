@@ -1,10 +1,10 @@
 ---
-title: "What Can You Do With Old T-Shirts?"
-source_url: "https://www.donategoodstuff.org/blog/what-can-you-do-with-old-t-shirts"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T07:52:27-08:00"
-post_date: "11/7/2021"
-scraped: "2026-12-20"
+title: 'What Can You Do With Old T-Shirts?'
+source_url: 'https://www.donategoodstuff.org/blog/what-can-you-do-with-old-t-shirts'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T07:52:27-08:00'
+post_date: '11/7/2021'
+scraped: '2026-12-20'
 ---
 
 # What Can You Do With Old T-Shirts?
@@ -46,7 +46,7 @@ Pet hair is tough because it doesn't just wash out. You usually need to get in t
 
 The first place people think of when donating t-shirts are the big thrift re-sellers like Goodwill (nonprofit) or Savers (for profit). But many t-shirts that arrive at these stores never make it to the shelves. Some can be put into textile recycling and others might be tossed. They simply get too many.
 
-If you have t-shirts in like-new condition, consider giving your best Ts to a smaller nonprofit that will actually use them.  An example in St. Paul, MN is [Walking With A Purpose](https://www.facebook.com/walkingwithapurposemn/?hc_location=ufi). They give them directly to the unsheltered living in the city.
+If you have t-shirts in like-new condition, consider giving your best Ts to a smaller nonprofit that will actually use them. An example in St. Paul, MN is [Walking With A Purpose](https://www.facebook.com/walkingwithapurposemn/?hc_location=ufi). They give them directly to the unsheltered living in the city.
 
 If they are not quite excellent, but are clean and usable, consider an animal shelters, or other places that can use them for other purposes like bedding, upcycled projects, or rags. An example is the [Wildlife Center of Silicon Valley](https://wcsv.org/).
 
@@ -79,7 +79,7 @@ Craftspeople or neighbors may appreciate rags for staining wood or for use with 
 
 Headbands
 
-One really easy, no-sew project is to make a headband by cutting the bottom off of a t-shirt, twisting it in the middle and matching up the two  loops to go around your head. You can also make pony-tail holders in the same way by cutting a thinner strip. The hem at the bottom of the t-shirt has additional strength that is good for this.
+One really easy, no-sew project is to make a headband by cutting the bottom off of a t-shirt, twisting it in the middle and matching up the two loops to go around your head. You can also make pony-tail holders in the same way by cutting a thinner strip. The hem at the bottom of the t-shirt has additional strength that is good for this.
 
 Quilts & Framed Art
 

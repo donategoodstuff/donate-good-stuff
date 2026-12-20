@@ -1,10 +1,10 @@
 ---
-title: "Welcome to our Newest Nonprofits!"
-source_url: "https://www.donategoodstuff.org/blog/welcome-to-our-newest-nonprofits"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T07:44:47-08:00"
-post_date: "2/1/2022"
-scraped: "2026-12-20"
+title: 'Welcome to our Newest Nonprofits!'
+source_url: 'https://www.donategoodstuff.org/blog/welcome-to-our-newest-nonprofits'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T07:44:47-08:00'
+post_date: '2/1/2022'
+scraped: '2026-12-20'
 ---
 
 # Welcome to our Newest Nonprofits!
@@ -41,7 +41,7 @@ City: Minneapolis
 
 **What they Do:** They plant seeds of social change through education, training, and community outreach. They focus on building pipelines of success for K-12 students by promoting academic excellence and through the unveiling of each student’s limitless potential through books, educational offerings, and youth leadership summits. They teaching children about STEAM education (combining science, technology, engineering, the arts, and math) to support leadership development.
 **What they Need:** Books & Computers!
-Donate diverse children's books and laptop computers that are less than 3 years old.  Find full details in the DonateGoodStuff.org [search](https://www.donategoodstuff.org/search.html).
+Donate diverse children's books and laptop computers that are less than 3 years old. Find full details in the DonateGoodStuff.org [search](https://www.donategoodstuff.org/search.html).
 **Location:** Saint Paul
 **Connect**: Website - [www.ppgjli.org
 ](http://www.ppgjli.org/)
@@ -57,7 +57,7 @@ Air mattresses are given to families leaving shelter in move-out baskets. See de
 
 ## **Community Thread**
 
-**What they Do:** They engage, enrich & connect the community to improve the quality of life for adults and their families. They provide resources, services, and sponsor activities aimed at older adults, particularly those who desire to age in place, as well as advocating for and supporting volunteers throughout the St. Croix Valley region. Items provide no cost to low cost activities & events for older adults.  Jewelry and handbags can be donated for their upcoming "Baubles, Bangles & Bling" fundraiser.
+**What they Do:** They engage, enrich & connect the community to improve the quality of life for adults and their families. They provide resources, services, and sponsor activities aimed at older adults, particularly those who desire to age in place, as well as advocating for and supporting volunteers throughout the St. Croix Valley region. Items provide no cost to low cost activities & events for older adults. Jewelry and handbags can be donated for their upcoming "Baubles, Bangles & Bling" fundraiser.
 **What they Need**: Lots of stuff!
 Jewelry, handbags, cold weather outerwear, office supplies, gift cards, and gardening supplies. Find full details in the DonateGoodStuff.org [search](https://www.donategoodstuff.org/search.html).
 **Location**: Stillwater, MN

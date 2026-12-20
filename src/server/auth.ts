@@ -27,7 +27,9 @@ type AuthIdentity = {
  * Load the Profile for a Supabase Auth user, creating it on first sight.
  * Emails in BOOTSTRAP_ADMIN_EMAILS start as ADMIN.
  */
-export async function ensureProfile(identity: AuthIdentity): Promise<SessionUser> {
+export async function ensureProfile(
+  identity: AuthIdentity,
+): Promise<SessionUser> {
   const existing = await prisma.profile.findUnique({
     where: { id: identity.id },
     select: sessionSelect,

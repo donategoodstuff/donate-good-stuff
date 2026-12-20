@@ -1,10 +1,10 @@
 ---
-title: "5 Fascinating Year-End Cleaning Traditions You Should Try"
-source_url: "https://www.donategoodstuff.org/blog/5-fascinating-year-end-cleaning-traditions-you-should-try"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-21T17:41:50-07:00"
-post_date: "12/28/2021"
-scraped: "2026-12-20"
+title: '5 Fascinating Year-End Cleaning Traditions You Should Try'
+source_url: 'https://www.donategoodstuff.org/blog/5-fascinating-year-end-cleaning-traditions-you-should-try'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-21T17:41:50-07:00'
+post_date: '12/28/2021'
+scraped: '2026-12-20'
 ---
 
 # 5 Fascinating Year-End Cleaning Traditions You Should Try
@@ -15,15 +15,15 @@ There are many myths and sayings that we may have heard surrounding New Year's D
 
 In the US, we tend to focus on Spring cleaning, but around the world, there are many, many traditions that incorporate cleaning at the end of the year or at the start of the new year. If you don't already have a tradition of year-end cleaning, here are some to spark your own ideas and to help you move gracefully from the past year into the fresh possibilities, hopes, and luck of the new year.
 
-My favorite takeaways? Do all the sweeping and cleaning before the bell tolls midnight. On New Year's day, make sure the brooms stay out of sight, and don't take anything out of the house (at least not out the front door).  Enjoy!
+My favorite takeaways? Do all the sweeping and cleaning before the bell tolls midnight. On New Year's day, make sure the brooms stay out of sight, and don't take anything out of the house (at least not out the front door). Enjoy!
 
 ## Hogmanay - Scottland
 
 [Hogmanay](https://en.wikipedia.org/wiki/Hogmanay) is the Scots word for the last day of the old year and is synonymous with the Scottish celebration of the New Year. [Edinburgh's Hogmanay](https://www.edinburghshogmanay.com/explore/view/8-amazing-scottish-new-years-traditions) says that starting the new year with a dirty house is seen as bad luck, so cleaning the home before the start of the new year is part of the tradition. Historically, this also included meant removing any old ashes from the fireplace. As with other practices around the world, it symbolizes clearing out the old year and giving welcome to the new year
 
-## *Osoji* (大掃除) - Japan
+## _Osoji_ (大掃除) - Japan
 
-The tradition of Osoji (or O-souji) which translates to "Big Cleaning", happens at the end of the year. The [history](https://jpninfo.com/36791) of Osoji has practical roots from a time where the hearth was central and it was important to clean the resulting soot and dirt, so an important element is the susuharai or 'dust cleaning'. It can start from mid-December on. Similar to other traditions, Osoji entails decluttering and getting rid of anything that is not useful, usable, or needed, and doing a deep clean in the home as well as workplaces. The practice has evolved as a ritual to prepare for the new year, giving thanks for the [blessings](https://jpninfo.com/36791) of the previous year and purifying the spaces for the year to come.  It represent a "fresh spirit and a new beginning".
+The tradition of Osoji (or O-souji) which translates to "Big Cleaning", happens at the end of the year. The [history](https://jpninfo.com/36791) of Osoji has practical roots from a time where the hearth was central and it was important to clean the resulting soot and dirt, so an important element is the susuharai or 'dust cleaning'. It can start from mid-December on. Similar to other traditions, Osoji entails decluttering and getting rid of anything that is not useful, usable, or needed, and doing a deep clean in the home as well as workplaces. The practice has evolved as a ritual to prepare for the new year, giving thanks for the [blessings](https://jpninfo.com/36791) of the previous year and purifying the spaces for the year to come. It represent a "fresh spirit and a new beginning".
 
 ## Cleansing fire - Aztecs
 
@@ -37,7 +37,7 @@ A [Dominican tradition](https://hoy.com.do/limpieza-de-fin-de-ano-un-ritual-para
 
 ## Sweep Away the Dust - China
 
-Chinese traditions around the new year may be a bit more widely known but remember the Chinese new year follows the lunar calendar and the New Year is February 1st in 2022. Beginning days earlier on the 24th of January, it is time for the winter cleaning, or "[sweeping away the dust](https://www.chinahighlights.com/travelguide/festivals/chinese-new-year-celebration.htm)". This gets rid of the bad luck so it is ready to fill with good luck. Put away old things in order to welcome the new year.  Fix things that are broken, and maybe add a fresh coat of paint to your home. Rooms should be swept from the entrance to the center and put the trash out the back door (The front door is for the good luck to come in). Stash away your brooms and don't use them at the start of the new year, otherwise good fortune may be swept away.
+Chinese traditions around the new year may be a bit more widely known but remember the Chinese new year follows the lunar calendar and the New Year is February 1st in 2022. Beginning days earlier on the 24th of January, it is time for the winter cleaning, or "[sweeping away the dust](https://www.chinahighlights.com/travelguide/festivals/chinese-new-year-celebration.htm)". This gets rid of the bad luck so it is ready to fill with good luck. Put away old things in order to welcome the new year. Fix things that are broken, and maybe add a fresh coat of paint to your home. Rooms should be swept from the entrance to the center and put the trash out the back door (The front door is for the good luck to come in). Stash away your brooms and don't use them at the start of the new year, otherwise good fortune may be swept away.
 
 ## Just for Fun: New Year's Traditions from Around the World (that are not cleaning-related)
 

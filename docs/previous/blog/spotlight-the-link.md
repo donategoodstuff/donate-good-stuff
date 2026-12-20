@@ -1,10 +1,10 @@
 ---
-title: "Spotlight: The Link"
-source_url: "https://www.donategoodstuff.org/blog/spotlight-the-link"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T08:51:47-08:00"
-post_date: "2/15/2021"
-scraped: "2026-12-20"
+title: 'Spotlight: The Link'
+source_url: 'https://www.donategoodstuff.org/blog/spotlight-the-link'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T08:51:47-08:00'
+post_date: '2/15/2021'
+scraped: '2026-12-20'
 ---
 
 # Spotlight: The Link

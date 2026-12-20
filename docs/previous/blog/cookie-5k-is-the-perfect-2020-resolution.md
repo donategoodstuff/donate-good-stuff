@@ -1,10 +1,10 @@
 ---
-title: "Cookie 5K is the Perfect 2020 Resolution"
-source_url: "https://www.donategoodstuff.org/blog/cookie-5k-is-the-perfect-2020-resolution"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T09:25:29-08:00"
-post_date: "1/6/2020"
-scraped: "2026-12-20"
+title: 'Cookie 5K is the Perfect 2020 Resolution'
+source_url: 'https://www.donategoodstuff.org/blog/cookie-5k-is-the-perfect-2020-resolution'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T09:25:29-08:00'
+post_date: '1/6/2020'
+scraped: '2026-12-20'
 ---
 
 # Cookie 5K is the Perfect 2020 Resolution

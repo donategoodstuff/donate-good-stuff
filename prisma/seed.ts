@@ -18,8 +18,8 @@ const ZIPS: Array<[zip: string, city: string, lat: number, lng: number]> = [
   ['55401', 'Minneapolis', 44.9847, -93.2702],
   ['55404', 'Minneapolis', 44.9637, -93.2617],
   ['55408', 'Minneapolis', 44.9468, -93.2862],
-  ['55113', 'Roseville', 45.0130, -93.1565],
-  ['55125', 'Woodbury', 44.9195, -92.9440],
+  ['55113', 'Roseville', 45.013, -93.1565],
+  ['55125', 'Woodbury', 44.9195, -92.944],
 ]
 
 type SeedOrg = {
@@ -30,7 +30,11 @@ type SeedOrg = {
   pickup?: boolean
   byAppointment?: boolean
   causes: Array<string>
-  listings: Array<{ title: string; description: string; categories: Array<string> }>
+  listings: Array<{
+    title: string
+    description: string
+    categories: Array<string>
+  }>
 }
 
 const ORGS: Array<SeedOrg> = [
@@ -40,8 +44,16 @@ const ORGS: Array<SeedOrg> = [
     status: 'APPROVED',
     causes: ['Homelessness', 'Children and Youth'],
     listings: [
-      { title: 'Winter coats', description: 'Kids sizes infant to 14/16. Clean, no rips.', categories: ['Clothing', 'Infants and Children'] },
-      { title: 'Twin sheets', description: 'New or gently used.', categories: ['Household'] },
+      {
+        title: 'Winter coats',
+        description: 'Kids sizes infant to 14/16. Clean, no rips.',
+        categories: ['Clothing', 'Infants and Children'],
+      },
+      {
+        title: 'Twin sheets',
+        description: 'New or gently used.',
+        categories: ['Household'],
+      },
     ],
   },
   {
@@ -51,7 +63,11 @@ const ORGS: Array<SeedOrg> = [
     pickup: true,
     causes: ['Animals'],
     listings: [
-      { title: 'Pet carriers and crates', description: 'Any size, working latches.', categories: ['Animals'] },
+      {
+        title: 'Pet carriers and crates',
+        description: 'Any size, working latches.',
+        categories: ['Animals'],
+      },
     ],
   },
   {
@@ -62,7 +78,11 @@ const ORGS: Array<SeedOrg> = [
     byAppointment: true,
     causes: ['Arts and Culture', 'Education'],
     listings: [
-      { title: 'Band instruments', description: 'Flutes, clarinets, trumpets. Repairs OK.', categories: ['Musical Instruments', 'Education'] },
+      {
+        title: 'Band instruments',
+        description: 'Flutes, clarinets, trumpets. Repairs OK.',
+        categories: ['Musical Instruments', 'Education'],
+      },
     ],
   },
   {
@@ -119,7 +139,9 @@ async function main() {
         pickup: o.pickup ?? false,
         byAppointment: o.byAppointment ?? false,
         causes: {
-          create: o.causes.map((c) => ({ causeArea: { connect: { slug: slugify(c) } } })),
+          create: o.causes.map((c) => ({
+            causeArea: { connect: { slug: slugify(c) } },
+          })),
         },
         hours: {
           create: [1, 2, 3, 4, 5].map((d) => ({
@@ -133,7 +155,9 @@ async function main() {
             title: l.title,
             description: l.description,
             categories: {
-              create: l.categories.map((c) => ({ category: { connect: { slug: slugify(c) } } })),
+              create: l.categories.map((c) => ({
+                category: { connect: { slug: slugify(c) } },
+              })),
             },
           })),
         },

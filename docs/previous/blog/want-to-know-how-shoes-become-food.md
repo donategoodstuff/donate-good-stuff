@@ -1,10 +1,10 @@
 ---
-title: "Want to Know how Your Old Shoes become Food?"
-source_url: "https://www.donategoodstuff.org/blog/want-to-know-how-shoes-become-food"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T13:39:31-08:00"
-post_date: "10/24/2017"
-scraped: "2026-12-20"
+title: 'Want to Know how Your Old Shoes become Food?'
+source_url: 'https://www.donategoodstuff.org/blog/want-to-know-how-shoes-become-food'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T13:39:31-08:00'
+post_date: '10/24/2017'
+scraped: '2026-12-20'
 ---
 
 # Want to Know how Your Old Shoes become Food?

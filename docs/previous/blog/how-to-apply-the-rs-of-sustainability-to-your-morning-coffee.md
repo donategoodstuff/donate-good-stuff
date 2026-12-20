@@ -1,10 +1,10 @@
 ---
 title: "How to apply the R's of Sustainability to Your Morning Coffee"
-source_url: "https://www.donategoodstuff.org/blog/how-to-apply-the-rs-of-sustainability-to-your-morning-coffee"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T08:52:56-08:00"
-post_date: "4/2/2021"
-scraped: "2026-12-20"
+source_url: 'https://www.donategoodstuff.org/blog/how-to-apply-the-rs-of-sustainability-to-your-morning-coffee'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T08:52:56-08:00'
+post_date: '4/2/2021'
+scraped: '2026-12-20'
 ---
 
 # How to apply the R's of Sustainability to Your Morning Coffee
@@ -47,7 +47,7 @@ If you no longer use your coffee machine, mug, or anything else, [donate it](htt
 ## Repurpose
 
 Creatively up-cycle.
-Done with your coffee mug or just have too many? Use it as an adorable little planter.  Incidentally, you can also do that with paper cups, too. They work great for indoor planting spring seedlings. There are lots of [other ways to up-cycle](https://www.suburbia-unwrapped.com/uses-for-coffee-mugs/) them in fun, creative ways.
+Done with your coffee mug or just have too many? Use it as an adorable little planter. Incidentally, you can also do that with paper cups, too. They work great for indoor planting spring seedlings. There are lots of [other ways to up-cycle](https://www.suburbia-unwrapped.com/uses-for-coffee-mugs/) them in fun, creative ways.
 
 ## Rot
 

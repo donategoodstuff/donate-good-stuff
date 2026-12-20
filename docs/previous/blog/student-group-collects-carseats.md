@@ -1,10 +1,10 @@
 ---
-title: "Student Group Collects Carseats"
-source_url: "https://www.donategoodstuff.org/blog/student-group-collects-carseats"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-03T20:01:08-08:00"
-post_date: "1/9/2019"
-scraped: "2026-12-20"
+title: 'Student Group Collects Carseats'
+source_url: 'https://www.donategoodstuff.org/blog/student-group-collects-carseats'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-03T20:01:08-08:00'
+post_date: '1/9/2019'
+scraped: '2026-12-20'
 ---
 
 # Student Group Collects Carseats

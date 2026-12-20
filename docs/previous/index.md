@@ -1,9 +1,9 @@
 ---
-title: "DONATE GOOD STUFF - Find the best home for your donations"
-source_url: "https://www.donategoodstuff.org/"
-nav: "About Us"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'DONATE GOOD STUFF - Find the best home for your donations'
+source_url: 'https://www.donategoodstuff.org/'
+nav: 'About Us'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # DONATE GOOD STUFF - Find the best home for your donations
@@ -90,7 +90,7 @@ Tips for decluttering, donating, and making an impact
 
 Have a question, suggestion, or need to reach us? Connect with us here.
 
-[Click here](https://b5.caspio.com/dp.asp?AppKey=0756300063a16a921dc74e15a6ec) to load this Caspio [Cloud Database](http://www.caspio.com "Cloud Database")
+[Click here](https://b5.caspio.com/dp.asp?AppKey=0756300063a16a921dc74e15a6ec) to load this Caspio [Cloud Database](http://www.caspio.com 'Cloud Database')
 
 [Cloud Database](https://www.caspio.com) by Caspio
 

@@ -1,7 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
-import { AuthCard, Field, FormError, errorMessage, formValues } from '#/components/auth-card'
+import {
+  AuthCard,
+  Field,
+  FormError,
+  errorMessage,
+  formValues,
+} from '#/components/auth-card'
 import { Alert, AlertDescription } from '#/components/ui/alert'
 import { Button } from '#/components/ui/button'
 import { requestPasswordReset } from '#/functions/auth'
@@ -41,7 +47,13 @@ function ForgotPasswordPage() {
       ) : (
         <form onSubmit={onSubmit} className="grid gap-4">
           <FormError message={error} />
-          <Field label="Email" name="email" type="email" autoComplete="email" required />
+          <Field
+            label="Email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+          />
           <Button type="submit" disabled={pending}>
             {pending ? 'Sending…' : 'Send reset link'}
           </Button>

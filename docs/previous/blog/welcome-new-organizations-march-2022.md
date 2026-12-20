@@ -1,10 +1,10 @@
 ---
-title: "Welcome New Organizations - March 2022"
-source_url: "https://www.donategoodstuff.org/blog/welcome-new-organizations-march-2022"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-03T18:34:10-08:00"
-post_date: "3/9/2022"
-scraped: "2026-12-20"
+title: 'Welcome New Organizations - March 2022'
+source_url: 'https://www.donategoodstuff.org/blog/welcome-new-organizations-march-2022'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-03T18:34:10-08:00'
+post_date: '3/9/2022'
+scraped: '2026-12-20'
 ---
 
 # Welcome New Organizations - March 2022

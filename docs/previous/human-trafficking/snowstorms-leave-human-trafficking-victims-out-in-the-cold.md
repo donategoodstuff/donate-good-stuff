@@ -1,10 +1,10 @@
 ---
-title: "Snowstorms Leave Human Trafficking Victims out in the Cold"
-source_url: "https://www.donategoodstuff.org/human-trafficking/snowstorms-leave-human-trafficking-victims-out-in-the-cold"
-nav: "not in main menu"
-sitemap_lastmod: "2014-02-09T10:04:55-08:00"
-post_date: "2/9/2014"
-scraped: "2026-12-20"
+title: 'Snowstorms Leave Human Trafficking Victims out in the Cold'
+source_url: 'https://www.donategoodstuff.org/human-trafficking/snowstorms-leave-human-trafficking-victims-out-in-the-cold'
+nav: 'not in main menu'
+sitemap_lastmod: '2014-02-09T10:04:55-08:00'
+post_date: '2/9/2014'
+scraped: '2026-12-20'
 ---
 
 # Snowstorms Leave Human Trafficking Victims out in the Cold

@@ -1,10 +1,10 @@
 ---
-title: "Give the Gift of Music: Where and How to Donate Musical Instruments"
-source_url: "https://www.donategoodstuff.org/blog/give-the-gift-of-music-where-and-how-to-donate-musical-instruments"
-nav: "not in main menu"
-sitemap_lastmod: "2023-01-14T07:14:09-08:00"
-post_date: "1/12/2023"
-scraped: "2026-12-20"
+title: 'Give the Gift of Music: Where and How to Donate Musical Instruments'
+source_url: 'https://www.donategoodstuff.org/blog/give-the-gift-of-music-where-and-how-to-donate-musical-instruments'
+nav: 'not in main menu'
+sitemap_lastmod: '2023-01-14T07:14:09-08:00'
+post_date: '1/12/2023'
+scraped: '2026-12-20'
 ---
 
 # Give the Gift of Music: Where and How to Donate Musical Instruments
@@ -54,7 +54,7 @@ A very personal and simple way to start is by reaching out directly to musicians
 
 ## Before You Donate: Repair and Prepare
 
-Before donating your instrument anywhere, check if it needs any repairs done beforehand. Depending on the instrument's condition and age, it may need some TLC before it's ready for its new home—but don't worry! If you contact any of the organizations mentioned earlier they will likely be able to connect you with a technician who can help repair your instrument for a reasonable fee. That way, when you donate it won't require additional investment from its new owner before they're able to start using it.  If it has been sitting for a while in a closet or basement, make sure it is free of dust and dirt, and hasn't been exposed to mold or strong smells. This way, the next musician can enjoy it from day one. If there are issues or the instrument is beyond repair, or if you have any reservations, don't donate it. However, some instruments can be donated for artistic purposes or for materials re-use. Consider other ways for the item to be enjoyed in more creative ways.
+Before donating your instrument anywhere, check if it needs any repairs done beforehand. Depending on the instrument's condition and age, it may need some TLC before it's ready for its new home—but don't worry! If you contact any of the organizations mentioned earlier they will likely be able to connect you with a technician who can help repair your instrument for a reasonable fee. That way, when you donate it won't require additional investment from its new owner before they're able to start using it. If it has been sitting for a while in a closet or basement, make sure it is free of dust and dirt, and hasn't been exposed to mold or strong smells. This way, the next musician can enjoy it from day one. If there are issues or the instrument is beyond repair, or if you have any reservations, don't donate it. However, some instruments can be donated for artistic purposes or for materials re-use. Consider other ways for the item to be enjoyed in more creative ways.
 
 Donating a musical instrument is a great way to bring joy into someone else’s life - from stringed instruments like violins and cellos, wind-powered woodwinds like flutes and clarinets, and brass horns such as trumpets and trombones, to drums and pianos. Donating an instruments is a wonderful opportunity to give the gift of music while helping the environment because you are reusing existing instruments instead of someone having to buy new ones! All it takes is some basic cleaning or maintenance before donating your unwanted musical instrument so your instrument is in good repair so its recipient (possibly a new and aspiring musician!) has a great experience. Taking a little time to find organizations that accept donations is worth it so that your contribution makes an impact. By following these simple steps we guarantee that your donation will have maximum impact.
 Happy donating!

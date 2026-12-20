@@ -10,13 +10,13 @@ Rebuild of [donategoodstuff.org](https://www.donategoodstuff.org): find the near
 
 Vanilla app. No branding yet.
 
-| Area | State |
-|---|---|
-| Sign up, sign in, sign out, password reset | done |
-| Account page (name, password) | done |
-| Admin: users (search, make/remove admin, disable/enable) | done |
-| Domain schema + seed (orgs, listings, categories, nominations, zips) | done |
-| Donor search, org profiles, org registration, listings, nominations | next |
+| Area                                                                 | State |
+| -------------------------------------------------------------------- | ----- |
+| Sign up, sign in, sign out, password reset                           | done  |
+| Account page (name, password)                                        | done  |
+| Admin: users (search, make/remove admin, disable/enable)             | done  |
+| Domain schema + seed (orgs, listings, categories, nominations, zips) | done  |
+| Donor search, org profiles, org registration, listings, nominations  | next  |
 
 ## Local development
 
@@ -37,15 +37,15 @@ Local URLs: Studio http://127.0.0.1:54423 · Mailpit (auth emails) http://127.0.
 
 ### Scripts
 
-| Script | Does |
-|---|---|
-| `pnpm dev` | Dev server |
-| `pnpm build` | Production build (Vercel preset via Nitro) |
-| `pnpm test` | Vitest unit tests |
-| `pnpm typecheck` / `pnpm lint` | Type check / ESLint |
-| `pnpm db:migrate` | `prisma migrate dev` (create + apply a migration) |
-| `pnpm db:seed` | Seed invented data |
-| `pnpm db:studio` | Prisma Studio |
+| Script                         | Does                                              |
+| ------------------------------ | ------------------------------------------------- |
+| `pnpm dev`                     | Dev server                                        |
+| `pnpm build`                   | Production build (Vercel preset via Nitro)        |
+| `pnpm test`                    | Vitest unit tests                                 |
+| `pnpm typecheck` / `pnpm lint` | Type check / ESLint                               |
+| `pnpm db:migrate`              | `prisma migrate dev` (create + apply a migration) |
+| `pnpm db:seed`                 | Seed invented data                                |
+| `pnpm db:studio`               | Prisma Studio                                     |
 
 ## How it fits together
 
@@ -57,11 +57,11 @@ Local URLs: Studio http://127.0.0.1:54423 · Mailpit (auth emails) http://127.0.
 
 ## Environments
 
-| Env | Supabase | App |
-|---|---|---|
-| Local | `supabase start` | `pnpm dev` |
-| Staging | project `donate-good-stuff-staging` (org "Donate Good Stuff") | Vercel previews |
-| Production | created on Jen's account at launch | Vercel production |
+| Env        | Supabase                                                      | App               |
+| ---------- | ------------------------------------------------------------- | ----------------- |
+| Local      | `supabase start`                                              | `pnpm dev`        |
+| Staging    | project `donate-good-stuff-staging` (org "Donate Good Stuff") | Vercel previews   |
+| Production | created on Jen's account at launch                            | Vercel production |
 
 Env vars: see [.env.example](.env.example). Hosted `DATABASE_URL` should be the Supavisor session pooler URL.
 

@@ -20,11 +20,15 @@ export function AuthCard(props: {
     <Card className="mx-auto w-full max-w-sm">
       <CardHeader>
         <CardTitle>{props.title}</CardTitle>
-        {props.description && <CardDescription>{props.description}</CardDescription>}
+        {props.description && (
+          <CardDescription>{props.description}</CardDescription>
+        )}
       </CardHeader>
       <CardContent>{props.children}</CardContent>
       {props.footer && (
-        <CardFooter className="text-sm text-muted-foreground">{props.footer}</CardFooter>
+        <CardFooter className="text-sm text-muted-foreground">
+          {props.footer}
+        </CardFooter>
       )}
     </Card>
   )
@@ -63,7 +67,8 @@ export function errorMessage(err: unknown) {
   if (err instanceof Error) {
     try {
       const parsed = JSON.parse(err.message)
-      if (Array.isArray(parsed) && parsed[0]?.message) return String(parsed[0].message)
+      if (Array.isArray(parsed) && parsed[0]?.message)
+        return String(parsed[0].message)
     } catch {
       // not JSON
     }

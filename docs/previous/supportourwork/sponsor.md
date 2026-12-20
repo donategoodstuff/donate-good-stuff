@@ -1,9 +1,9 @@
 ---
-title: "Sponsorship Opportunities"
-source_url: "https://www.donategoodstuff.org/sponsor.html"
-nav: "Support Our Work > Become a Sponsor"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Sponsorship Opportunities'
+source_url: 'https://www.donategoodstuff.org/sponsor.html'
+nav: 'Support Our Work > Become a Sponsor'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Sponsorship Opportunities

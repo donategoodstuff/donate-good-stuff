@@ -1,10 +1,10 @@
 ---
-title: "Decluttering is a Gift of Love, and 5 Other Things I Learned"
-source_url: "https://www.donategoodstuff.org/blog/decluttering-is-a-gift-of-love"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-21T17:40:17-07:00"
-post_date: "2/4/2022"
-scraped: "2026-12-20"
+title: 'Decluttering is a Gift of Love, and 5 Other Things I Learned'
+source_url: 'https://www.donategoodstuff.org/blog/decluttering-is-a-gift-of-love'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-21T17:40:17-07:00'
+post_date: '2/4/2022'
+scraped: '2026-12-20'
 ---
 
 # Decluttering is a Gift of Love, and 5 Other Things I Learned

@@ -1,9 +1,9 @@
 ---
-title: "Donations for Homeless Youth"
-source_url: "https://www.donategoodstuff.org/donations-for-homeless-youth.html"
-nav: "not in main menu"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Donations for Homeless Youth'
+source_url: 'https://www.donategoodstuff.org/donations-for-homeless-youth.html'
+nav: 'not in main menu'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Donations for Homeless Youth
@@ -12,7 +12,7 @@ scraped: "2026-12-20"
 
 ## GOAL: 1150 Meals before Thanksgiving
 
-## Final Tally:  in 1150 total items including  717 meals!!
+## Final Tally: in 1150 total items including 717 meals!!
 
 On any given night just in MN, there are a reported 1150 homeless kids on their own.
 We thought 1150 meals and/or basic need items would be a good target.
@@ -26,8 +26,8 @@ Inspired by a news report about kids sleeping under bridges, in mall parking ram
 3. We will distribute directly to three locations that serve homeless youth
 
 [YouthLink](http://www.youthlinkmn.org/about-us/our-story/) (Minneapolis)
-               [Hope4Youth](http://hope4youthmn.org/whatwedo) (Anoka)
-               [Booth Brown House](http://salvationarmynorth.org/community-pages/youth-overnight-shelter/) (St Paul)
+[Hope4Youth](http://hope4youthmn.org/whatwedo) (Anoka)
+[Booth Brown House](http://salvationarmynorth.org/community-pages/youth-overnight-shelter/) (St Paul)
 
                                      OR
 

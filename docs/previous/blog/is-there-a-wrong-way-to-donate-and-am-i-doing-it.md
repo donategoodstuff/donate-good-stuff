@@ -1,10 +1,10 @@
 ---
-title: "Is There a Wrong Way to Donate (and am I doing it)?"
-source_url: "https://www.donategoodstuff.org/blog/is-there-a-wrong-way-to-donate-and-am-i-doing-it"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-03T19:57:46-08:00"
-post_date: "8/11/2020"
-scraped: "2026-12-20"
+title: 'Is There a Wrong Way to Donate (and am I doing it)?'
+source_url: 'https://www.donategoodstuff.org/blog/is-there-a-wrong-way-to-donate-and-am-i-doing-it'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-03T19:57:46-08:00'
+post_date: '8/11/2020'
+scraped: '2026-12-20'
 ---
 
 # Is There a Wrong Way to Donate (and am I doing it)?
@@ -21,15 +21,15 @@ Most people have great intentions when they donate their stuff but based on many
 
 **1) Know what happens to your item.**
 
-You donate stuff because you want to make a positive difference with the things you no longer need. If you don't want your stuff to become someone else's problem when you show up with it at their door, it's up to each of us as individuals to take responsibility for the stuff we brought into our homes when we no longer want it. Part of that means taking a moment to learn where it's going when you get rid of it - and to make the best possible choice. Just because you *hope* your donation is useful doesn't keep it from actually going in the trash, or worse, the organization has to pay for disposal or removal.
+You donate stuff because you want to make a positive difference with the things you no longer need. If you don't want your stuff to become someone else's problem when you show up with it at their door, it's up to each of us as individuals to take responsibility for the stuff we brought into our homes when we no longer want it. Part of that means taking a moment to learn where it's going when you get rid of it - and to make the best possible choice. Just because you _hope_ your donation is useful doesn't keep it from actually going in the trash, or worse, the organization has to pay for disposal or removal.
 
-As an example, one organization I spoke with takes donations of very specific books. Storage is expensive for them and they don't have extra staff to re-home books that they can't use. When they get books in other languages than what they need, or that generally don't fit what they can use, perfectly good books end up destroyed (recycled, but destroyed) which is really sad. It's also unnecessary. Making good choices about what and where you donate  makes all the difference.
+As an example, one organization I spoke with takes donations of very specific books. Storage is expensive for them and they don't have extra staff to re-home books that they can't use. When they get books in other languages than what they need, or that generally don't fit what they can use, perfectly good books end up destroyed (recycled, but destroyed) which is really sad. It's also unnecessary. Making good choices about what and where you donate makes all the difference.
 
 Below are questions to ask yourself to find the best place.
 
 Will my item .....
 
-- be reused in its current state? Best case: locally & immediately.  (9-10 points)
+- be reused in its current state? Best case: locally & immediately. (9-10 points)
 - be up-cycled? Best case: sustainably, without waste (5-8 points)
 - be recycled? Best case: little transport or manufacturing energy (3-4 points)
 - be resold? (with potential to be bulk-sold, recycled, or trashed) (0-5 points)
@@ -59,9 +59,9 @@ The good news is that there are a lot of other great ways to divest of the thing
 
 **3) Get consent.**"Good intentions do not a good gift make"
 THIS IS THE MOST IMPORTANT STEP.
-It's happened to most of us.... Remember a time you received a 'gift' from someone that you didn't need or want? Maybe it was a parent cleaning out the house, or  a friend who just doesn't 'get' you. The intent may have been there, but you still ended up with an extra item that you didn't want so instead of a lovely gift, you had the burden of storing it or figuring out what to do with it. Usually, these aren't a big deal, but they aren't the positive experience they are meant to be. And you can imagine if this happened to you over and over (like it does with places that accept donations), it becomes unmanageable and expensive.
+It's happened to most of us.... Remember a time you received a 'gift' from someone that you didn't need or want? Maybe it was a parent cleaning out the house, or a friend who just doesn't 'get' you. The intent may have been there, but you still ended up with an extra item that you didn't want so instead of a lovely gift, you had the burden of storing it or figuring out what to do with it. Usually, these aren't a big deal, but they aren't the positive experience they are meant to be. And you can imagine if this happened to you over and over (like it does with places that accept donations), it becomes unmanageable and expensive.
 
-Some organizations are very explicit about what they do and don't accept. Those are easy - Just follow their lead.  Some organizations are less explicit. The key is not to assume.
+Some organizations are very explicit about what they do and don't accept. Those are easy - Just follow their lead. Some organizations are less explicit. The key is not to assume.
 
 Drop-off sites seemingly take 'everything' so it's easy for people to grab a bag full or car load and 'let them worry about it, they are set up for it'. In reality, many things end up going right into the trash because they can't be resold or reused.
 

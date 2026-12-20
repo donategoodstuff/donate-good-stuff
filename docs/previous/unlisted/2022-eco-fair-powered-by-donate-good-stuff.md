@@ -1,9 +1,9 @@
 ---
-title: "Eco Fair Powered by Donate Good Stuff"
-source_url: "https://www.donategoodstuff.org/2022-eco-fair-powered-by-donate-good-stuff.html"
-nav: "not in main menu"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Eco Fair Powered by Donate Good Stuff'
+source_url: 'https://www.donategoodstuff.org/2022-eco-fair-powered-by-donate-good-stuff.html'
+nav: 'not in main menu'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Eco Fair Powered by Donate Good Stuff
@@ -80,8 +80,9 @@ Zero-waste* events made possible by our generous sponsors and community partners
 ## Community Partners
 
 ***OUR ZERO WASTE COMMITMENT:**
- - Accessible from public transportation
- - Reused/Reusable/Up-cycled race equipment, signs, and set up
- - Limiting handout waste: Providing electronic information where possible, or using recycled and recyclable
- - Providing Compost and Recycling stations and ambassadors
- - Offering creative experiences rather than cheap giveaways that end up in the landfill
+
+- Accessible from public transportation
+- Reused/Reusable/Up-cycled race equipment, signs, and set up
+- Limiting handout waste: Providing electronic information where possible, or using recycled and recyclable
+- Providing Compost and Recycling stations and ambassadors
+- Offering creative experiences rather than cheap giveaways that end up in the landfill

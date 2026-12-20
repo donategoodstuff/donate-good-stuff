@@ -1,10 +1,10 @@
 ---
 title: "15 Ideas for an Earth-Friendly Valentine's Day"
-source_url: "https://www.donategoodstuff.org/blog/15-ideas-for-an-earth-friendly-valentines-day"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-21T17:36:22-07:00"
-post_date: "2/10/2022"
-scraped: "2026-12-20"
+source_url: 'https://www.donategoodstuff.org/blog/15-ideas-for-an-earth-friendly-valentines-day'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-21T17:36:22-07:00'
+post_date: '2/10/2022'
+scraped: '2026-12-20'
 ---
 
 # 15 Ideas for an Earth-Friendly Valentine's Day

@@ -1,10 +1,10 @@
 ---
-title: "Would you do a 5k for cookies?? (and a good cause)"
-source_url: "https://www.donategoodstuff.org/blog/would-you-do-a-5k-for-cookies-and-a-good-cause"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-03T20:05:34-08:00"
-post_date: "3/29/2018"
-scraped: "2026-12-20"
+title: 'Would you do a 5k for cookies?? (and a good cause)'
+source_url: 'https://www.donategoodstuff.org/blog/would-you-do-a-5k-for-cookies-and-a-good-cause'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-03T20:05:34-08:00'
+post_date: '3/29/2018'
+scraped: '2026-12-20'
 ---
 
 # Would you do a 5k for cookies?? (and a good cause)

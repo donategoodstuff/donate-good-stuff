@@ -1,10 +1,10 @@
 ---
-title: "Food Pantries are Struggling: What Do They Need Most Right Now?"
-source_url: "https://www.donategoodstuff.org/blog/food-pantries-are-struggling-what-do-they-need-most-right-now"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T07:49:46-08:00"
-post_date: "12/1/2021"
-scraped: "2026-12-20"
+title: 'Food Pantries are Struggling: What Do They Need Most Right Now?'
+source_url: 'https://www.donategoodstuff.org/blog/food-pantries-are-struggling-what-do-they-need-most-right-now'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T07:49:46-08:00'
+post_date: '12/1/2021'
+scraped: '2026-12-20'
 ---
 
 # Food Pantries are Struggling: What Do They Need Most Right Now?
@@ -55,7 +55,7 @@ Make sure you donate what is needed so you can have the most positive impact pos
 - Check for special requests: Kosher, vegetarian, baby food, and other dietary and culturally sensitive needs.
 - Bring donations in (ideally repurposed) sturdy bags or boxes
 
- **Don't:**
+**Don't:**
 
 - Donate expiring (or expired) items
 - Donate items that aren't requested.
@@ -64,7 +64,7 @@ Make sure you donate what is needed so you can have the most positive impact pos
 
 **Make it a Group Effort**
 
-What if you only have a few items to donate? Collect from neighbors, friends, and family. Ask people to go through their cupboards and add to the collection. It takes just a little effort to post on social media, or to send an email or message to a few people around you.  Making just one trip instead of many people making trips not only saves everyone time but leaves a smaller carbon footprint.
+What if you only have a few items to donate? Collect from neighbors, friends, and family. Ask people to go through their cupboards and add to the collection. It takes just a little effort to post on social media, or to send an email or message to a few people around you. Making just one trip instead of many people making trips not only saves everyone time but leaves a smaller carbon footprint.
 
 With a little bit of extra help from the community, everyone will have the food they need through the holidays.
 

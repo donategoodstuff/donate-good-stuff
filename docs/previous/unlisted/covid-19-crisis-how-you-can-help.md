@@ -1,9 +1,9 @@
 ---
-title: "Donate Masks Near me for COVID-19 in Minnesota and US"
-source_url: "https://www.donategoodstuff.org/covid-19-crisis-how-you-can-help.html"
-nav: "not in main menu"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Donate Masks Near me for COVID-19 in Minnesota and US'
+source_url: 'https://www.donategoodstuff.org/covid-19-crisis-how-you-can-help.html'
+nav: 'not in main menu'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Donate Masks Near me for COVID-19 in Minnesota and US

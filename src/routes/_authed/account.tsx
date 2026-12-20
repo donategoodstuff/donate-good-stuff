@@ -2,7 +2,12 @@ import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { Field, FormError, errorMessage, formValues } from '#/components/auth-card'
+import {
+  Field,
+  FormError,
+  errorMessage,
+  formValues,
+} from '#/components/auth-card'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
@@ -59,10 +64,25 @@ function AccountPage() {
         <CardContent>
           <form onSubmit={onProfile} className="grid max-w-md gap-4">
             <FormError message={profileError} />
-            <Field label="Email" name="email" value={user.email} disabled readOnly />
+            <Field
+              label="Email"
+              name="email"
+              value={user.email}
+              disabled
+              readOnly
+            />
             <div className="grid grid-cols-2 gap-3">
-              <Field label="First name" name="firstName" defaultValue={user.firstName ?? ''} required />
-              <Field label="Last name" name="lastName" defaultValue={user.lastName ?? ''} />
+              <Field
+                label="First name"
+                name="firstName"
+                defaultValue={user.firstName ?? ''}
+                required
+              />
+              <Field
+                label="Last name"
+                name="lastName"
+                defaultValue={user.lastName ?? ''}
+              />
             </div>
             <Button type="submit" className="justify-self-start">
               Save

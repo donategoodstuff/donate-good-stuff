@@ -1,10 +1,10 @@
 ---
-title: "Where To Donate Supplies for Ukraine"
-source_url: "https://www.donategoodstuff.org/blog/where-to-donate-supplies-for-ukraine"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-19T09:45:54-07:00"
-post_date: "3/18/2022"
-scraped: "2026-12-20"
+title: 'Where To Donate Supplies for Ukraine'
+source_url: 'https://www.donategoodstuff.org/blog/where-to-donate-supplies-for-ukraine'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-19T09:45:54-07:00'
+post_date: '3/18/2022'
+scraped: '2026-12-20'
 ---
 
 # Where To Donate Supplies for Ukraine

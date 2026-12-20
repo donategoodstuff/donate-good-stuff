@@ -10,11 +10,11 @@ The rebuild takes over the donategoodstuff.org domain. The existing nonprofit di
 
 ## Users and roles
 
-| Role | Account | Can do |
-|---|---|---|
-| Donor | none (anonymous) | Search, view org profiles, nominate an org |
-| Nonprofit member | email + password (Supabase Auth) | Register an org, manage its profile and listings, invite members |
-| Platform admin | email + password, `role = ADMIN` | Approve/reject/suspend orgs, work the nomination queue, manage users, edit any org or listing, see the stale-data report |
+| Role             | Account                          | Can do                                                                                                                   |
+| ---------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Donor            | none (anonymous)                 | Search, view org profiles, nominate an org                                                                               |
+| Nonprofit member | email + password (Supabase Auth) | Register an org, manage its profile and listings, invite members                                                         |
+| Platform admin   | email + password, `role = ADMIN` | Approve/reject/suspend orgs, work the nomination queue, manage users, edit any org or listing, see the stale-data report |
 
 A user can belong to more than one org (membership table). An org has one or more members; the first member is the `OWNER`.
 

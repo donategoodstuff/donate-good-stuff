@@ -1,10 +1,10 @@
 ---
 title: "Swap 'til You Drop"
-source_url: "https://www.donategoodstuff.org/blog/swap-til-you-drop"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T09:24:37-08:00"
-post_date: "2/25/2020"
-scraped: "2026-12-20"
+source_url: 'https://www.donategoodstuff.org/blog/swap-til-you-drop'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T09:24:37-08:00'
+post_date: '2/25/2020'
+scraped: '2026-12-20'
 ---
 
 # Swap 'til You Drop
@@ -21,11 +21,12 @@ Swap out those things in your closet that just never fit you, or your life, quit
 After a quick check-in, you'll place your items on tables organized by type of garment or accessories. Then shop!
 
 **What can I bring?**
- - Spring & Summer clothes & accessories (winter is sooo over)
- - Stuff in "**excellent used condition**".
-That means no repairs needed, no missing buttons, worn areas, faded t-shirts, broken zippers, stains, smells. Keeping it classy makes it fun and rewarding for everyone.
- - Adult only clothes & accessories (no children's this time)
- - Casual & dressy, shoes & belts, jewelry & purses, vintage & formal wear & jeans, maternity, and athletic wear are all welcome.
+
+- Spring & Summer clothes & accessories (winter is sooo over)
+- Stuff in "**excellent used condition**".
+  That means no repairs needed, no missing buttons, worn areas, faded t-shirts, broken zippers, stains, smells. Keeping it classy makes it fun and rewarding for everyone.
+- Adult only clothes & accessories (no children's this time)
+- Casual & dressy, shoes & belts, jewelry & purses, vintage & formal wear & jeans, maternity, and athletic wear are all welcome.
 
 **Q & A**
 

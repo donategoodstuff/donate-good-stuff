@@ -1,4 +1,9 @@
-import { Link, createFileRoute, useNavigate, useRouter } from '@tanstack/react-router'
+import {
+  Link,
+  createFileRoute,
+  useNavigate,
+  useRouter,
+} from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { toast } from 'sonner'
 import { z } from 'zod'
@@ -43,7 +48,10 @@ function AdminUsersPage() {
   const changeStatus = useServerFn(setUserStatus)
   const changeRole = useServerFn(setUserRole)
 
-  async function run(action: () => Promise<{ ok: boolean; error?: string }>, done: string) {
+  async function run(
+    action: () => Promise<{ ok: boolean; error?: string }>,
+    done: string,
+  ) {
     try {
       const result = await action()
       if (!result.ok) return toast.error(result.error ?? 'Failed')
@@ -65,11 +73,18 @@ function AdminUsersPage() {
           className="flex gap-2"
           onSubmit={(e) => {
             e.preventDefault()
-            const q = String(new FormData(e.currentTarget).get('q') ?? '').trim()
+            const q = String(
+              new FormData(e.currentTarget).get('q') ?? '',
+            ).trim()
             navigate({ search: { q: q || undefined, page: undefined } })
           }}
         >
-          <Input name="q" placeholder="Search name or email" defaultValue={search.q ?? ''} className="w-64" />
+          <Input
+            name="q"
+            placeholder="Search name or email"
+            defaultValue={search.q ?? ''}
+            className="w-64"
+          />
           <Button type="submit" variant="outline">
             Search
           </Button>
@@ -91,7 +106,10 @@ function AdminUsersPage() {
         <TableBody>
           {data.users.length === 0 && (
             <TableRow>
-              <TableCell colSpan={7} className="text-center text-muted-foreground">
+              <TableCell
+                colSpan={7}
+                className="text-center text-muted-foreground"
+              >
                 No users found.
               </TableCell>
             </TableRow>
@@ -102,21 +120,38 @@ function AdminUsersPage() {
               <TableRow key={u.id}>
                 <TableCell>
                   {[u.firstName, u.lastName].filter(Boolean).join(' ') || '—'}
-                  {isMe && <span className="ml-2 text-xs text-muted-foreground">(you)</span>}
+                  {isMe && (
+                    <span className="ml-2 text-xs text-muted-foreground">
+                      (you)
+                    </span>
+                  )}
                 </TableCell>
                 <TableCell>{u.email}</TableCell>
                 <TableCell>
-                  <Badge variant={u.role === 'ADMIN' ? 'default' : 'secondary'}>{u.role}</Badge>
+                  <Badge variant={u.role === 'ADMIN' ? 'default' : 'secondary'}>
+                    {u.role}
+                  </Badge>
                 </TableCell>
                 <TableCell>
-                  <Badge variant={u.status === 'ACTIVE' ? 'outline' : 'destructive'}>{u.status}</Badge>
+                  <Badge
+                    variant={u.status === 'ACTIVE' ? 'outline' : 'destructive'}
+                  >
+                    {u.status}
+                  </Badge>
                 </TableCell>
                 <TableCell>{u.orgCount}</TableCell>
-                <TableCell>{new Date(u.createdAt).toLocaleDateString()}</TableCell>
+                <TableCell>
+                  {new Date(u.createdAt).toLocaleDateString()}
+                </TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm" disabled={isMe} aria-label={`Actions for ${u.email}`}>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={isMe}
+                        aria-label={`Actions for ${u.email}`}
+                      >
                         …
                       </Button>
                     </DropdownMenuTrigger>
@@ -124,7 +159,13 @@ function AdminUsersPage() {
                       {u.role === 'ADMIN' ? (
                         <DropdownMenuItem
                           onSelect={() =>
-                            run(() => changeRole({ data: { userId: u.id, role: 'USER' } }), 'Admin removed')
+                            run(
+                              () =>
+                                changeRole({
+                                  data: { userId: u.id, role: 'USER' },
+                                }),
+                              'Admin removed',
+                            )
                           }
                         >
                           Remove admin
@@ -132,7 +173,13 @@ function AdminUsersPage() {
                       ) : (
                         <DropdownMenuItem
                           onSelect={() =>
-                            run(() => changeRole({ data: { userId: u.id, role: 'ADMIN' } }), 'Made admin')
+                            run(
+                              () =>
+                                changeRole({
+                                  data: { userId: u.id, role: 'ADMIN' },
+                                }),
+                              'Made admin',
+                            )
                           }
                         >
                           Make admin
@@ -142,7 +189,13 @@ function AdminUsersPage() {
                         <DropdownMenuItem
                           className="text-destructive"
                           onSelect={() =>
-                            run(() => changeStatus({ data: { userId: u.id, status: 'DISABLED' } }), 'User disabled')
+                            run(
+                              () =>
+                                changeStatus({
+                                  data: { userId: u.id, status: 'DISABLED' },
+                                }),
+                              'User disabled',
+                            )
                           }
                         >
                           Disable user
@@ -150,7 +203,13 @@ function AdminUsersPage() {
                       ) : (
                         <DropdownMenuItem
                           onSelect={() =>
-                            run(() => changeStatus({ data: { userId: u.id, status: 'ACTIVE' } }), 'User enabled')
+                            run(
+                              () =>
+                                changeStatus({
+                                  data: { userId: u.id, status: 'ACTIVE' },
+                                }),
+                              'User enabled',
+                            )
                           }
                         >
                           Enable user
@@ -168,13 +227,31 @@ function AdminUsersPage() {
       {data.pageCount > 1 && (
         <div className="flex items-center gap-2 text-sm">
           <Button asChild variant="outline" size="sm" disabled={data.page <= 1}>
-            <Link from={Route.fullPath} search={{ ...search, page: Math.max(1, data.page - 1) }}>Previous</Link>
+            <Link
+              from={Route.fullPath}
+              search={{ ...search, page: Math.max(1, data.page - 1) }}
+            >
+              Previous
+            </Link>
           </Button>
           <span>
             Page {data.page} of {data.pageCount}
           </span>
-          <Button asChild variant="outline" size="sm" disabled={data.page >= data.pageCount}>
-            <Link from={Route.fullPath} search={{ ...search, page: Math.min(data.pageCount, data.page + 1) }}>Next</Link>
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            disabled={data.page >= data.pageCount}
+          >
+            <Link
+              from={Route.fullPath}
+              search={{
+                ...search,
+                page: Math.min(data.pageCount, data.page + 1),
+              }}
+            >
+              Next
+            </Link>
           </Button>
         </div>
       )}

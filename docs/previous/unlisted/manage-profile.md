@@ -1,9 +1,9 @@
 ---
-title: "Manage Profile"
-source_url: "https://www.donategoodstuff.org/manage-profile.html"
-nav: "not in main menu"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Manage Profile'
+source_url: 'https://www.donategoodstuff.org/manage-profile.html'
+nav: 'not in main menu'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Manage Profile
@@ -15,6 +15,7 @@ scraped: "2026-12-20"
 > This app requires cookies to be enabled. Please enable them in your browser. See how.
 >
 > **Form fields:**
+>
 > - User Name (text)
 > - Password (password)
 >

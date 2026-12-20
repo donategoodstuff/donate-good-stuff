@@ -1,9 +1,9 @@
 ---
-title: "Volunteer"
-source_url: "https://www.donategoodstuff.org/volunteer.html"
-nav: "Support Our Work > Volunteer"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Volunteer'
+source_url: 'https://www.donategoodstuff.org/volunteer.html'
+nav: 'Support Our Work > Volunteer'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Volunteer

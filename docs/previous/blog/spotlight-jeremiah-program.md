@@ -1,10 +1,10 @@
 ---
-title: "Spotlight: Jeremiah Program"
-source_url: "https://www.donategoodstuff.org/blog/spotlight-jeremiah-program"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T08:50:00-08:00"
-post_date: "2/18/2021"
-scraped: "2026-12-20"
+title: 'Spotlight: Jeremiah Program'
+source_url: 'https://www.donategoodstuff.org/blog/spotlight-jeremiah-program'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T08:50:00-08:00'
+post_date: '2/18/2021'
+scraped: '2026-12-20'
 ---
 
 # Spotlight: Jeremiah Program

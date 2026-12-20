@@ -1,10 +1,10 @@
 ---
-title: "Eco-Friendly Holiday Tips From Around the Web"
-source_url: "https://www.donategoodstuff.org/blog/eco-friendly-holiday-tips-from-around-the-web"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T14:02:40-08:00"
-post_date: "12/14/2021"
-scraped: "2026-12-20"
+title: 'Eco-Friendly Holiday Tips From Around the Web'
+source_url: 'https://www.donategoodstuff.org/blog/eco-friendly-holiday-tips-from-around-the-web'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T14:02:40-08:00'
+post_date: '12/14/2021'
+scraped: '2026-12-20'
 ---
 
 # Eco-Friendly Holiday Tips From Around the Web

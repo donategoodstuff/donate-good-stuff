@@ -1,9 +1,9 @@
 ---
-title: "Nominate a Charity"
-source_url: "https://www.donategoodstuff.org/nominate-a-charity.html"
-nav: "not in main menu"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Nominate a Charity'
+source_url: 'https://www.donategoodstuff.org/nominate-a-charity.html'
+nav: 'not in main menu'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Nominate a Charity
@@ -15,6 +15,7 @@ scraped: "2026-12-20"
 > This app requires cookies to be enabled. Please enable them in your browser. See how.
 >
 > **Form fields:**
+>
 > - Organization Name * (text)
 > - Website (text)
 > - Street Address (text)
@@ -31,7 +32,7 @@ scraped: "2026-12-20"
 > - Date Contacted (text)
 > - Notes (text)
 
-[Click here](https://c0arw224.caspio.com/dp/0756300060298919e8dd4e8f870a) to load this Caspio [Cloud Database](http://www.caspio.com "Cloud Database")
+[Click here](https://c0arw224.caspio.com/dp/0756300060298919e8dd4e8f870a) to load this Caspio [Cloud Database](http://www.caspio.com 'Cloud Database')
 
 [Cloud Database](https://www.caspio.com) by Caspio
 

@@ -1,9 +1,9 @@
 ---
-title: "Donate Good Stuff in the News"
-source_url: "https://www.donategoodstuff.org/press.html"
-nav: "not in main menu"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Donate Good Stuff in the News'
+source_url: 'https://www.donategoodstuff.org/press.html'
+nav: 'not in main menu'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Donate Good Stuff in the News
@@ -24,13 +24,13 @@ Saint Paul Pioneer Press: April 1, 2020
 **Press Release:
 Donate Good Stuff Mobilizes for COVID-19 Response: 3-24-2020**
 
-|  |  |
-| --- | --- |
-| **dgs_press_release_-_covd_19_march_24_2020__1_.docx** | |
-| File Size: | 15 kb |
-| File Type: | docx |
+|                                                         |       |
+| ------------------------------------------------------- | ----- |
+| **dgs_press_release\_-_covd_19_march_24_2020__1_.docx** |       |
+| File Size:                                              | 15 kb |
+| File Type:                                              | docx  |
 
-[Download File](https://www.donategoodstuff.org/uploads/2/4/7/3/24732268/dgs_press_release_-_covd_19_march_24_2020__1_.docx "下载文件：dgs_press_release_-_covd_19_march_24_2020__1_.docx")
+[Download File](https://www.donategoodstuff.org/uploads/2/4/7/3/24732268/dgs_press_release_-_covd_19_march_24_2020__1_.docx '下载文件：dgs_press_release_-_covd_19_march_24_2020__1_.docx')
 
 ---
 

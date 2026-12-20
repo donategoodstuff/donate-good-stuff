@@ -1,10 +1,10 @@
 ---
-title: "Hero Search is Becoming Donate Good Stuff"
-source_url: "https://www.donategoodstuff.org/blog/hero-search-is-becoming-donate-good-stuff"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T09:30:13-08:00"
-post_date: "10/3/2019"
-scraped: "2026-12-20"
+title: 'Hero Search is Becoming Donate Good Stuff'
+source_url: 'https://www.donategoodstuff.org/blog/hero-search-is-becoming-donate-good-stuff'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T09:30:13-08:00'
+post_date: '10/3/2019'
+scraped: '2026-12-20'
 ---
 
 # Hero Search is Becoming Donate Good Stuff
@@ -24,16 +24,17 @@ Some of you have come to know and love us as Hero Search. It is who we've been f
 ## What's in a name?
 
 First, we wanted our name to be clear about what kind of organization we are, and we wanted a name with action (donate!).
-Second, we wanted to resonate and identify with people - everyone has stuff, often too much, and stuff they don't need or want.  And people feel happy when that stuff gets a new life with someone who really can use it. (donate stuff!)
+Second, we wanted to resonate and identify with people - everyone has stuff, often too much, and stuff they don't need or want. And people feel happy when that stuff gets a new life with someone who really can use it. (donate stuff!)
 But the most important word is "good" which we chose to convey a core value: charity with dignity. We want donations to be blessings, not burdens; interactions within a sharing community, not junk dumps. We want the experience to be deeply good for those giving as well as receiving. We want those who are in need of your good stuff to feel valued. We've all received something at some time - What and how makes a lasting impact...both to the recipient and the giver.
 
 ## A design with meaning
 
 As the founder, I've done a lot of DIY so naturally, I had design ideas. (Spoiler, none of them made the cut.) Someone kindly and accurately pointed out that mine pretty much all looked like yoga studio logos. Fortunately, there are people way better than I am at many things, and that is why this is a design with meaning and heart.
-1) THE ARROW is probably the most obvious: It is a symbol for reuse. We care about our environment and that our things  continue to have a useful life.
-2) THE CIRCLE represents our connectedness - We are all part of the larger community, and sharing what we have connects us in a special way.
-3) THE YELLOW-GREEN FADE signifies change/release helping people let go of the things they no longer need and giving them new life.
-4) A SIMPLE DESIGN reflects how we make it easier to find out where to donate.
+
+1. THE ARROW is probably the most obvious: It is a symbol for reuse. We care about our environment and that our things continue to have a useful life.
+2. THE CIRCLE represents our connectedness - We are all part of the larger community, and sharing what we have connects us in a special way.
+3. THE YELLOW-GREEN FADE signifies change/release helping people let go of the things they no longer need and giving them new life.
+4. A SIMPLE DESIGN reflects how we make it easier to find out where to donate.
 
 ---
 
@@ -45,10 +46,11 @@ We couldn't have done this without our designer who created the logo so A HUGE s
 ## Join us on the journey!
 
 To grow, we need you - people who care about the environment and the community. With so many ways to help, we hope there is something that works for you:
-1) Join the board! We have 3 openings: Treasurer, Social Media, Sponsorships/Grants
-2) Volunteer to create and update listings from home. (great for introverts!)
-3) Spread the word! If someone asks, "where can I donate a ......", tell them about DonateGoodStuff.org. Share it with your neighborhood groups, faith communities, and social groups - anyone who has stuff to donate.
-4) Sign up to volunteer at future events: 5K race (Spring/summer), State Fair, donation events, etc.
+
+1. Join the board! We have 3 openings: Treasurer, Social Media, Sponsorships/Grants
+2. Volunteer to create and update listings from home. (great for introverts!)
+3. Spread the word! If someone asks, "where can I donate a ......", tell them about DonateGoodStuff.org. Share it with your neighborhood groups, faith communities, and social groups - anyone who has stuff to donate.
+4. Sign up to volunteer at future events: 5K race (Spring/summer), State Fair, donation events, etc.
 
 ---
 

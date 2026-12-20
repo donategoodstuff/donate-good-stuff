@@ -1,10 +1,10 @@
 ---
-title: "Cold Weather Means Donations are Needed"
-source_url: "https://www.donategoodstuff.org/blog/cold-weather-means-donations-are-needed"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-03T20:02:08-08:00"
-post_date: "10/24/2018"
-scraped: "2026-12-20"
+title: 'Cold Weather Means Donations are Needed'
+source_url: 'https://www.donategoodstuff.org/blog/cold-weather-means-donations-are-needed'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-03T20:02:08-08:00'
+post_date: '10/24/2018'
+scraped: '2026-12-20'
 ---
 
 # Cold Weather Means Donations are Needed

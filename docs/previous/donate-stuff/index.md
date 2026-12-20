@@ -1,9 +1,9 @@
 ---
-title: "HeroSearch.org Donation Search"
-source_url: "https://www.donategoodstuff.org/donate-stuff.html"
-nav: "Donate Stuff"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'HeroSearch.org Donation Search'
+source_url: 'https://www.donategoodstuff.org/donate-stuff.html'
+nav: 'Donate Stuff'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # HeroSearch.org Donation Search
@@ -17,6 +17,7 @@ scraped: "2026-12-20"
 > This app requires cookies to be enabled. Please enable them in your browser. See how.
 >
 > **Form fields:**
+>
 > - ZIP Code * (text)
 > - Distance * (text)
 > - Item (text)
@@ -37,13 +38,13 @@ If you want to see a favorite organization listed, nominate them.
 
 Tips for donating, decluttering, and finding homes for things you can't donate.
 
-[Click here](https://b5.caspio.com/dp.asp?AppKey=0756300063a16a921dc74e15a6ec) to load this Caspio [Cloud Database](http://www.caspio.com "Cloud Database")
+[Click here](https://b5.caspio.com/dp.asp?AppKey=0756300063a16a921dc74e15a6ec) to load this Caspio [Cloud Database](http://www.caspio.com 'Cloud Database')
 
 [Cloud Database](https://www.caspio.com) by Caspio
 
 ## **Search Tips:**
 
- **Too few results?**
+**Too few results?**
 
 - Increase the distance to see more results.
 - Remove all filters except zip & distance

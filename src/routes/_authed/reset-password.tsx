@@ -2,7 +2,13 @@ import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { AuthCard, Field, FormError, errorMessage, formValues } from '#/components/auth-card'
+import {
+  AuthCard,
+  Field,
+  FormError,
+  errorMessage,
+  formValues,
+} from '#/components/auth-card'
 import { Button } from '#/components/ui/button'
 import { updatePassword } from '#/functions/auth'
 

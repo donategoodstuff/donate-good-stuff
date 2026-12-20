@@ -1,17 +1,17 @@
 ---
-title: "COVID-19 - Communities Unite to Help"
-source_url: "https://www.donategoodstuff.org/blog/covid-19-communities-unite-to-help"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T10:15:52-08:00"
-post_date: "3/28/2020"
-scraped: "2026-12-20"
+title: 'COVID-19 - Communities Unite to Help'
+source_url: 'https://www.donategoodstuff.org/blog/covid-19-communities-unite-to-help'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T10:15:52-08:00'
+post_date: '3/28/2020'
+scraped: '2026-12-20'
 ---
 
 # COVID-19 - Communities Unite to Help
 
 ## Urgent needs
 
-Donate Good Stuff added over 2,000 donation sites over the past two days across the US, including 158 in Minnesota, for medical providers & community-facing workers.  These requests give a view into the situation people are faced with right now. They are full of urgency and gratitude:
+Donate Good Stuff added over 2,000 donation sites over the past two days across the US, including 158 in Minnesota, for medical providers & community-facing workers. These requests give a view into the situation people are faced with right now. They are full of urgency and gratitude:
 
 - "Nurses only get one mask/day and they do trauma surgery" - Hospital
 

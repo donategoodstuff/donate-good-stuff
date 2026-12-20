@@ -13,7 +13,8 @@ export const Route = createFileRoute('/auth/callback')({
         const next = safeRedirect(url.searchParams.get('next'))
 
         if (code) {
-          const { error } = await supabaseForRequest().auth.exchangeCodeForSession(code)
+          const { error } =
+            await supabaseForRequest().auth.exchangeCodeForSession(code)
           if (!error) return redirectTo(next)
         }
         return redirectTo('/login?error=link')

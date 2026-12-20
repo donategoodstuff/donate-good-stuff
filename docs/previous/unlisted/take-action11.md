@@ -1,9 +1,9 @@
 ---
-title: "Take Action"
-source_url: "https://www.donategoodstuff.org/take-action11.html"
-nav: "not in main menu"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Take Action'
+source_url: 'https://www.donategoodstuff.org/take-action11.html'
+nav: 'not in main menu'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Take Action
@@ -47,7 +47,7 @@ Share this [Sex Tourism video](http://ow.ly/uOsHG) to raise awareness.
 ---
 
 Stay in a 'clean' hotel, especially with children.
-Check out the [List of Minnesota “Clean Hotels”](http://www.menaspeacemakers.org/cleanhotels/) from the MN Department of Health and MN Men’s Action Network. Read more at: [Men as Peacemakers](http://www.menaspeacemakers.org) and the **[List of Minnesota Hotels that *sell porn*](http://www.menaspeacemakers.org/cleanhotels/)****[.](http://www.menaspeacemakers.org/files/docs/CleanHotelSurveyResults.xls)**
+Check out the [List of Minnesota “Clean Hotels”](http://www.menaspeacemakers.org/cleanhotels/) from the MN Department of Health and MN Men’s Action Network. Read more at: [Men as Peacemakers](http://www.menaspeacemakers.org) and the **[List of Minnesota Hotels that _sell porn_](http://www.menaspeacemakers.org/cleanhotels/)****[.](http://www.menaspeacemakers.org/files/docs/CleanHotelSurveyResults.xls)**
 
 ---
 

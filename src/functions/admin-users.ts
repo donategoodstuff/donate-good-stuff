@@ -90,7 +90,10 @@ export const setUserRole = createServerFn({ method: 'POST' })
   )
   .handler(async ({ data, context }) => {
     if (data.userId === context.user.id && data.role !== 'ADMIN') {
-      return { ok: false as const, error: 'You cannot remove your own admin role.' }
+      return {
+        ok: false as const,
+        error: 'You cannot remove your own admin role.',
+      }
     }
     await prisma.profile.update({
       where: { id: data.userId },

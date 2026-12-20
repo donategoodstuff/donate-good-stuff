@@ -1,10 +1,10 @@
 ---
 title: "Celebrate Earth Month! 10 Simple 'Green' Actions to Take Even If You're Busy"
-source_url: "https://www.donategoodstuff.org/blog/celebrate-earth-month-10-simple-green-actions-to-take-even-if-youre-busy"
-nav: "not in main menu"
-sitemap_lastmod: "2022-04-22T11:55:03-07:00"
-post_date: "4/22/2022"
-scraped: "2026-12-20"
+source_url: 'https://www.donategoodstuff.org/blog/celebrate-earth-month-10-simple-green-actions-to-take-even-if-youre-busy'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-04-22T11:55:03-07:00'
+post_date: '4/22/2022'
+scraped: '2026-12-20'
 ---
 
 # Celebrate Earth Month! 10 Simple 'Green' Actions to Take Even If You're Busy
@@ -25,7 +25,7 @@ If you want other fun ideas, here are [10 Ideas for Celebrating Earth Day](https
 
 ## 2) Swap out paper
 
-The next time you reach for a paper towel, grab for washable fabric instead. Cut it into your ideal size (or not).  When it gets dirty, you can pre-clean in seconds if you have a spray-nozzle. Squeeze and hang it over the side of a laundry basket, or hanger by dirty clothes, or make a little hanger in your kitchen on the back of a cabinet. Save them to do a little extra load each week or month.
+The next time you reach for a paper towel, grab for washable fabric instead. Cut it into your ideal size (or not). When it gets dirty, you can pre-clean in seconds if you have a spray-nozzle. Squeeze and hang it over the side of a laundry basket, or hanger by dirty clothes, or make a little hanger in your kitchen on the back of a cabinet. Save them to do a little extra load each week or month.
 
 BUSY PERSON HACK: The next time you are in your drawer or closet, grab an old T-shirt or hand towel that is stained, has holes, etc and set it near your paper towels to be at hand when you need it. You'll be reusing the t-shirt and reducing paper consumption at the same time.
 
@@ -41,16 +41,16 @@ Make a place - a simple box will do - where you can neatly set things so they do
 
 You may not think about keeping things in storage as bad for the environment. There are three important reasons why it is.
 
-1) It increases likelihood of ending up in the trash.
-The risk of your stuff ending up in the trash heap increases greatly with the number of items stored, and the longer they are there. There is a vicious cycle of things being forgotten the longer they go unused, and the more forgotten they are, the longer they stay in storage. And then it becomes overwhelming to deal with it all, and doing a little bit doesn't feel like it makes a dent. What most often happens, is that the items are all processed at once, usually in an urgent way - with a financial crisis, move, illness, or death. When items have to be dealt with quickly, they often end up in a landfill.
+1. It increases likelihood of ending up in the trash.
+   The risk of your stuff ending up in the trash heap increases greatly with the number of items stored, and the longer they are there. There is a vicious cycle of things being forgotten the longer they go unused, and the more forgotten they are, the longer they stay in storage. And then it becomes overwhelming to deal with it all, and doing a little bit doesn't feel like it makes a dent. What most often happens, is that the items are all processed at once, usually in an urgent way - with a financial crisis, move, illness, or death. When items have to be dealt with quickly, they often end up in a landfill.
 
 That means that once things go to storage, they often don't make it out in good shape. 10% of American households rent storage space. If at all possible, try to avoid storing things you don't need badly enough to keep in arm's reach.
 
-2) Things degrade, often much more quickly than you think.
-Sitting in a basement, attic, or garage is not an ideal environment. Things get dusty, dirty, infested, moldy, stained, broken, and deteriorate, not to mention they become obsolete. Something that could have been used, becomes unusable and is more likely to end up in the trash. Before stashing something away, quickly ask 'am I going to use this again regularly and/or soon?'. If not, don't feel bad parting ways - Find a good home for it quickly where someone else can put it to use.
+2. Things degrade, often much more quickly than you think.
+   Sitting in a basement, attic, or garage is not an ideal environment. Things get dusty, dirty, infested, moldy, stained, broken, and deteriorate, not to mention they become obsolete. Something that could have been used, becomes unusable and is more likely to end up in the trash. Before stashing something away, quickly ask 'am I going to use this again regularly and/or soon?'. If not, don't feel bad parting ways - Find a good home for it quickly where someone else can put it to use.
 
-3) It saves on emissions from newly produced goods.
-When there is an item in good shape that is made available in the community somewhere, it means that someone else won't have to buy new. That saves all of the emissions that it would take to make a new item, from gathering raw materials, to manufacturing, packaging, storage, and transportation. This goes for anything you buy or obtain previously-owned. You are not only probably saving money, you are saving a lot of emissions and lowering your carbon footprint.
+3. It saves on emissions from newly produced goods.
+   When there is an item in good shape that is made available in the community somewhere, it means that someone else won't have to buy new. That saves all of the emissions that it would take to make a new item, from gathering raw materials, to manufacturing, packaging, storage, and transportation. This goes for anything you buy or obtain previously-owned. You are not only probably saving money, you are saving a lot of emissions and lowering your carbon footprint.
 
 BUSY PERSON HACK: Think of one thing that you aren't actively or regularly using that you have in storage. Put it by your door and find a home for it using DonateGoodStuff.org, a neighborhood connection app, or asking a friend or family member who you think could use it.
 
@@ -146,7 +146,7 @@ Speaking of laundry, hanging to dry can make a big difference by spending zero f
 BUSY PERSON HACK - Put a few key items to dry over hangers. You don't need fancy drying racks, or to have a back yard clothing line. You can use the backs of doors, hooks, or dresser drawers in the bedrooms so when they are dry, just slip them away. It even gives the room a clean fresh scent.
 If you have a few extra minutes, set up a clever [indoor clothesline](https://dontwastethecrumbs.com/indoor-clothesline/) like this one from [Don't Waste the Crumbs](https://dontwastethecrumbs.com/indoor-clothesline/). You can wind back up so it disappears when you are done.
 
-If you absolutely cannot hang dry, dry less. Most people over-heat and over-dry laundry. remember to dry for the minimum required. Experiment with your machine rather than automatically using a setting.  You should never dry clothes completely - it wears them out quickly and uses a lot of energy.
+If you absolutely cannot hang dry, dry less. Most people over-heat and over-dry laundry. remember to dry for the minimum required. Experiment with your machine rather than automatically using a setting. You should never dry clothes completely - it wears them out quickly and uses a lot of energy.
 
 ## Author Jennifer Victor-Larsen
 

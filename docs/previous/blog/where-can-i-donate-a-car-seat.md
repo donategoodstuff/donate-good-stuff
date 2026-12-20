@@ -1,10 +1,10 @@
 ---
-title: "Where Can I Donate a Car Seat?"
-source_url: "https://www.donategoodstuff.org/blog/where-can-i-donate-a-car-seat"
-nav: "not in main menu"
-sitemap_lastmod: "2023-05-19T05:40:23-07:00"
-post_date: "4/27/2023"
-scraped: "2026-12-20"
+title: 'Where Can I Donate a Car Seat?'
+source_url: 'https://www.donategoodstuff.org/blog/where-can-i-donate-a-car-seat'
+nav: 'not in main menu'
+sitemap_lastmod: '2023-05-19T05:40:23-07:00'
+post_date: '4/27/2023'
+scraped: '2026-12-20'
 ---
 
 # Where Can I Donate a Car Seat?
@@ -64,7 +64,7 @@ Here is a list of options to check out for recycling:
 4. [Clek](https://clekinc.com/pages/car-seat-recycling) - They partner with Car Seat Recycling and also offer coupons and discounts for participating in their program.
 5. Century: The company used to partner with Terracycle, but as of this writing, that program is not active.
 6. [Car Seat Recycling](https://carseatrecycling.com/) - This is a sustainable company that has a mail-in option and will recycle car seats starting at $40
-7. [Terracycle](https://shop.terracycle.com/en-US/products/baby-gear-zero-waste-box?_gl=1*5nho86*_ga*MTA2NjMzNDE0My4xNjgyNjMyNjc4*_ga_YKZ00C3L4J*MTY4MjYzMjY3OC4xLjEuMTY4MjYzMjc4NS4wLjAuMA..) -  There is a cost for this option starting at $127. Not only can you send in a car seat, you can mail back a whole box of baby items, or even a pallet of stuff.
+7. [Terracycle](https://shop.terracycle.com/en-US/products/baby-gear-zero-waste-box?_gl=1*5nho86*_ga*MTA2NjMzNDE0My4xNjgyNjMyNjc4*_ga_YKZ00C3L4J*MTY4MjYzMjY3OC4xLjEuMTY4MjYzMjc4NS4wLjAuMA..) - There is a cost for this option starting at $127. Not only can you send in a car seat, you can mail back a whole box of baby items, or even a pallet of stuff.
 8. Finally, here is a [General Resource](https://recycleyourcarseat.org/where-do-i-recycle-my-seat/) for car seat recycling programs with a [list by state](http://recycleyourcarseat.org/where-do-i-recycle-my-seat/) of some additional possibilities.
 
 ## What Else Can I Do With My Car Seat?

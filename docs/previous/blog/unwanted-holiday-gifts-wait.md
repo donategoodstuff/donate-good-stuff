@@ -1,10 +1,10 @@
 ---
-title: "Unwanted Holiday Gifts? Do This!"
-source_url: "https://www.donategoodstuff.org/blog/unwanted-holiday-gifts-wait"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T13:53:46-08:00"
-post_date: "12/29/2016"
-scraped: "2026-12-20"
+title: 'Unwanted Holiday Gifts? Do This!'
+source_url: 'https://www.donategoodstuff.org/blog/unwanted-holiday-gifts-wait'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T13:53:46-08:00'
+post_date: '12/29/2016'
+scraped: '2026-12-20'
 ---
 
 # Unwanted Holiday Gifts? Do This!

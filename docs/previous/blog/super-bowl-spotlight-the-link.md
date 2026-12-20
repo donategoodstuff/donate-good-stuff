@@ -1,10 +1,10 @@
 ---
-title: "Super Bowl Spotlight: The Link"
-source_url: "https://www.donategoodstuff.org/blog/super-bowl-spotlight-the-link"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-03T20:04:36-08:00"
-post_date: "1/30/2018"
-scraped: "2026-12-20"
+title: 'Super Bowl Spotlight: The Link'
+source_url: 'https://www.donategoodstuff.org/blog/super-bowl-spotlight-the-link'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-03T20:04:36-08:00'
+post_date: '1/30/2018'
+scraped: '2026-12-20'
 ---
 
 # Super Bowl Spotlight: The Link

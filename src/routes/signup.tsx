@@ -1,7 +1,18 @@
-import { Link, createFileRoute, redirect, useRouter } from '@tanstack/react-router'
+import {
+  Link,
+  createFileRoute,
+  redirect,
+  useRouter,
+} from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
-import { AuthCard, Field, FormError, errorMessage, formValues } from '#/components/auth-card'
+import {
+  AuthCard,
+  Field,
+  FormError,
+  errorMessage,
+  formValues,
+} from '#/components/auth-card'
 import { Alert, AlertDescription } from '#/components/ui/alert'
 import { Button } from '#/components/ui/button'
 import { signUp } from '#/functions/auth'
@@ -42,7 +53,8 @@ function SignupPage() {
       <AuthCard title="Check your email">
         <Alert>
           <AlertDescription>
-            We sent a confirmation link. Click it to finish creating your account.
+            We sent a confirmation link. Click it to finish creating your
+            account.
           </AlertDescription>
         </Alert>
       </AuthCard>
@@ -65,10 +77,21 @@ function SignupPage() {
       <form onSubmit={onSubmit} className="grid gap-4">
         <FormError message={error} />
         <div className="grid grid-cols-2 gap-3">
-          <Field label="First name" name="firstName" autoComplete="given-name" required />
+          <Field
+            label="First name"
+            name="firstName"
+            autoComplete="given-name"
+            required
+          />
           <Field label="Last name" name="lastName" autoComplete="family-name" />
         </div>
-        <Field label="Email" name="email" type="email" autoComplete="email" required />
+        <Field
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+        />
         <Field
           label="Password (8+ characters)"
           name="password"

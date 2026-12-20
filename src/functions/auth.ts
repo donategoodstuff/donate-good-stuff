@@ -20,11 +20,13 @@ export const signIn = createServerFn({ method: 'POST' })
   )
   .handler(async ({ data }) => {
     const supabase = supabaseForRequest()
-    const { data: session, error } = await supabase.auth.signInWithPassword(data)
+    const { data: session, error } =
+      await supabase.auth.signInWithPassword(data)
     if (error?.code === 'user_banned') {
       return { ok: false as const, error: 'This account is disabled.' }
     }
-    if (error) return { ok: false as const, error: 'Email or password is wrong.' }
+    if (error)
+      return { ok: false as const, error: 'Email or password is wrong.' }
     // The new session cookies are on the response, not this request, so check
     // the profile by the user id that sign-in returned.
     const profile = await ensureProfile({

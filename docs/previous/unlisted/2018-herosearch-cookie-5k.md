@@ -1,9 +1,9 @@
 ---
-title: "Hero Search Cookie 5K 2017"
-source_url: "https://www.donategoodstuff.org/2018-herosearch-cookie-5k.html"
-nav: "not in main menu"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Hero Search Cookie 5K 2017'
+source_url: 'https://www.donategoodstuff.org/2018-herosearch-cookie-5k.html'
+nav: 'not in main menu'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Hero Search Cookie 5K 2017
@@ -46,7 +46,7 @@ a nonprofit that gives urban youth training, skills and leadership to succeed.
 
 ---
 
-  Milk from [Kemps](http://www.kemps.com)
+Milk from [Kemps](http://www.kemps.com)
 
 ---
 
@@ -65,7 +65,7 @@ Basics we take for granted are things youth experiencing homelessness go without
 
 **Items needed:**
 
-- **#1) Men's boxer briefs  and women's underwear/bras (new).**
+- **#1) Men's boxer briefs and women's underwear/bras (new).**
 - **#2)**Easy-open ready-to-eat meals.****
 - **#3) Gift cards,** value $5-$10 (recommended Target)
 - **Other Needs:**Deodorant, Travel size body wash and lotion (unopened), Baby items; diapers, formula, diaper bags - Several of the youth are expectant mothers with no family to help.

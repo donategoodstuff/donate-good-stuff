@@ -1,10 +1,10 @@
 ---
-title: "Second Chances: Renovate your Wardrobe Instead of Buying New"
-source_url: "https://www.donategoodstuff.org/blog/second-chances-renovate-your-wardrobe-instead-of-buying-new"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-03T18:34:53-08:00"
-post_date: "11/20/2020"
-scraped: "2026-12-20"
+title: 'Second Chances: Renovate your Wardrobe Instead of Buying New'
+source_url: 'https://www.donategoodstuff.org/blog/second-chances-renovate-your-wardrobe-instead-of-buying-new'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-03T18:34:53-08:00'
+post_date: '11/20/2020'
+scraped: '2026-12-20'
 ---
 
 # Second Chances: Renovate your Wardrobe Instead of Buying New
@@ -97,7 +97,7 @@ Renovating and rehabbing your wardrobe can be as extensive and as creative as yo
 You can feel good about giving your clothes a new life and a new look. You’ll expand your wardrobe choices while saving money and being a good steward of the Earth.
 The clothing manufacturing industry is harsh on our environment. Some companies are showing creativity in using throwaway items like water bottles upcycled into new clothes, handbags, and even bed sheets. However, until all technology improves with more sustainable and recycled materials, you can do your part by not buying new items. Instead, have fun using these techniques to bring new purpose to your existing wardrobe.
 
-*Originally posted on* [*Porch.com*](https://porch.com/advice/second-chances-renovate-wardrobe-instead-buying-new)
+_Originally posted on_ [_Porch.com_](https://porch.com/advice/second-chances-renovate-wardrobe-instead-buying-new)
 
 ---
 

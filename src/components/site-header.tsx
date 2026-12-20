@@ -29,7 +29,11 @@ export function SiteHeader() {
           Donate Good Stuff
         </Link>
         <nav className="flex gap-4 text-sm text-muted-foreground">
-          <Link to="/" activeProps={{ className: 'text-foreground' }} activeOptions={{ exact: true }}>
+          <Link
+            to="/"
+            activeProps={{ className: 'text-foreground' }}
+            activeOptions={{ exact: true }}
+          >
             About
           </Link>
         </nav>
@@ -55,7 +59,9 @@ export function SiteHeader() {
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={handleSignOut}>Sign out</DropdownMenuItem>
+                <DropdownMenuItem onSelect={handleSignOut}>
+                  Sign out
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (

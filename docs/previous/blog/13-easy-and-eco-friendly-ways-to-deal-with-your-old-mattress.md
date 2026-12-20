@@ -1,10 +1,10 @@
 ---
-title: "13 Easy and Eco-friendly Ways to Deal with Your Old Mattress"
-source_url: "https://www.donategoodstuff.org/blog/13-easy-and-eco-friendly-ways-to-deal-with-your-old-mattress"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-21T17:34:57-07:00"
-post_date: "3/1/2022"
-scraped: "2026-12-20"
+title: '13 Easy and Eco-friendly Ways to Deal with Your Old Mattress'
+source_url: 'https://www.donategoodstuff.org/blog/13-easy-and-eco-friendly-ways-to-deal-with-your-old-mattress'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-21T17:34:57-07:00'
+post_date: '3/1/2022'
+scraped: '2026-12-20'
 ---
 
 # 13 Easy and Eco-friendly Ways to Deal with Your Old Mattress
@@ -79,11 +79,11 @@ The box spring can become shelves, a garden box, or any number of wood projects.
 
 ## Dispose Ethically
 
-If your mattress is stained, worn, damaged, or otherwise not a candidate for a better afterlife, you may be just looking for the best way to dispose of it.  Often counties, cities, or waste haulers are resources for the best possible disposal. Contact them to find out if they have programs for large item solid waste like mattresses, and ask about pick up. You may be able to set it out as a 'bulk' item with your trash, there may be special pick up days, and some places have special event drop off events. Another resource are 'junk' haulers. If you do just a little research, you can find out which services deconstruct and recycle or ensure items are disposed of in the most eco-friendly way possible.
+If your mattress is stained, worn, damaged, or otherwise not a candidate for a better afterlife, you may be just looking for the best way to dispose of it. Often counties, cities, or waste haulers are resources for the best possible disposal. Contact them to find out if they have programs for large item solid waste like mattresses, and ask about pick up. You may be able to set it out as a 'bulk' item with your trash, there may be special pick up days, and some places have special event drop off events. Another resource are 'junk' haulers. If you do just a little research, you can find out which services deconstruct and recycle or ensure items are disposed of in the most eco-friendly way possible.
 
 ## Do Your Best
 
-Mattresses are something we all have to deal with. They are big, cumbersome,  and can be a major source of waste. The most important thing is that you can do is keep yours in good condition as long as possible, and then find the best possible way to send yours off. If it is still in great condition, that means to donate or give it away. If not, find a way to upcycle or recycle. Think carefully when you get the next mattress - think about quality and longevity, as well as recyclability. That way, you can rest easy knowing you have done your best with these large items to minimize their impact on the planet.
+Mattresses are something we all have to deal with. They are big, cumbersome, and can be a major source of waste. The most important thing is that you can do is keep yours in good condition as long as possible, and then find the best possible way to send yours off. If it is still in great condition, that means to donate or give it away. If not, find a way to upcycle or recycle. Think carefully when you get the next mattress - think about quality and longevity, as well as recyclability. That way, you can rest easy knowing you have done your best with these large items to minimize their impact on the planet.
 
 ## **Author Taylor Grimes**
 

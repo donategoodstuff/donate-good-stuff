@@ -1,17 +1,17 @@
 ---
-title: "Brilliant Hacks for Reusing Old Hair Accessories"
-source_url: "https://www.donategoodstuff.org/blog/15-practical-hacks-to-reuse-old-hair-accessories"
-nav: "not in main menu"
-sitemap_lastmod: "2022-03-03T18:35:44-08:00"
-post_date: "8/23/2020"
-scraped: "2026-12-20"
+title: 'Brilliant Hacks for Reusing Old Hair Accessories'
+source_url: 'https://www.donategoodstuff.org/blog/15-practical-hacks-to-reuse-old-hair-accessories'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-03-03T18:35:44-08:00'
+post_date: '8/23/2020'
+scraped: '2026-12-20'
 ---
 
 # Brilliant Hacks for Reusing Old Hair Accessories
 
 COVID-19 hairstyles have trended longer, so if you are dipping back into your hair accessories like I have, you may be noticing some really outdated stuff that you can't give away but don't want to throw away. Here are some great hacks to make the best use of them!
 
-## **Snap or Spring Clips  **
+## **Snap or Spring Clips **
 
 ## 1. Bag clips
 
@@ -52,7 +52,7 @@ Same idea - use large clips over your shower rod to give you extra space to dry 
 
 ## 9. Hands-Free Towel
 
-10.  if you're in the locker room at the gym and want a way to keep your towel from falling down, [secure it with a small jaw clip, like this](http://imgur.com/DkBqvSO). It's a quick, easy solution, and it works with a wide variety of jaw clips.
+10. if you're in the locker room at the gym and want a way to keep your towel from falling down, [secure it with a small jaw clip, like this](http://imgur.com/DkBqvSO). It's a quick, easy solution, and it works with a wide variety of jaw clips.
 
 ## 10. Tame Tangles
 

@@ -1,10 +1,10 @@
 ---
-title: "Declutter in 15 Minutes with 3 Easy Steps"
-source_url: "https://www.donategoodstuff.org/blog/declutter-in-15-minutes-with-3-easy-steps"
-nav: "not in main menu"
-sitemap_lastmod: "2022-02-16T13:53:30-08:00"
-post_date: "1/2/2017"
-scraped: "2026-12-20"
+title: 'Declutter in 15 Minutes with 3 Easy Steps'
+source_url: 'https://www.donategoodstuff.org/blog/declutter-in-15-minutes-with-3-easy-steps'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-02-16T13:53:30-08:00'
+post_date: '1/2/2017'
+scraped: '2026-12-20'
 ---
 
 # Declutter in 15 Minutes with 3 Easy Steps
@@ -21,7 +21,7 @@ Here are the **3 EASY STEPS:**
 
 **1) Start on one end of your kitchen and work your way around
 
-2) For each item, ask yourself the following:**
+2. For each item, ask yourself the following:**
 
 - Is this in good condition?
   - If no (it needs a repair or needs parts)

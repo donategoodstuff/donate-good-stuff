@@ -1,17 +1,17 @@
 ---
-title: "Refurbish, Donate, Upcycle or Recycle? What to do with Old Computers"
-source_url: "https://www.donategoodstuff.org/blog/refurbish-donate-upcycle-or-recycle-what-to-do-with-old-computers"
-nav: "not in main menu"
-sitemap_lastmod: "2022-04-25T18:27:04-07:00"
-post_date: "4/26/2022"
-scraped: "2026-12-20"
+title: 'Refurbish, Donate, Upcycle or Recycle? What to do with Old Computers'
+source_url: 'https://www.donategoodstuff.org/blog/refurbish-donate-upcycle-or-recycle-what-to-do-with-old-computers'
+nav: 'not in main menu'
+sitemap_lastmod: '2022-04-25T18:27:04-07:00'
+post_date: '4/26/2022'
+scraped: '2026-12-20'
 ---
 
 # Refurbish, Donate, Upcycle or Recycle? What to do with Old Computers
 
 To stay up-to-date with new technologies, people buy new computers every 3 to 4 years. The pandemic forced millions of people around the world to buy new computers. The preliminary result from the [International Data Corp](https://www.businesswire.com/news/home/20210111005300/en/PC-Sales-Remain-on-Fire-as-Fourth-Quarter-Shipments-Grow-26.1-Over-the-Previous-Year-According-to-IDC) shows computer sales exceeded 302 million in 2020, a 13% increase from 2019.
 
-But what happens to your old computers? Do you have one (or more) lying around, taking up storage space, collecting dust somewhere? If you want to get rid of it, what is the best way? Let’s explore the  different ways to responsibly dispose of your old computer and help declutter your home.
+But what happens to your old computers? Do you have one (or more) lying around, taking up storage space, collecting dust somewhere? If you want to get rid of it, what is the best way? Let’s explore the different ways to responsibly dispose of your old computer and help declutter your home.
 
 ## Some Facts About Waste
 
@@ -19,7 +19,7 @@ But what happens to your old computers? Do you have one (or more) lying around, 
 
 - [Researchers at Carnegie Mellon University](https://www.openaccessgovernment.org/the-toxicological-implications-of-e-waste/114139/) estimate that there are 70 million computers already in the U.S. landfills. If those computers were recycled, then valuable raw materials could have been reused and the remaining waste could have been disposed of in an environmentally sustainable way.
 
-It all adds up to this - Do Not Throw any kind of computer in the trash. It will  end up in landfills or get incinerated which is very harmful for living beings and the planet. So, what can you do?
+It all adds up to this - Do Not Throw any kind of computer in the trash. It will end up in landfills or get incinerated which is very harmful for living beings and the planet. So, what can you do?
 
 ## **Donate it**
 
@@ -51,7 +51,7 @@ You can choose to update your computer yourself or take it to a local repair sto
 
 There are actually some innovative ideas for repurposing that you might not have thought of. Here are some very useful alternatives.
 
-Convert your old computer to a smart home security. Instead of connecting the cameras to the cloud, connect it to your locally hosted computer. The benefits are two-fold - You save on  monthly subscription fees and also reduce privacy concerns related to cloud-based home security.
+Convert your old computer to a smart home security. Instead of connecting the cameras to the cloud, connect it to your locally hosted computer. The benefits are two-fold - You save on monthly subscription fees and also reduce privacy concerns related to cloud-based home security.
 
 Use your old computer in unexpected areas for entertainment. Place it in the kitchen, garden, garage or even bathroom. Set it up to have online access to help find recipes, music tracks or podcasts. Now, you can have fun while doing your chores. Plus, because it is old, you don’t have to worry about it breaking.
 
@@ -63,7 +63,7 @@ If you are certain that your computer is broken and is beyond repair, then it sh
 
 It may not be the first option you think of with electronics, but with a dash of creativity, you can also find new ways to use your old computer.
 
-Create a  keychain, penholder, clock using keyboard keys, a necklace using small computer parts, clipboard made of circuit boards…the possibilities are endless. Need some inspiration? Explore [pinterst](https://www.pinterest.com/waggsc/upcycled-computer-parts/) or [spiceworks](https://community.spiceworks.com/topic/1126433-it-upcycle-23-creative-ways-to-reuse-computer-equipment) for more ideas.
+Create a keychain, penholder, clock using keyboard keys, a necklace using small computer parts, clipboard made of circuit boards…the possibilities are endless. Need some inspiration? Explore [pinterst](https://www.pinterest.com/waggsc/upcycled-computer-parts/) or [spiceworks](https://community.spiceworks.com/topic/1126433-it-upcycle-23-creative-ways-to-reuse-computer-equipment) for more ideas.
 
 ## Make a responsible decision
 

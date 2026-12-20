@@ -1,10 +1,10 @@
 ---
 title: "Rescued Pitbull Saves Boy's Life"
-source_url: "https://www.donategoodstuff.org/animals/rescued-pitbull-saves-boys-life"
-nav: "not in main menu"
-sitemap_lastmod: "2014-04-13T13:26:36-07:00"
-post_date: "3/23/2014"
-scraped: "2026-12-20"
+source_url: 'https://www.donategoodstuff.org/animals/rescued-pitbull-saves-boys-life'
+nav: 'not in main menu'
+sitemap_lastmod: '2014-04-13T13:26:36-07:00'
+post_date: '3/23/2014'
+scraped: '2026-12-20'
 ---
 
 # Rescued Pitbull Saves Boy's Life
@@ -19,7 +19,7 @@ According to [a Facebook group created for the dog](https://www.facebook.com/tat
 
 "Despite living with his new family for only a few days, Tatortot noticed something was wrong with Peyton and alerted the boy’s mother," [the proclamation from Brooklyn Park Mayor Jeffrey Lund](http://www.brooklynpark.org/assets/1/29/ccep031714rm.pdf) said. "Tatortot is helping to give pit bulls a positive reputation; he has shown that anyone or any dog can be a hero by saving his best friend’s life and becoming an icon of rescue dogs in Brooklyn Park."
 
- Tatortot was honored at Monday's city council meeting.
+Tatortot was honored at Monday's city council meeting.
 
 See full [Article on KSTP](http://kstp.com/article/stories/s3364590.shtml)
 

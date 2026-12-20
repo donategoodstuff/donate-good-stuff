@@ -13,7 +13,10 @@ function AdminLayout() {
     <div className="grid gap-6">
       <nav className="flex gap-4 border-b pb-2 text-sm text-muted-foreground">
         <span className="font-medium text-foreground">Admin</span>
-        <Link to="/admin/users" activeProps={{ className: 'text-foreground underline' }}>
+        <Link
+          to="/admin/users"
+          activeProps={{ className: 'text-foreground underline' }}
+        >
           Users
         </Link>
       </nav>

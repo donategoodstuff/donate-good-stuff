@@ -1,9 +1,9 @@
 ---
-title: "Support Our Work"
-source_url: "https://www.donategoodstuff.org/donate.html"
-nav: "Support Our Work > Donate"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Support Our Work'
+source_url: 'https://www.donategoodstuff.org/donate.html'
+nav: 'Support Our Work > Donate'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Support Our Work
@@ -18,7 +18,7 @@ Donate Good Stuff is a 501c3 charitable organization
 
 ## **Giving Options**
 
-## **Zeffy *No Fees We receive 100% of your donation**
+## *_Zeffy *No Fees We receive 100% of your donation*_
 
 [Embedded: www.zeffy.com]
 
@@ -33,6 +33,6 @@ Donate Good Stuff
 
 **
 
-## **GiveMN *6.9% fees Deducted before we receive your donation**
+## *_GiveMN *6.9% fees Deducted before we receive your donation*_
 
 [Embedded: www.givemn.org]

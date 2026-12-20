@@ -1,9 +1,9 @@
 ---
-title: "Support Our Work"
-source_url: "https://www.donategoodstuff.org/supportourwork.html"
-nav: "Support Our Work"
-sitemap_lastmod: "2026-07-27T19:20:45+00:00"
-scraped: "2026-12-20"
+title: 'Support Our Work'
+source_url: 'https://www.donategoodstuff.org/supportourwork.html'
+nav: 'Support Our Work'
+sitemap_lastmod: '2026-07-27T19:20:45+00:00'
+scraped: '2026-12-20'
 ---
 
 # Support Our Work
