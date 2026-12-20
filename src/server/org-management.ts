@@ -181,14 +181,17 @@ export async function updateListing(
   })
 }
 
-/** Mark a listing as no longer needed, now. It stays in the org's history. */
+/**
+ * Mark a listing as no longer needed, now. It stays in the org's history.
+ * The database clock stamps the time, so search (which compares against the
+ * database clock) never sees it as live because of clock skew with the app.
+ */
 export async function endListing(db: Db, actor: Actor, listingId: string) {
   await listingForActor(db, actor, listingId)
-  return db.listing.update({
-    where: { id: listingId },
-    data: { expiresAt: new Date() },
-    select: { id: true },
-  })
+  await db.$executeRaw`
+    update listings set expires_at = clock_timestamp(), updated_at = clock_timestamp()
+    where id = ${listingId}::uuid`
+  return { id: listingId }
 }
 
 export async function deleteListing(db: Db, actor: Actor, listingId: string) {

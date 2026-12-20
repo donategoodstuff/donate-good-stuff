@@ -20,7 +20,8 @@ Vanilla app. No branding yet.
 | Org profile pages (listings, hours, open now)                                     | done  |
 | Org registration, My organizations, admin approval queue                          | done  |
 | Manage org: listings (add, edit, end, repost, delete) and profile                 | done  |
-| Member invites, nominations, Resend emails                                        | next  |
+| Member invites (copyable link), members tab, nominations + admin queue            | done  |
+| Resend emails, Caspio import, full US zip table, redirects, smoke test            | next  |
 
 ## Local development
 

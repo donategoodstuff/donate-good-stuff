@@ -72,6 +72,14 @@ function ManageLayout() {
         >
           Profile
         </Link>
+        <Link
+          to="/manage/$slug/members"
+          params={{ slug: org.slug }}
+          className={tab}
+          activeProps={active}
+        >
+          Members
+        </Link>
         {org.status === 'APPROVED' && (
           <Link
             to="/orgs/$slug"

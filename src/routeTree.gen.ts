@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as NominateRouteImport } from './routes/nominate'
 import { Route as NonprofitsRouteImport } from './routes/nonprofits'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SignupRouteImport } from './routes/signup'
@@ -22,11 +23,14 @@ import { Route as AuthedMyOrganizationsRouteImport } from './routes/_authed/my-o
 import { Route as AuthedRegisterOrganizationRouteImport } from './routes/_authed/register-organization'
 import { Route as AuthedResetPasswordRouteImport } from './routes/_authed/reset-password'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
+import { Route as InviteTokenRouteImport } from './routes/invite/$token'
 import { Route as OrgsSlugRouteImport } from './routes/orgs/$slug'
+import { Route as AuthedAdminNominationsRouteImport } from './routes/_authed/admin/nominations'
 import { Route as AuthedAdminOrganizationsRouteImport } from './routes/_authed/admin/organizations'
 import { Route as AuthedAdminUsersRouteImport } from './routes/_authed/admin/users'
 import { Route as AuthedManageSlugRouteImport } from './routes/_authed/manage/$slug'
 import { Route as AuthedManageSlugIndexRouteImport } from './routes/_authed/manage/$slug/index'
+import { Route as AuthedManageSlugMembersRouteImport } from './routes/_authed/manage/$slug/members'
 import { Route as AuthedManageSlugProfileRouteImport } from './routes/_authed/manage/$slug/profile'
 
 const IndexRoute = IndexRouteImport.update({
@@ -46,6 +50,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NominateRoute = NominateRouteImport.update({
+  id: '/nominate',
+  path: '/nominate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NonprofitsRoute = NonprofitsRouteImport.update({
@@ -94,10 +103,20 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrgsSlugRoute = OrgsSlugRouteImport.update({
   id: '/orgs/$slug',
   path: '/orgs/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthedAdminNominationsRoute = AuthedAdminNominationsRouteImport.update({
+  id: '/nominations',
+  path: '/nominations',
+  getParentRoute: () => AuthedAdminRoute,
 } as any)
 const AuthedAdminOrganizationsRoute =
   AuthedAdminOrganizationsRouteImport.update({
@@ -120,6 +139,11 @@ const AuthedManageSlugIndexRoute = AuthedManageSlugIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthedManageSlugRoute,
 } as any)
+const AuthedManageSlugMembersRoute = AuthedManageSlugMembersRouteImport.update({
+  id: '/members',
+  path: '/members',
+  getParentRoute: () => AuthedManageSlugRoute,
+} as any)
 const AuthedManageSlugProfileRoute = AuthedManageSlugProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -130,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/nominate': typeof NominateRoute
   '/nonprofits': typeof NonprofitsRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
@@ -139,10 +164,13 @@ export interface FileRoutesByFullPath {
   '/register-organization': typeof AuthedRegisterOrganizationRoute
   '/reset-password': typeof AuthedResetPasswordRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/orgs/$slug': typeof OrgsSlugRoute
+  '/admin/nominations': typeof AuthedAdminNominationsRoute
   '/admin/organizations': typeof AuthedAdminOrganizationsRoute
   '/admin/users': typeof AuthedAdminUsersRoute
   '/manage/$slug': typeof AuthedManageSlugRouteWithChildren
+  '/manage/$slug/members': typeof AuthedManageSlugMembersRoute
   '/manage/$slug/profile': typeof AuthedManageSlugProfileRoute
   '/manage/$slug/': typeof AuthedManageSlugIndexRoute
 }
@@ -150,6 +178,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/nominate': typeof NominateRoute
   '/nonprofits': typeof NonprofitsRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
@@ -159,9 +188,12 @@ export interface FileRoutesByTo {
   '/register-organization': typeof AuthedRegisterOrganizationRoute
   '/reset-password': typeof AuthedResetPasswordRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/orgs/$slug': typeof OrgsSlugRoute
+  '/admin/nominations': typeof AuthedAdminNominationsRoute
   '/admin/organizations': typeof AuthedAdminOrganizationsRoute
   '/admin/users': typeof AuthedAdminUsersRoute
+  '/manage/$slug/members': typeof AuthedManageSlugMembersRoute
   '/manage/$slug/profile': typeof AuthedManageSlugProfileRoute
   '/manage/$slug': typeof AuthedManageSlugIndexRoute
 }
@@ -171,6 +203,7 @@ export interface FileRoutesById {
   '/_authed': typeof AuthedRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/nominate': typeof NominateRoute
   '/nonprofits': typeof NonprofitsRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
@@ -180,10 +213,13 @@ export interface FileRoutesById {
   '/_authed/register-organization': typeof AuthedRegisterOrganizationRoute
   '/_authed/reset-password': typeof AuthedResetPasswordRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/orgs/$slug': typeof OrgsSlugRoute
+  '/_authed/admin/nominations': typeof AuthedAdminNominationsRoute
   '/_authed/admin/organizations': typeof AuthedAdminOrganizationsRoute
   '/_authed/admin/users': typeof AuthedAdminUsersRoute
   '/_authed/manage/$slug': typeof AuthedManageSlugRouteWithChildren
+  '/_authed/manage/$slug/members': typeof AuthedManageSlugMembersRoute
   '/_authed/manage/$slug/profile': typeof AuthedManageSlugProfileRoute
   '/_authed/manage/$slug/': typeof AuthedManageSlugIndexRoute
 }
@@ -193,6 +229,7 @@ export interface FileRouteTypes {
     | '/'
     | '/forgot-password'
     | '/login'
+    | '/nominate'
     | '/nonprofits'
     | '/search'
     | '/signup'
@@ -202,10 +239,13 @@ export interface FileRouteTypes {
     | '/register-organization'
     | '/reset-password'
     | '/auth/callback'
+    | '/invite/$token'
     | '/orgs/$slug'
+    | '/admin/nominations'
     | '/admin/organizations'
     | '/admin/users'
     | '/manage/$slug'
+    | '/manage/$slug/members'
     | '/manage/$slug/profile'
     | '/manage/$slug/'
   fileRoutesByTo: FileRoutesByTo
@@ -213,6 +253,7 @@ export interface FileRouteTypes {
     | '/'
     | '/forgot-password'
     | '/login'
+    | '/nominate'
     | '/nonprofits'
     | '/search'
     | '/signup'
@@ -222,9 +263,12 @@ export interface FileRouteTypes {
     | '/register-organization'
     | '/reset-password'
     | '/auth/callback'
+    | '/invite/$token'
     | '/orgs/$slug'
+    | '/admin/nominations'
     | '/admin/organizations'
     | '/admin/users'
+    | '/manage/$slug/members'
     | '/manage/$slug/profile'
     | '/manage/$slug'
   id:
@@ -233,6 +277,7 @@ export interface FileRouteTypes {
     | '/_authed'
     | '/forgot-password'
     | '/login'
+    | '/nominate'
     | '/nonprofits'
     | '/search'
     | '/signup'
@@ -242,10 +287,13 @@ export interface FileRouteTypes {
     | '/_authed/register-organization'
     | '/_authed/reset-password'
     | '/auth/callback'
+    | '/invite/$token'
     | '/orgs/$slug'
+    | '/_authed/admin/nominations'
     | '/_authed/admin/organizations'
     | '/_authed/admin/users'
     | '/_authed/manage/$slug'
+    | '/_authed/manage/$slug/members'
     | '/_authed/manage/$slug/profile'
     | '/_authed/manage/$slug/'
   fileRoutesById: FileRoutesById
@@ -255,10 +303,12 @@ export interface RootRouteChildren {
   AuthedRoute: typeof AuthedRouteWithChildren
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
+  NominateRoute: typeof NominateRoute
   NonprofitsRoute: typeof NonprofitsRoute
   SearchRoute: typeof SearchRoute
   SignupRoute: typeof SignupRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
+  InviteTokenRoute: typeof InviteTokenRoute
   OrgsSlugRoute: typeof OrgsSlugRoute
 }
 
@@ -290,6 +340,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nominate': {
+      id: '/nominate'
+      path: '/nominate'
+      fullPath: '/nominate'
+      preLoaderRoute: typeof NominateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nonprofits': {
@@ -355,12 +412,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/orgs/$slug': {
       id: '/orgs/$slug'
       path: '/orgs/$slug'
       fullPath: '/orgs/$slug'
       preLoaderRoute: typeof OrgsSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authed/admin/nominations': {
+      id: '/_authed/admin/nominations'
+      path: '/nominations'
+      fullPath: '/admin/nominations'
+      preLoaderRoute: typeof AuthedAdminNominationsRouteImport
+      parentRoute: typeof AuthedAdminRoute
     }
     '/_authed/admin/organizations': {
       id: '/_authed/admin/organizations'
@@ -390,6 +461,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedManageSlugIndexRouteImport
       parentRoute: typeof AuthedManageSlugRoute
     }
+    '/_authed/manage/$slug/members': {
+      id: '/_authed/manage/$slug/members'
+      path: '/members'
+      fullPath: '/manage/$slug/members'
+      preLoaderRoute: typeof AuthedManageSlugMembersRouteImport
+      parentRoute: typeof AuthedManageSlugRoute
+    }
     '/_authed/manage/$slug/profile': {
       id: '/_authed/manage/$slug/profile'
       path: '/profile'
@@ -401,11 +479,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthedAdminRouteChildren {
+  AuthedAdminNominationsRoute: typeof AuthedAdminNominationsRoute
   AuthedAdminOrganizationsRoute: typeof AuthedAdminOrganizationsRoute
   AuthedAdminUsersRoute: typeof AuthedAdminUsersRoute
 }
 
 const AuthedAdminRouteChildren: AuthedAdminRouteChildren = {
+  AuthedAdminNominationsRoute: AuthedAdminNominationsRoute,
   AuthedAdminOrganizationsRoute: AuthedAdminOrganizationsRoute,
   AuthedAdminUsersRoute: AuthedAdminUsersRoute,
 }
@@ -415,11 +495,13 @@ const AuthedAdminRouteWithChildren = AuthedAdminRoute._addFileChildren(
 )
 
 interface AuthedManageSlugRouteChildren {
+  AuthedManageSlugMembersRoute: typeof AuthedManageSlugMembersRoute
   AuthedManageSlugProfileRoute: typeof AuthedManageSlugProfileRoute
   AuthedManageSlugIndexRoute: typeof AuthedManageSlugIndexRoute
 }
 
 const AuthedManageSlugRouteChildren: AuthedManageSlugRouteChildren = {
+  AuthedManageSlugMembersRoute: AuthedManageSlugMembersRoute,
   AuthedManageSlugProfileRoute: AuthedManageSlugProfileRoute,
   AuthedManageSlugIndexRoute: AuthedManageSlugIndexRoute,
 }
@@ -453,10 +535,12 @@ const rootRouteChildren: RootRouteChildren = {
   AuthedRoute: AuthedRouteWithChildren,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
+  NominateRoute: NominateRoute,
   NonprofitsRoute: NonprofitsRoute,
   SearchRoute: SearchRoute,
   SignupRoute: SignupRoute,
   AuthCallbackRoute: AuthCallbackRoute,
+  InviteTokenRoute: InviteTokenRoute,
   OrgsSlugRoute: OrgsSlugRoute,
 }
 export const routeTree = rootRouteImport

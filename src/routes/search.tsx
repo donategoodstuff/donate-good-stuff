@@ -198,6 +198,14 @@ function SearchPage() {
       )}
 
       <Results results={results} params={search} />
+
+      <p className="text-sm text-muted-foreground">
+        Didn't find a favorite organization?{' '}
+        <Link to="/nominate" className="underline">
+          Nominate it
+        </Link>{' '}
+        and we'll invite them.
+      </p>
     </div>
   )
 }
@@ -244,6 +252,13 @@ function Results({
               <li>a broader word, like "instrument" instead of "flute"</li>
               <li>a category instead of an item</li>
             </ul>
+            <p className="mt-2">
+              Know an organization that should be here?{' '}
+              <Link to="/nominate" className="underline">
+                Nominate it
+              </Link>
+              .
+            </p>
           </div>
         ) : (
           nearby.map((o) => <ResultCard key={o.id} org={o} />)

@@ -69,6 +69,11 @@ export function SiteHeader() {
                 )}
                 {user.role === 'ADMIN' && (
                   <DropdownMenuItem asChild>
+                    <Link to="/admin/nominations">Admin: nominations</Link>
+                  </DropdownMenuItem>
+                )}
+                {user.role === 'ADMIN' && (
+                  <DropdownMenuItem asChild>
                     <Link to="/admin/users">Admin: users</Link>
                   </DropdownMenuItem>
                 )}

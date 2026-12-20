@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { prisma } from '#/db'
 import { ensureProfile, getSessionUser } from '#/server/auth'
 import { requireUser } from '#/server/middleware'
+import { safeRedirect } from '#/lib/safe-redirect'
 import { serverEnv } from '#/server/env'
 import { supabaseForRequest } from '#/server/supabase'
 
@@ -49,6 +50,8 @@ export const signUp = createServerFn({ method: 'POST' })
         password,
         firstName: z.string().trim().min(1).max(100),
         lastName: z.string().trim().max(100).optional(),
+        /** Where to land after the confirmation link (same-site path). */
+        next: z.string().max(300).optional(),
       })
       .parse(input),
   )
@@ -57,7 +60,7 @@ export const signUp = createServerFn({ method: 'POST' })
       email: data.email,
       password: data.password,
       options: {
-        emailRedirectTo: `${serverEnv.appUrl}/auth/callback?next=/account`,
+        emailRedirectTo: `${serverEnv.appUrl}/auth/callback?next=${encodeURIComponent(safeRedirect(data.next))}`,
         data: { first_name: data.firstName, last_name: data.lastName ?? null },
       },
     })

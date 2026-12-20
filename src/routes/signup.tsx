@@ -6,6 +6,7 @@ import {
 } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
+import { z } from 'zod'
 import {
   AuthCard,
   Field,
@@ -16,15 +17,19 @@ import {
 import { Alert, AlertDescription } from '#/components/ui/alert'
 import { Button } from '#/components/ui/button'
 import { signUp } from '#/functions/auth'
+import { safeRedirect } from '#/lib/safe-redirect'
 
 export const Route = createFileRoute('/signup')({
-  beforeLoad: ({ context }) => {
-    if (context.user) throw redirect({ to: '/account' })
+  validateSearch: z.object({ redirect: z.string().optional() }),
+  beforeLoad: ({ context, search }) => {
+    if (context.user) throw redirect({ to: safeRedirect(search.redirect) })
   },
   component: SignupPage,
 })
 
 function SignupPage() {
+  const search = Route.useSearch()
+  const next = safeRedirect(search.redirect)
   const router = useRouter()
   const doSignUp = useServerFn(signUp)
   const [error, setError] = useState<string | null>(null)
@@ -36,11 +41,13 @@ function SignupPage() {
     setPending(true)
     setError(null)
     try {
-      const result = await doSignUp({ data: formValues(e.currentTarget) })
+      const result = await doSignUp({
+        data: { ...formValues(e.currentTarget), next },
+      })
       if (!result.ok) return setError(result.error)
       if (result.needsConfirmation) return setCheckEmail(true)
       await router.invalidate()
-      await router.navigate({ to: '/account' })
+      await router.navigate({ to: next })
     } catch (err) {
       setError(errorMessage(err))
     } finally {
@@ -68,7 +75,11 @@ function SignupPage() {
       footer={
         <span>
           Already have an account?{' '}
-          <Link to="/login" search={{}} className="underline">
+          <Link
+            to="/login"
+            search={{ redirect: search.redirect }}
+            className="underline"
+          >
             Sign in
           </Link>
         </span>
