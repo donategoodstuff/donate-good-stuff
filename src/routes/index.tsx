@@ -1,6 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
+import { Button } from '#/components/ui/button'
 
-// Placeholder home. Copy from docs/previous/index.md; search comes next.
+// Placeholder home. Full copy comes from docs/previous/index.md.
 export const Route = createFileRoute('/')({ component: Home })
 
 function Home() {
@@ -14,7 +15,9 @@ function Home() {
         what you have. Search by item, category, or organization, and see what
         is closest to you.
       </p>
-      <p className="text-sm text-muted-foreground">Search is coming soon.</p>
+      <Button asChild className="justify-self-start">
+        <Link to="/search">I have stuff to donate</Link>
+      </Button>
     </div>
   )
 }

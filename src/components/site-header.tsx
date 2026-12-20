@@ -36,6 +36,9 @@ export function SiteHeader() {
           >
             About
           </Link>
+          <Link to="/search" activeProps={{ className: 'text-foreground' }}>
+            Find where to donate
+          </Link>
         </nav>
         <div className="ml-auto flex items-center gap-2">
           {user ? (

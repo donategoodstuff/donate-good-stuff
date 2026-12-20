@@ -32,7 +32,7 @@ There is especially a need for:
 Begin 2014 knowing you have made a woman or her child more comfortable in the Minnesota cold.
 More importantly, she will know there is someone who stands behind her and cares.
 
-_**Please share the message****with everyone you know who might be able to help._
+_\**Please share the message\****with everyone you know who might be able to help._
 
 ---
 

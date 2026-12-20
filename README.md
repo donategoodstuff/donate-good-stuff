@@ -10,13 +10,15 @@ Rebuild of [donategoodstuff.org](https://www.donategoodstuff.org): find the near
 
 Vanilla app. No branding yet.
 
-| Area                                                                 | State |
-| -------------------------------------------------------------------- | ----- |
-| Sign up, sign in, sign out, password reset                           | done  |
-| Account page (name, password)                                        | done  |
-| Admin: users (search, make/remove admin, disable/enable)             | done  |
-| Domain schema + seed (orgs, listings, categories, nominations, zips) | done  |
-| Donor search, org profiles, org registration, listings, nominations  | next  |
+| Area                                                                              | State |
+| --------------------------------------------------------------------------------- | ----- |
+| Sign up, sign in, sign out, password reset                                        | done  |
+| Account page (name, password)                                                     | done  |
+| Admin: users (search, make/remove admin, disable/enable)                          | done  |
+| Domain schema + seed (orgs, listings, categories, nominations, zips)              | done  |
+| Donor search (zip/location, distance, item, category, org, pickup; mail-in group) | done  |
+| Org profile pages (listings, hours, open now)                                     | done  |
+| Org registration, approval queue, listings, nominations                           | next  |
 
 ## Local development
 
