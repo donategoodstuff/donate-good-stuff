@@ -91,13 +91,13 @@ Rules:
 
 Plain CSS, no animation library. Quick and ease-out, so the site feels fast.
 
-| Where                           | What                                                                         | Time            |
-| ------------------------------- | ---------------------------------------------------------------------------- | --------------- |
-| Page change                     | Cross-fade (router view transition). The header stays still.                 | 180 ms          |
-| Filter change on the same page  | No transition. New results fade in.                                          | none            |
-| Button press                    | Scales to 97%                                                                | 150 ms          |
-| Search result card              | Fades up, 40 ms apart (first 6). Lifts on hover; the whole card is the link. | 300 ms / 200 ms |
-| Dialogs, menus, selects, toasts | shadcn defaults (tw-animate-css)                                             | shadcn          |
+| Where                           | What                                                                                                          | Time            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------- |
+| Page change                     | Cross-fade (router view transition). The header never fades or moves; pages always keep room for a scrollbar. | 180 ms          |
+| Filter change on the same page  | No transition. New results fade in.                                                                           | none            |
+| Button press                    | Scales to 97%                                                                                                 | 150 ms          |
+| Search result card              | Fades up, 40 ms apart (first 6). Lifts on hover; the whole card is the link.                                  | 300 ms / 200 ms |
+| Dialogs, menus, selects, toasts | shadcn defaults (tw-animate-css)                                                                              | shadcn          |
 
 Rules:
 
