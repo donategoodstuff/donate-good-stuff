@@ -15,6 +15,7 @@
     "db:migrate": "dotenv -- prisma migrate dev",
     "db:studio": "dotenv -- prisma studio",
     "db:seed": "dotenv -- prisma db seed",
+    "db:zips": "dotenv -- tsx scripts/import-zips.ts",
     "lint": "eslint",
     "format": "prettier --write . && eslint --fix",
     "check": "prettier --check .",

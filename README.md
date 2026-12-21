@@ -25,7 +25,8 @@ Vanilla app. No branding yet.
 | Old-URL 301 redirects; Playwright core-loop smoke test                            | done  |
 | Content pages: home, What we do, Our story, How to donate, Support us             | done  |
 | Brand pass: tokens, type, logo, warm pages, crisp tool screens                    | done  |
-| Resend emails; Caspio import; full US zip table; Jen photos and SVG               | next  |
+| Full US zip table (Census 2026 ZCTA Gazetteer, 33,791 zips): `pnpm db:zips`       | done  |
+| Resend emails; Caspio import; Jen photos and SVG                                  | next  |
 
 ## Local development
 
@@ -37,6 +38,7 @@ supabase start          # local Supabase on ports 54420–54429
 pnpm env:local          # writes .env from `supabase status`
 pnpm exec prisma migrate deploy
 pnpm db:seed            # invented example data
+pnpm db:zips            # every US zip centroid (downloads the Census file once)
 pnpm dev                # http://localhost:3000
 ```
 
@@ -55,6 +57,7 @@ Local URLs: Studio http://127.0.0.1:54423 · Mailpit (auth emails) http://127.0.
 | `pnpm typecheck` / `pnpm lint` | Type check / ESLint                                                       |
 | `pnpm db:migrate`              | `prisma migrate dev` (create + apply a migration)                         |
 | `pnpm db:seed`                 | Seed invented data                                                        |
+| `pnpm db:zips`                 | Load every US zip centroid (Census ZCTA Gazetteer). Safe to re-run        |
 | `pnpm db:studio`               | Prisma Studio                                                             |
 
 ## How it fits together
