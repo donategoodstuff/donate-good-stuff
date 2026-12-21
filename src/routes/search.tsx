@@ -252,7 +252,7 @@ function Results({
             </ul>
           </EmptyState>
         ) : (
-          nearby.map((o) => <ResultCard key={o.id} org={o} />)
+          nearby.map((o, i) => <ResultCard key={o.id} org={o} index={i} />)
         )}
       </section>
 
@@ -261,8 +261,8 @@ function Results({
           <SectionTitle description="These organizations are farther away but take mailed donations.">
             Accepts donations by mail
           </SectionTitle>
-          {mailIn.map((o) => (
-            <ResultCard key={o.id} org={o} />
+          {mailIn.map((o, i) => (
+            <ResultCard key={o.id} org={o} index={nearby.length + i} />
           ))}
         </section>
       )}
@@ -270,14 +270,23 @@ function Results({
   )
 }
 
-function ResultCard({ org }: { org: SearchResultOrg }) {
+/** Cards fade in one after another; the first 6 are staggered, the rest wait 240 ms. */
+const STAGGER_MS = 40
+const STAGGER_MAX = 6
+
+function ResultCard({ org, index }: { org: SearchResultOrg; index: number }) {
   return (
     <RecordCard
+      // The whole card is the link (see the title's ::after), so it lifts on hover.
+      className="group relative animate-enter transition-[border-color,box-shadow,translate] duration-200 ease-out hover:border-primary/40 hover:shadow-md motion-safe:hover:-translate-y-0.5"
+      style={{
+        animationDelay: `${Math.min(index, STAGGER_MAX) * STAGGER_MS}ms`,
+      }}
       title={
         <Link
           to="/orgs/$slug"
           params={{ slug: org.slug }}
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline-offset-4 after:absolute after:inset-0 after:rounded-xl group-hover:underline"
         >
           {org.name}
         </Link>

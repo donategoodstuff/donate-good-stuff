@@ -113,6 +113,21 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+ * Motion: short and ease-out, so the site feels quick. Rules: docs/brand.md, "Motion".
+ * This ease-out replaces Tailwind's default, so `ease-out` means this curve everywhere.
+ */
+@theme {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-enter: enter 300ms var(--ease-out) both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -143,4 +158,29 @@
 }
 .tool-ui [data-slot='button'] {
   border-radius: var(--radius);
+}
+
+/* Page changes: a quick cross-fade. The header stays still. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Reduced motion: keep fades, drop movement. */
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation-name: enter-fade;
+  }
 }

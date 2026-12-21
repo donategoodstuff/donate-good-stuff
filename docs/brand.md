@@ -87,6 +87,28 @@ Rules:
 6. Long forms split into `FormSection` cards. Buttons go after the last card. A one-card form keeps its buttons inside the card.
 7. Exceptions, on purpose: the home ZIP bar (`ZipSearch`) and the list `SearchBox` use a hidden label (`aria-label`), because they are search bars.
 
+## Motion
+
+Plain CSS, no animation library. Quick and ease-out, so the site feels fast.
+
+| Where                           | What                                                                         | Time            |
+| ------------------------------- | ---------------------------------------------------------------------------- | --------------- |
+| Page change                     | Cross-fade (router view transition). The header stays still.                 | 180 ms          |
+| Filter change on the same page  | No transition. New results fade in.                                          | none            |
+| Button press                    | Scales to 97%                                                                | 150 ms          |
+| Search result card              | Fades up, 40 ms apart (first 6). Lifts on hover; the whole card is the link. | 300 ms / 200 ms |
+| Dialogs, menus, selects, toasts | shadcn defaults (tw-animate-css)                                             | shadcn          |
+
+Rules:
+
+1. Stay under 300 ms.
+2. Use `ease-out`. It is a stronger curve than Tailwind's default (see `src/styles.css`). Never use ease-in.
+3. Do not animate things people do often: admin tables, tabs, paging, typing.
+4. Animate only `opacity` and `transform`, never width, height or layout.
+5. Hover effects only on things you can click.
+6. Reduced motion keeps fades and drops movement: use `motion-safe:` for any slide, lift or scale.
+7. Browsers without view transitions change pages at once. That is fine.
+
 ## Waiting on Jen
 
 1. **Logo source file** (SVG or AI). The PNG blurs above ~56px.

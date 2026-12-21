@@ -160,6 +160,7 @@ export function RecordCard({
   actions,
   muted = false,
   className,
+  style,
 }: {
   title: React.ReactNode
   /** Small line under the title (ids, dates, location). */
@@ -172,9 +173,13 @@ export function RecordCard({
   /** Faded, for ended or inactive items. */
   muted?: boolean
   className?: string
+  style?: React.CSSProperties
 }) {
   return (
-    <Card className={cn('gap-3 py-4', muted && 'opacity-70', className)}>
+    <Card
+      className={cn('gap-3 py-4', muted && 'opacity-70', className)}
+      style={style}
+    >
       <CardContent className="grid gap-3">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
           <div className="grid gap-0.5">

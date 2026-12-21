@@ -8,6 +8,11 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
+    // Page changes cross-fade (CSS in styles.css, "Motion"). Changes that
+    // stay on the same page, like new search filters, swap at once.
+    defaultViewTransition: {
+      types: ({ pathChanged }) => (pathChanged ? ['page'] : false),
+    },
   })
 
   return router
