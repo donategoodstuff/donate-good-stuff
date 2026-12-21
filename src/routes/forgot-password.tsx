@@ -1,16 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
-import {
-  AuthCard,
-  FormError,
-  errorMessage,
-  formValues,
-} from '#/components/auth-card'
+import { AuthCard } from '#/components/auth-card'
+import { FormError, SubmitButton, TextField } from '#/components/form-controls'
 import { Alert, AlertDescription } from '#/components/ui/alert'
-import { TextField } from '#/components/form-controls'
-import { Button } from '#/components/ui/button'
 import { requestPasswordReset } from '#/functions/auth'
+import { useFormSubmit } from '#/hooks/use-form-submit'
+import { formValues } from '#/lib/forms'
 
 export const Route = createFileRoute('/forgot-password')({
   component: ForgotPasswordPage,
@@ -19,21 +15,15 @@ export const Route = createFileRoute('/forgot-password')({
 function ForgotPasswordPage() {
   const doRequest = useServerFn(requestPasswordReset)
   const [sent, setSent] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [pending, setPending] = useState(false)
+  const { error, pending, submit } = useFormSubmit()
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setPending(true)
-    setError(null)
-    try {
-      await doRequest({ data: formValues(e.currentTarget) })
+    const data = formValues(e.currentTarget)
+    void submit(async () => {
+      await doRequest({ data })
       setSent(true)
-    } catch (err) {
-      setError(errorMessage(err))
-    } finally {
-      setPending(false)
-    }
+    })
   }
 
   return (
@@ -54,9 +44,9 @@ function ForgotPasswordPage() {
             autoComplete="email"
             required
           />
-          <Button type="submit" disabled={pending}>
-            {pending ? 'Sending…' : 'Send reset link'}
-          </Button>
+          <SubmitButton pending={pending} pendingLabel="Sending…">
+            Send reset link
+          </SubmitButton>
         </form>
       )}
     </AuthCard>

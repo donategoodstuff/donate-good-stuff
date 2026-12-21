@@ -2,12 +2,15 @@ import { createFileRoute, getRouteApi, useRouter } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { FormError, errorMessage } from '#/components/auth-card'
-import { TextField } from '#/components/form-controls'
+import {
+  FormError,
+  FormSection,
+  SubmitButton,
+  TextField,
+} from '#/components/form-controls'
 import { RecordCard, SectionTitle } from '#/components/page'
 import { RoleBadge } from '#/components/status-badge'
 import { Button } from '#/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import { Input } from '#/components/ui/input'
 import {
   getMembers,
@@ -16,6 +19,7 @@ import {
   revokeMemberInvite,
 } from '#/functions/members'
 import { useAction } from '#/hooks/use-action'
+import { useFormSubmit } from '#/hooks/use-form-submit'
 
 export const Route = createFileRoute('/_authed/manage/$slug/members')({
   loader: ({ params }) => getMembers({ data: { slug: params.slug } }),
@@ -34,87 +38,75 @@ function MembersPage() {
   const invite = useServerFn(inviteMember)
   const revoke = useServerFn(revokeMemberInvite)
   const remove = useServerFn(removeOrgMember)
-  const [error, setError] = useState<string | null>(null)
   const [link, setLink] = useState<{ email: string; url: string } | null>(null)
-  const [pending, setPending] = useState(false)
+  const { error, pending, submit } = useFormSubmit()
   const run = useAction()
 
-  async function onInvite(e: React.FormEvent<HTMLFormElement>) {
+  function onInvite(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setError(null)
     setLink(null)
     const form = e.currentTarget
     const email = String(new FormData(form).get('email') ?? '')
-    setPending(true)
-    try {
+    void submit(async () => {
       const r = await invite({ data: { slug: org.slug, email } })
-      if (!r.ok) return setError(r.error)
+      if (!r.ok) return r.error
       setLink(r.value)
       form.reset()
       await router.invalidate()
-    } catch (err) {
-      setError(errorMessage(err))
-    } finally {
-      setPending(false)
-    }
+    })
   }
 
   return (
     <div className="grid gap-6">
       {canAdminister && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Invite a member</CardTitle>
-          </CardHeader>
-          <CardContent className="grid gap-4">
-            <p className="text-sm text-muted-foreground">
-              Members can add and edit listings and the profile. They must sign
-              in with the email you invite.
-            </p>
-            <form
-              method="post"
-              onSubmit={onInvite}
-              className="flex flex-wrap items-end gap-2"
-            >
-              <TextField
-                label="Email"
-                name="email"
-                type="email"
-                required
-                className="w-72"
-              />
-              <Button type="submit" disabled={pending}>
-                {pending ? 'Creating…' : 'Create invite link'}
-              </Button>
-            </form>
+        <FormSection
+          title="Invite a member"
+          description="Members can add and edit listings and the profile. They must sign in with the email you invite."
+          columns={1}
+        >
+          <form
+            method="post"
+            onSubmit={onInvite}
+            className="flex flex-wrap items-end gap-2"
+          >
             <FormError message={error} />
-            {link && (
-              <div className="grid gap-2 rounded-md border p-3 text-sm">
-                <p>
-                  Send this link to <strong>{link.email}</strong>. It works for
-                  14 days. Copy it now: it is not shown again.
-                </p>
-                <div className="flex gap-2">
-                  <Input
-                    readOnly
-                    value={link.url}
-                    onFocus={(e) => e.target.select()}
-                  />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={async () => {
-                      await navigator.clipboard.writeText(link.url)
-                      toast.success('Link copied')
-                    }}
-                  >
-                    Copy
-                  </Button>
-                </div>
+            <TextField
+              label="Email"
+              name="email"
+              type="email"
+              required
+              className="w-72"
+            />
+            <SubmitButton pending={pending} pendingLabel="Creating…">
+              Create invite link
+            </SubmitButton>
+          </form>
+          {link && (
+            <div className="grid gap-2 rounded-md border p-3 text-sm">
+              <p>
+                Send this link to <strong>{link.email}</strong>. It works for 14
+                days. Copy it now: it is not shown again.
+              </p>
+              <div className="flex gap-2">
+                <Input
+                  readOnly
+                  value={link.url}
+                  onFocus={(e) => e.target.select()}
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={async () => {
+                    await navigator.clipboard.writeText(link.url)
+                    toast.success('Link copied')
+                  }}
+                >
+                  Copy
+                </Button>
               </div>
-            )}
-          </CardContent>
-        </Card>
+            </div>
+          )}
+        </FormSection>
       )}
 
       <section className="grid gap-3">

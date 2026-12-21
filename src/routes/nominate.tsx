@@ -1,14 +1,20 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
-import { FormError, errorMessage } from '#/components/auth-card'
-import { NO_STATE, StateSelect, TextField } from '#/components/form-controls'
-import { Alert, AlertDescription } from '#/components/ui/alert'
+import {
+  FormActions,
+  FormError,
+  FormSection,
+  NO_STATE,
+  StateField,
+  SubmitButton,
+  TextField,
+} from '#/components/form-controls'
 import { PageHeader } from '#/components/page'
-import { Button } from '#/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
-import { Label } from '#/components/ui/label'
+import { Alert, AlertDescription } from '#/components/ui/alert'
+import { FieldDescription } from '#/components/ui/field'
 import { submitNomination } from '#/functions/nominations'
+import { useFormSubmit } from '#/hooks/use-form-submit'
 import { nominationInputSchema } from '#/lib/nomination-schema'
 import type { NominationInput } from '#/lib/nomination-schema'
 
@@ -20,14 +26,12 @@ export const Route = createFileRoute('/nominate')({
 })
 
 function NominatePage() {
-  const submit = useServerFn(submitNomination)
-  const [error, setError] = useState<string | null>(null)
+  const submitFn = useServerFn(submitNomination)
   const [done, setDone] = useState(false)
-  const [pending, setPending] = useState(false)
+  const { error, fieldErrors: fe, pending, submit } = useFormSubmit()
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setError(null)
     const f = new FormData(e.currentTarget)
     const s = (k: string) => String(f.get(k) ?? '')
     const input: NominationInput = {
@@ -43,20 +47,13 @@ function NominatePage() {
       nominatorPhone: s('nominatorPhone'),
       company: s('company'),
     }
-    const parsed = nominationInputSchema.safeParse(input)
-    if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? 'Check the form.')
-      return
-    }
-    setPending(true)
-    try {
-      await submit({ data: input })
-      setDone(true)
-    } catch (err) {
-      setError(errorMessage(err))
-    } finally {
-      setPending(false)
-    }
+    void submit(
+      async () => {
+        await submitFn({ data: input })
+        setDone(true)
+      },
+      { schema: nominationInputSchema, input },
+    )
   }
 
   if (done) {
@@ -93,76 +90,80 @@ function NominatePage() {
           className="hidden"
           aria-hidden="true"
         />
-        <Card>
-          <CardHeader>
-            <CardTitle>The organization</CardTitle>
-          </CardHeader>
-          <CardContent className="grid gap-4 md:grid-cols-2">
-            <TextField label="Organization name" name="orgName" required />
+        <FormSection title="The organization">
+          <TextField
+            label="Organization name"
+            name="orgName"
+            required
+            error={fe.orgName}
+          />
+          <TextField
+            label="Website"
+            name="website"
+            placeholder="example.org"
+            optional
+            error={fe.website}
+          />
+          <TextField
+            label="Street address"
+            name="address"
+            optional
+            error={fe.address}
+            className="md:col-span-2"
+          />
+          <TextField label="City" name="city" optional error={fe.city} />
+          <div className="grid grid-cols-2 gap-3">
+            <StateField defaultValue="MN" optional error={fe.state} />
             <TextField
-              label="Website"
-              name="website"
-              placeholder="example.org"
+              label="ZIP code"
+              name="zip"
+              inputMode="numeric"
+              maxLength={5}
+              optional
+              error={fe.zip}
             />
-            <div className="md:col-span-2">
-              <TextField label="Street address" name="address" />
-            </div>
-            <TextField label="City" name="city" />
-            <div className="grid grid-cols-2 gap-3">
-              <div className="grid gap-2">
-                <Label htmlFor="state">State</Label>
-                <StateSelect
-                  id="state"
-                  name="state"
-                  defaultValue="MN"
-                  allowNone
-                />
-              </div>
-              <TextField
-                label="ZIP code"
-                name="zip"
-                inputMode="numeric"
-                maxLength={5}
-              />
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>You</CardTitle>
-          </CardHeader>
-          <CardContent className="grid gap-4 md:grid-cols-2">
-            <TextField
-              label="First name"
-              name="nominatorFirstName"
-              autoComplete="given-name"
-            />
-            <TextField
-              label="Last name"
-              name="nominatorLastName"
-              autoComplete="family-name"
-            />
-            <TextField
-              label="Email"
-              name="nominatorEmail"
-              type="email"
-              autoComplete="email"
-              required
-            />
-            <TextField
-              label="Phone (optional)"
-              name="nominatorPhone"
-              type="tel"
-            />
-            <p className="text-xs text-muted-foreground md:col-span-2">
-              We only use your contact details if we have a question about the
-              nomination.
-            </p>
-          </CardContent>
-        </Card>
-        <Button type="submit" disabled={pending} className="justify-self-start">
-          {pending ? 'Sending…' : 'Send nomination'}
-        </Button>
+          </div>
+        </FormSection>
+        <FormSection title="You">
+          <TextField
+            label="First name"
+            name="nominatorFirstName"
+            autoComplete="given-name"
+            optional
+            error={fe.nominatorFirstName}
+          />
+          <TextField
+            label="Last name"
+            name="nominatorLastName"
+            autoComplete="family-name"
+            optional
+            error={fe.nominatorLastName}
+          />
+          <TextField
+            label="Email"
+            name="nominatorEmail"
+            type="email"
+            autoComplete="email"
+            required
+            error={fe.nominatorEmail}
+          />
+          <TextField
+            label="Phone"
+            name="nominatorPhone"
+            type="tel"
+            optional
+            error={fe.nominatorPhone}
+          />
+          <FieldDescription className="md:col-span-2">
+            We only use your contact details if we have a question about the
+            nomination.
+          </FieldDescription>
+        </FormSection>
+        <FormActions>
+          <SubmitButton pending={pending} pendingLabel="Sending…">
+            Send nomination
+          </SubmitButton>
+        </FormActions>
       </form>
     </div>
   )

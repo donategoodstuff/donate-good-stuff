@@ -8,17 +8,15 @@ import {
   SectionTitle,
 } from '#/components/page'
 import { ServiceBadges } from '#/components/status-badge'
-import { Button } from '#/components/ui/button'
-import { Checkbox } from '#/components/ui/checkbox'
-import { Input } from '#/components/ui/input'
-import { Label } from '#/components/ui/label'
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '#/components/ui/select'
+  CheckboxField,
+  FieldShell,
+  FormActions,
+  SelectField,
+  TextField,
+} from '#/components/form-controls'
+import { Button } from '#/components/ui/button'
+import { Input } from '#/components/ui/input'
 import { listCategories, searchOrgs } from '#/functions/search'
 import {
   ALL_CATEGORIES,
@@ -112,8 +110,7 @@ function SearchPage() {
         onSubmit={onSubmit}
         className="grid gap-4 rounded-[calc(var(--radius)*1.5)] border bg-card p-5 shadow-sm md:grid-cols-6"
       >
-        <div className="grid gap-2 md:col-span-2">
-          <Label htmlFor="zip">ZIP code</Label>
+        <FieldShell id="zip" label="ZIP code" className="md:col-span-2">
           <div className="flex gap-2">
             <Input
               id="zip"
@@ -135,74 +132,51 @@ function SearchPage() {
               {locating ? 'Locating…' : 'Near me'}
             </Button>
           </div>
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="mi">Distance</Label>
-          <Select
-            name="mi"
-            defaultValue={String(search.mi ?? DEFAULT_DISTANCE)}
-          >
-            <SelectTrigger id="mi" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {DISTANCE_OPTIONS.map((d) => (
-                <SelectItem key={d} value={String(d)}>
-                  {d} miles
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="grid gap-2 md:col-span-3">
-          <Label htmlFor="q">Item</Label>
-          <Input
-            id="q"
-            name="q"
-            placeholder="e.g. winter coats, bike, laptop"
-            defaultValue={search.q ?? ''}
+        </FieldShell>
+        <SelectField
+          label="Distance"
+          name="mi"
+          defaultValue={String(search.mi ?? DEFAULT_DISTANCE)}
+          options={DISTANCE_OPTIONS.map((d) => ({
+            value: String(d),
+            label: `${d} miles`,
+          }))}
+        />
+        <TextField
+          label="Item"
+          name="q"
+          placeholder="e.g. winter coats, bike, laptop"
+          defaultValue={search.q ?? ''}
+          className="md:col-span-3"
+        />
+        <SelectField
+          label="Category"
+          name="cat"
+          defaultValue={search.cat ?? ALL_CATEGORIES}
+          options={[
+            { value: ALL_CATEGORIES, label: 'All categories' },
+            ...categories.map((c) => ({ value: c.slug, label: c.name })),
+          ]}
+          className="md:col-span-2"
+        />
+        <TextField
+          label="Organization"
+          name="org"
+          placeholder="Name contains…"
+          defaultValue={search.org ?? ''}
+          className="md:col-span-2"
+        />
+        <FormActions className="items-end md:col-span-2">
+          <CheckboxField
+            name="pickup"
+            label="Pickup available"
+            defaultChecked={search.pickup === true}
+            className="h-9 w-auto"
           />
-        </div>
-        <div className="grid gap-2 md:col-span-2">
-          <Label htmlFor="cat">Category</Label>
-          <Select name="cat" defaultValue={search.cat ?? ALL_CATEGORIES}>
-            <SelectTrigger id="cat" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL_CATEGORIES}>All categories</SelectItem>
-              {categories.map((c) => (
-                <SelectItem key={c.slug} value={c.slug}>
-                  {c.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="grid gap-2 md:col-span-2">
-          <Label htmlFor="org">Organization</Label>
-          <Input
-            id="org"
-            name="org"
-            placeholder="Name contains…"
-            defaultValue={search.org ?? ''}
-          />
-        </div>
-        <div className="flex items-end gap-4 md:col-span-2">
-          <div className="flex h-9 items-center gap-2">
-            <Checkbox
-              id="pickup"
-              name="pickup"
-              defaultChecked={search.pickup === true}
-            />
-            <Label htmlFor="pickup" className="font-normal">
-              Pickup available
-            </Label>
-          </div>
           <Button type="submit" className="ml-auto">
             Search
           </Button>
-        </div>
+        </FormActions>
       </form>
 
       {geoError && (

@@ -61,9 +61,31 @@ Every page is built from the shared parts in `src/components/page.tsx`, `status-
 | Status                          | `OrgStatusBadge`, `NominationStatusBadge`, `RoleBadge`             |                                             |
 | How an org takes donations      | `ServiceBadges`                                                    | `soft` chips                                |
 | Categories, cause areas         | `TagList`                                                          | `outline` chips                             |
-| Text input                      | `TextField`                                                        | Label + Input + hint/error                  |
-| Checkbox / state picker         | `CheckboxField`, `StateSelect`                                     | shadcn Checkbox / Select                    |
 | Toast + refresh after an action | `useAction()` (src/hooks)                                          |                                             |
+
+## Forms
+
+Every form uses the parts in `src/components/form-controls.tsx` (built on shadcn `Field`) and the `useFormSubmit()` hook. No form hand-builds a label, an error or a pending button.
+
+| Part                      | Component                                                  |
+| ------------------------- | ---------------------------------------------------------- |
+| Text, long text, select   | `TextField`, `TextareaField`, `SelectField`, `StateField`  |
+| Custom control            | `FieldShell` (label + control + hint/error)                |
+| Checkbox, set of them     | `CheckboxField`, `CheckboxGroup` (a fieldset)              |
+| Long form, in parts       | `FormSection` (titled card, 2 columns from md)             |
+| Error banner              | `FormError`                                                |
+| Buttons                   | `FormActions` + `SubmitButton` (disables, shows "Saving…") |
+| State, validation, errors | `useFormSubmit()` (src/hooks)                              |
+
+Rules:
+
+1. Label above the control. Hint or error below it. An error turns the label, border and message red.
+2. In a form with required fields, mark the optional ones with `optional` ("(optional)", muted). Never mark required ones.
+3. Forms with a zod schema validate on the client first and show an error on each bad field, plus the "Please fix the highlighted fields." banner.
+4. The error banner sits at the top of the form.
+5. Submit is the first button, then Cancel (ghost). In an `AuthCard` the submit button is full width; everywhere else it is left aligned.
+6. Long forms split into `FormSection` cards. Buttons go after the last card. A one-card form keeps its buttons inside the card.
+7. Exceptions, on purpose: the home ZIP bar (`ZipSearch`) and the list `SearchBox` use a hidden label (`aria-label`), because they are search bars.
 
 ## Waiting on Jen
 

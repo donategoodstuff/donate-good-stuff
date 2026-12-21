@@ -15,7 +15,7 @@ import {
 import { OrgStatusBadge } from '#/components/status-badge'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
-import { Input } from '#/components/ui/input'
+import { FormActions, TextField } from '#/components/form-controls'
 import { adminChangeOrgStatus, adminListOrgs } from '#/functions/organizations'
 import { useAction } from '#/hooks/use-action'
 import { STATUS_TRANSITIONS } from '#/lib/org-schema'
@@ -209,27 +209,36 @@ function OrgReviewCard({ org }: { org: Org }) {
         ]}
       />
       {reasonFor && (
-        <div className="flex flex-wrap items-center gap-2">
-          <Input
+        <form
+          method="post"
+          className="flex flex-wrap items-end gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void act(reasonFor)
+          }}
+        >
+          <TextField
             autoFocus
-            aria-label={`Reason to ${reasonFor}`}
-            placeholder={`Reason to ${reasonFor} (shown to the organization)`}
+            id={`reason-${org.id}`}
+            name="reason"
+            label={`Reason to ${reasonFor} (shown to the organization)`}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             className="max-w-md"
           />
-          <Button
-            size="sm"
-            variant="destructive"
-            disabled={busy}
-            onClick={() => act(reasonFor)}
-          >
-            Confirm {ACTION_LABEL[reasonFor].toLowerCase()}
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => setReasonFor(null)}>
-            Cancel
-          </Button>
-        </div>
+          <FormActions className="w-auto">
+            <Button type="submit" variant="destructive" disabled={busy}>
+              Confirm {ACTION_LABEL[reasonFor].toLowerCase()}
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => setReasonFor(null)}
+            >
+              Cancel
+            </Button>
+          </FormActions>
+        </form>
       )}
     </RecordCard>
   )

@@ -115,7 +115,10 @@ function ListingRow({
 
   if (editing) {
     return (
-      <Card className="py-4">
+      <Card>
+        <CardHeader>
+          <CardTitle>Edit need</CardTitle>
+        </CardHeader>
         <CardContent>
           <ListingForm
             categories={categories}

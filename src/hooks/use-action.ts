@@ -1,6 +1,6 @@
 import { useRouter } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { errorMessage } from '#/components/auth-card'
+import { errorMessage } from '#/lib/forms'
 
 type ActionResult = { ok: boolean; error?: string }
 

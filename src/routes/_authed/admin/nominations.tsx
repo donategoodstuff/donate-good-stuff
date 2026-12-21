@@ -2,7 +2,12 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { z } from 'zod'
-import { TextField } from '#/components/form-controls'
+import {
+  SelectField,
+  SubmitButton,
+  TextField,
+  TextareaField,
+} from '#/components/form-controls'
 import {
   DetailList,
   EmptyState,
@@ -16,16 +21,6 @@ import {
   NOMINATION_LABELS,
   NominationStatusBadge,
 } from '#/components/status-badge'
-import { Button } from '#/components/ui/button'
-import { Label } from '#/components/ui/label'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '#/components/ui/select'
-import { Textarea } from '#/components/ui/textarea'
 import {
   adminListNominations,
   adminUpdateNomination,
@@ -79,6 +74,11 @@ function AdminNominationsPage() {
 type Nomination = Awaited<
   ReturnType<typeof adminListNominations>
 >['nominations'][number]
+
+const STATUS_OPTIONS = NOMINATION_STATUSES.map((s) => ({
+  value: s,
+  label: NOMINATION_LABELS[s],
+}))
 
 function NominationCard({ nomination: n }: { nomination: Nomination }) {
   const update = useServerFn(adminUpdateNomination)
@@ -157,31 +157,22 @@ function NominationCard({ nomination: n }: { nomination: Nomination }) {
         ]}
       />
       <form method="post" onSubmit={onSubmit} className="grid gap-3 pt-1">
-        <div className="grid gap-2">
-          <Label htmlFor={`notes-${n.id}`}>Notes</Label>
-          <Textarea
-            id={`notes-${n.id}`}
-            name="adminNotes"
-            rows={2}
-            defaultValue={n.adminNotes ?? ''}
-          />
-        </div>
+        <TextareaField
+          id={`notes-${n.id}`}
+          label="Notes"
+          name="adminNotes"
+          rows={2}
+          defaultValue={n.adminNotes ?? ''}
+        />
         <div className="flex flex-wrap items-end gap-3">
-          <div className="grid gap-2">
-            <Label htmlFor={`status-${n.id}`}>Status</Label>
-            <Select name="status" defaultValue={n.status}>
-              <SelectTrigger id={`status-${n.id}`} className="w-44">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {NOMINATION_STATUSES.map((s) => (
-                  <SelectItem key={s} value={s}>
-                    {NOMINATION_LABELS[s]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          <SelectField
+            id={`status-${n.id}`}
+            label="Status"
+            name="status"
+            defaultValue={n.status}
+            options={STATUS_OPTIONS}
+            className="w-44"
+          />
           <TextField
             id={`org-${n.id}`}
             name="organizationSlug"
@@ -190,9 +181,7 @@ function NominationCard({ nomination: n }: { nomination: Nomination }) {
             defaultValue={n.organization?.slug ?? ''}
             className="w-64"
           />
-          <Button type="submit" disabled={saving}>
-            {saving ? 'Saving…' : 'Save'}
-          </Button>
+          <SubmitButton pending={saving}>Save</SubmitButton>
         </div>
       </form>
     </RecordCard>

@@ -6,8 +6,8 @@ import {
   CardHeader,
   CardTitle,
 } from '#/components/ui/card'
-import { Alert, AlertDescription } from '#/components/ui/alert'
 
+/** Narrow centered card for sign-in, sign-up, password and invite pages. */
 export function AuthCard(props: {
   title: string
   description?: string
@@ -30,35 +30,4 @@ export function AuthCard(props: {
       )}
     </Card>
   )
-}
-
-export function FormError({ message }: { message?: string | null }) {
-  if (!message) return null
-  return (
-    <Alert variant="destructive">
-      <AlertDescription>{message}</AlertDescription>
-    </Alert>
-  )
-}
-
-/** Read a <form> into a plain object of strings. */
-export function formValues(form: HTMLFormElement) {
-  return Object.fromEntries(
-    [...new FormData(form).entries()].map(([k, v]) => [k, String(v)]),
-  ) as Record<string, string>
-}
-
-/** Turn a thrown server-function error (e.g. a zod error) into one line. */
-export function errorMessage(err: unknown) {
-  if (err instanceof Error) {
-    try {
-      const parsed = JSON.parse(err.message)
-      if (Array.isArray(parsed) && parsed[0]?.message)
-        return String(parsed[0].message)
-    } catch {
-      // not JSON
-    }
-    return err.message
-  }
-  return 'Something went wrong.'
 }

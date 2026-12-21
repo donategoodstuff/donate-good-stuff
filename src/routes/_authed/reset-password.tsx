@@ -1,16 +1,11 @@
 import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
-import { useState } from 'react'
 import { toast } from 'sonner'
-import {
-  AuthCard,
-  FormError,
-  errorMessage,
-  formValues,
-} from '#/components/auth-card'
-import { TextField } from '#/components/form-controls'
-import { Button } from '#/components/ui/button'
+import { AuthCard } from '#/components/auth-card'
+import { FormError, SubmitButton, TextField } from '#/components/form-controls'
 import { updatePassword } from '#/functions/auth'
+import { useFormSubmit } from '#/hooks/use-form-submit'
+import { formValues } from '#/lib/forms'
 
 // Reached from the password-reset email via /auth/callback, which signs the
 // user in with a recovery session first.
@@ -21,19 +16,17 @@ export const Route = createFileRoute('/_authed/reset-password')({
 function ResetPasswordPage() {
   const router = useRouter()
   const save = useServerFn(updatePassword)
-  const [error, setError] = useState<string | null>(null)
+  const { error, pending, submit } = useFormSubmit()
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setError(null)
-    try {
-      const result = await save({ data: formValues(e.currentTarget) })
-      if (!result.ok) return setError(result.error)
+    const data = formValues(e.currentTarget)
+    void submit(async () => {
+      const result = await save({ data })
+      if (!result.ok) return result.error
       toast.success('Password changed')
       await router.navigate({ to: '/account' })
-    } catch (err) {
-      setError(errorMessage(err))
-    }
+    })
   }
 
   return (
@@ -48,7 +41,7 @@ function ResetPasswordPage() {
           minLength={8}
           required
         />
-        <Button type="submit">Save password</Button>
+        <SubmitButton pending={pending}>Save password</SubmitButton>
       </form>
     </AuthCard>
   )

@@ -5,10 +5,11 @@ import {
   useRouter,
 } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
-import { useState } from 'react'
-import { AuthCard, FormError, errorMessage } from '#/components/auth-card'
+import { AuthCard } from '#/components/auth-card'
+import { FormError } from '#/components/form-controls'
 import { Button } from '#/components/ui/button'
 import { acceptMemberInvite, getInvite } from '#/functions/members'
+import { useFormSubmit } from '#/hooks/use-form-submit'
 
 // Public: anyone with the link sees which org it is for. Accepting needs a
 // sign-in with the invited email.
@@ -25,8 +26,7 @@ function InvitePage() {
   const router = useRouter()
   const navigate = useNavigate()
   const accept = useServerFn(acceptMemberInvite)
-  const [error, setError] = useState<string | null>(null)
-  const [pending, setPending] = useState(false)
+  const { error, pending, submit } = useFormSubmit()
   const here = `/invite/${token}`
 
   if (invite.status === 'invalid') {
@@ -50,19 +50,13 @@ function InvitePage() {
     )
   }
 
-  async function onAccept() {
-    setPending(true)
-    setError(null)
-    try {
+  function onAccept() {
+    void submit(async () => {
       const r = await accept({ data: { token } })
-      if (!r.ok) return setError(r.error)
+      if (!r.ok) return r.error
       await router.invalidate()
       await navigate({ to: '/manage/$slug', params: { slug: r.value.slug } })
-    } catch (err) {
-      setError(errorMessage(err))
-    } finally {
-      setPending(false)
-    }
+    })
   }
 
   return (

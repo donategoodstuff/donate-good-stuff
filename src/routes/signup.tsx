@@ -7,16 +7,12 @@ import {
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { z } from 'zod'
-import {
-  AuthCard,
-  FormError,
-  errorMessage,
-  formValues,
-} from '#/components/auth-card'
+import { AuthCard } from '#/components/auth-card'
+import { FormError, SubmitButton, TextField } from '#/components/form-controls'
 import { Alert, AlertDescription } from '#/components/ui/alert'
-import { TextField } from '#/components/form-controls'
-import { Button } from '#/components/ui/button'
 import { signUp } from '#/functions/auth'
+import { useFormSubmit } from '#/hooks/use-form-submit'
+import { formValues } from '#/lib/forms'
 import { safeRedirect } from '#/lib/safe-redirect'
 
 export const Route = createFileRoute('/signup')({
@@ -32,27 +28,19 @@ function SignupPage() {
   const next = safeRedirect(search.redirect)
   const router = useRouter()
   const doSignUp = useServerFn(signUp)
-  const [error, setError] = useState<string | null>(null)
   const [checkEmail, setCheckEmail] = useState(false)
-  const [pending, setPending] = useState(false)
+  const { error, pending, submit } = useFormSubmit()
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setPending(true)
-    setError(null)
-    try {
-      const result = await doSignUp({
-        data: { ...formValues(e.currentTarget), next },
-      })
-      if (!result.ok) return setError(result.error)
+    const data = { ...formValues(e.currentTarget), next }
+    void submit(async () => {
+      const result = await doSignUp({ data })
+      if (!result.ok) return result.error
       if (result.needsConfirmation) return setCheckEmail(true)
       await router.invalidate()
       await router.navigate({ to: next })
-    } catch (err) {
-      setError(errorMessage(err))
-    } finally {
-      setPending(false)
-    }
+    })
   }
 
   if (checkEmail) {
@@ -98,6 +86,7 @@ function SignupPage() {
             label="Last name"
             name="lastName"
             autoComplete="family-name"
+            optional
           />
         </div>
         <TextField
@@ -115,9 +104,9 @@ function SignupPage() {
           minLength={8}
           required
         />
-        <Button type="submit" disabled={pending}>
-          {pending ? 'Creating…' : 'Create account'}
-        </Button>
+        <SubmitButton pending={pending} pendingLabel="Creating…">
+          Create account
+        </SubmitButton>
       </form>
     </AuthCard>
   )

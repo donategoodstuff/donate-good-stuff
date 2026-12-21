@@ -1,10 +1,14 @@
-import { useState } from 'react'
-import { FormError, errorMessage } from '#/components/auth-card'
-import { CheckboxField } from '#/components/form-controls'
+import {
+  CheckboxField,
+  CheckboxGroup,
+  FormActions,
+  FormError,
+  SubmitButton,
+  TextField,
+  TextareaField,
+} from '#/components/form-controls'
 import { Button } from '#/components/ui/button'
-import { Input } from '#/components/ui/input'
-import { Label } from '#/components/ui/label'
-import { Textarea } from '#/components/ui/textarea'
+import { useFormSubmit } from '#/hooks/use-form-submit'
 import { todayInput } from '#/lib/dates'
 import { listingInputSchema } from '#/lib/listing-schema'
 import type { ListingInput } from '#/lib/listing-schema'
@@ -31,12 +35,10 @@ export function ListingForm({
   onSubmit: (input: ListingInput) => Promise<string | void>
   onCancel?: () => void
 }) {
-  const [error, setError] = useState<string | null>(null)
-  const [pending, setPending] = useState(false)
+  const { error, fieldErrors: fe, pending, submit } = useFormSubmit()
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setError(null)
     const f = new FormData(e.currentTarget)
     const qty = String(f.get('quantity') ?? '').trim()
     const input: ListingInput = {
@@ -46,97 +48,73 @@ export function ListingForm({
       quantity: qty ? Number(qty) : undefined,
       expiresOn: String(f.get('expiresOn') ?? ''),
     }
-    const parsed = listingInputSchema.safeParse(input)
-    if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? 'Check the form.')
-      return
-    }
-    setPending(true)
-    try {
-      const message = await save(input)
-      if (message) setError(message)
-    } catch (err) {
-      setError(errorMessage(err))
-    } finally {
-      setPending(false)
-    }
+    void submit(() => save(input), { schema: listingInputSchema, input })
   }
 
   return (
-    <form method="post" onSubmit={onSubmit} className="grid gap-4" noValidate>
+    <form
+      method="post"
+      onSubmit={onSubmit}
+      className="grid gap-4 md:grid-cols-3"
+      noValidate
+    >
       <FormError message={error} />
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="grid gap-2 md:col-span-2">
-          <Label htmlFor="title">Item needed</Label>
-          <Input
-            id="title"
-            name="title"
-            placeholder="e.g. Winter coats for kids"
-            defaultValue={initial?.title}
-            required
+      <TextField
+        label="Item needed"
+        name="title"
+        placeholder="e.g. Winter coats for kids"
+        defaultValue={initial?.title}
+        required
+        error={fe.title}
+        className="md:col-span-2"
+      />
+      <TextField
+        label="Quantity"
+        name="quantity"
+        type="number"
+        min={1}
+        defaultValue={initial?.quantity ?? ''}
+        optional
+        error={fe.quantity}
+      />
+      <TextareaField
+        label="Details (sizes, condition, what you can't take)"
+        name="description"
+        rows={2}
+        defaultValue={initial?.description ?? ''}
+        optional
+        error={fe.description}
+        className="md:col-span-3"
+      />
+      <CheckboxGroup legend="Categories (1 to 5)" error={fe.categorySlugs}>
+        {categories.map((c) => (
+          <CheckboxField
+            key={c.slug}
+            name="categories"
+            value={c.slug}
+            label={c.name}
+            defaultChecked={initial?.categorySlugs.includes(c.slug)}
           />
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="quantity">Quantity (optional)</Label>
-          <Input
-            id="quantity"
-            name="quantity"
-            type="number"
-            min={1}
-            defaultValue={initial?.quantity ?? ''}
-          />
-        </div>
-      </div>
-      <div className="grid gap-2">
-        <Label htmlFor="description">
-          Details (sizes, condition, what you can't take)
-        </Label>
-        <Textarea
-          id="description"
-          name="description"
-          rows={2}
-          defaultValue={initial?.description ?? ''}
-        />
-      </div>
-      <fieldset className="grid gap-2">
-        <legend className="mb-2 text-sm font-medium">
-          Categories (1 to 5)
-        </legend>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {categories.map((c) => (
-            <CheckboxField
-              key={c.slug}
-              name="categories"
-              value={c.slug}
-              label={c.name}
-              defaultChecked={initial?.categorySlugs.includes(c.slug)}
-            />
-          ))}
-        </div>
-      </fieldset>
-      <div className="grid gap-2 md:w-64">
-        <Label htmlFor="expiresOn">Needed until (optional)</Label>
-        <Input
-          id="expiresOn"
-          name="expiresOn"
-          type="date"
-          min={todayInput()}
-          defaultValue={initial?.expiresOn ?? ''}
-        />
-        <p className="text-xs text-muted-foreground">
-          Leave empty for an ongoing need.
-        </p>
-      </div>
-      <div className="flex gap-2">
-        <Button type="submit" disabled={pending}>
-          {pending ? 'Saving…' : submitLabel}
-        </Button>
+        ))}
+      </CheckboxGroup>
+      <TextField
+        label="Needed until"
+        name="expiresOn"
+        type="date"
+        min={todayInput()}
+        defaultValue={initial?.expiresOn ?? ''}
+        optional
+        hint="Leave empty for an ongoing need."
+        error={fe.expiresOn}
+      />
+      <FormActions>
+        <SubmitButton pending={pending}>{submitLabel}</SubmitButton>
         {onCancel && (
           <Button type="button" variant="ghost" onClick={onCancel}>
             Cancel
           </Button>
         )}
-      </div>
+      </FormActions>
     </form>
   )
 }

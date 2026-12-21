@@ -1,15 +1,17 @@
 import { useState } from 'react'
-import { FormError, errorMessage } from '#/components/auth-card'
 import {
   CheckboxField,
-  StateSelect,
+  CheckboxGroup,
+  FormActions,
+  FormError,
+  FormSection,
+  StateField,
+  SubmitButton,
   TextField,
+  TextareaField,
 } from '#/components/form-controls'
-import { Button } from '#/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import { Input } from '#/components/ui/input'
-import { Label } from '#/components/ui/label'
-import { Textarea } from '#/components/ui/textarea'
+import { useFormSubmit } from '#/hooks/use-form-submit'
 import { DAY_NAMES } from '#/lib/hours'
 import { organizationInputSchema } from '#/lib/org-schema'
 import type { DayHours } from '#/lib/hours'
@@ -42,9 +44,7 @@ export function OrgProfileForm({
   pendingLabel: string
   onSubmit: (input: OrganizationInput) => Promise<string | void>
 }) {
-  const [error, setError] = useState<string | null>(null)
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
-  const [pending, setPending] = useState(false)
+  const { error, fieldErrors: fe, pending, submit } = useFormSubmit()
   const [days, setDays] = useState<Record<number, DayRow>>(() => {
     const byDay = new Map(initial?.hours.map((h) => [h.dayOfWeek, h]))
     return Object.fromEntries(
@@ -68,10 +68,12 @@ export function OrgProfileForm({
     )
   })
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function setDay(d: number, patch: Partial<DayRow>) {
+    setDays((prev) => ({ ...prev, [d]: { ...prev[d], ...patch } }))
+  }
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setError(null)
-    setFieldErrors({})
     const f = new FormData(e.currentTarget)
     const s = (k: string) => String(f.get(k) ?? '')
     const input: OrganizationInput = {
@@ -95,226 +97,152 @@ export function OrgProfileForm({
         closesAt: days[d].closesAt,
       })),
     }
-
-    // Validate here first so people see field messages without a round trip.
-    const parsed = organizationInputSchema.safeParse(input)
-    if (!parsed.success) {
-      const errs: Record<string, string> = {}
-      for (const issue of parsed.error.issues) {
-        const key = String(issue.path[0] ?? 'form')
-        errs[key] ??= issue.message
-      }
-      setFieldErrors(errs)
-      setError('Please fix the highlighted fields.')
-      return
-    }
-
-    setPending(true)
-    try {
-      const message = await save(input)
-      if (message) setError(message)
-    } catch (err) {
-      setError(errorMessage(err))
-    } finally {
-      setPending(false)
-    }
+    // Validated here first so people see field messages without a round trip.
+    void submit(() => save(input), { schema: organizationInputSchema, input })
   }
-
-  const fe = (k: string) =>
-    fieldErrors[k] ? (
-      <p className="text-xs text-destructive">{fieldErrors[k]}</p>
-    ) : null
 
   return (
     <form method="post" onSubmit={onSubmit} className="grid gap-6" noValidate>
       <FormError message={error} />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Organization</CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-4 md:grid-cols-2">
-          <TextField
-            label="Name of organization"
-            name="name"
-            defaultValue={initial?.name}
-            required
-            error={fieldErrors.name}
-          />
-          <TextField
-            label="Nonprofit tax ID (EIN)"
-            name="ein"
-            placeholder="12-3456789"
-            defaultValue={initial?.ein}
-            required
-            error={fieldErrors.ein}
-          />
-          <div className="grid gap-2 md:col-span-2">
-            <Label htmlFor="mission">Mission (one sentence)</Label>
-            <Textarea
-              id="mission"
-              name="mission"
-              rows={2}
-              required
-              defaultValue={initial?.mission}
-            />
-            {fe('mission')}
-          </div>
-          <TextField
-            label="Website"
-            name="website"
-            placeholder="example.org"
-            defaultValue={initial?.website}
-            error={fieldErrors.website}
-          />
-        </CardContent>
-      </Card>
+      <FormSection title="Organization">
+        <TextField
+          label="Name of organization"
+          name="name"
+          defaultValue={initial?.name}
+          required
+          error={fe.name}
+        />
+        <TextField
+          label="Nonprofit tax ID (EIN)"
+          name="ein"
+          placeholder="12-3456789"
+          defaultValue={initial?.ein}
+          required
+          error={fe.ein}
+        />
+        <TextareaField
+          label="Mission (one sentence)"
+          name="mission"
+          rows={2}
+          required
+          defaultValue={initial?.mission}
+          error={fe.mission}
+          className="md:col-span-2"
+        />
+        <TextField
+          label="Website"
+          name="website"
+          placeholder="example.org"
+          defaultValue={initial?.website}
+          optional
+          error={fe.website}
+        />
+      </FormSection>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Contact and address</CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-4 md:grid-cols-2">
+      <FormSection title="Contact and address">
+        <TextField
+          label="Email"
+          name="email"
+          type="email"
+          defaultValue={initial?.email}
+          required
+          error={fe.email}
+        />
+        <TextField
+          label="Phone"
+          name="phone"
+          type="tel"
+          defaultValue={initial?.phone}
+          required
+          error={fe.phone}
+        />
+        <TextField
+          label="Street address"
+          name="address"
+          defaultValue={initial?.address}
+          required
+          error={fe.address}
+          className="md:col-span-2"
+        />
+        <TextField
+          label="City"
+          name="city"
+          defaultValue={initial?.city}
+          required
+          error={fe.city}
+        />
+        <div className="grid grid-cols-2 gap-3">
+          <StateField defaultValue={initial?.state ?? 'MN'} error={fe.state} />
           <TextField
-            label="Email"
-            name="email"
-            type="email"
-            defaultValue={initial?.email}
+            label="ZIP code"
+            name="zip"
+            defaultValue={initial?.zip}
+            inputMode="numeric"
+            maxLength={5}
             required
-            error={fieldErrors.email}
+            error={fe.zip}
           />
-          <TextField
-            label="Phone"
-            name="phone"
-            type="tel"
-            defaultValue={initial?.phone}
-            required
-            error={fieldErrors.phone}
+        </div>
+      </FormSection>
+
+      <FormSection title="Donation drop-off" columns={1}>
+        <CheckboxGroup legend="Donation drop-off" legendHidden>
+          <CheckboxField
+            name="byAppointment"
+            label="Drop-off by appointment"
+            defaultChecked={initial?.byAppointment}
           />
-          <div className="md:col-span-2">
-            <TextField
-              label="Street address"
-              name="address"
-              defaultValue={initial?.address}
-              required
-              error={fieldErrors.address}
-            />
-          </div>
-          <TextField
-            label="City"
-            name="city"
-            defaultValue={initial?.city}
-            required
-            error={fieldErrors.city}
+          <CheckboxField
+            name="mailIn"
+            label="Mail-in donations accepted"
+            defaultChecked={initial?.mailIn}
           />
-          <div className="grid grid-cols-2 gap-3">
-            <div className="grid gap-2">
-              <Label htmlFor="state">State</Label>
-              <StateSelect
-                id="state"
-                name="state"
-                defaultValue={initial?.state ?? 'MN'}
+          <CheckboxField
+            name="pickup"
+            label="We can pick up donations"
+            defaultChecked={initial?.pickup}
+          />
+        </CheckboxGroup>
+        <CheckboxGroup legend="Drop-off hours" layout="stack" error={fe.hours}>
+          {DAY_ORDER.map((d) => (
+            <div key={d} className="flex flex-wrap items-center gap-3">
+              <CheckboxField
+                className="w-32"
+                label={DAY_NAMES[d]}
+                checked={days[d].open}
+                onCheckedChange={(checked) =>
+                  setDay(d, { open: checked === true })
+                }
               />
-              {fe('state')}
-            </div>
-            <TextField
-              label="ZIP code"
-              name="zip"
-              defaultValue={initial?.zip}
-              inputMode="numeric"
-              maxLength={5}
-              required
-              error={fieldErrors.zip}
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Donation drop-off</CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-4">
-          <div className="flex flex-wrap gap-6">
-            <CheckboxField
-              name="byAppointment"
-              label="Drop-off by appointment"
-              defaultChecked={initial?.byAppointment}
-            />
-            <CheckboxField
-              name="mailIn"
-              label="Mail-in donations accepted"
-              defaultChecked={initial?.mailIn}
-            />
-            <CheckboxField
-              name="pickup"
-              label="We can pick up donations"
-              defaultChecked={initial?.pickup}
-            />
-          </div>
-          <div className="grid gap-2">
-            <span className="text-sm font-medium">Drop-off hours</span>
-            <div className="grid gap-2">
-              {DAY_ORDER.map((d) => (
-                <div
-                  key={d}
-                  className="flex flex-wrap items-center gap-3 text-sm"
-                >
-                  <CheckboxField
+              {days[d].open ? (
+                <>
+                  <Input
+                    type="time"
+                    aria-label={`${DAY_NAMES[d]} opens`}
                     className="w-32"
-                    label={DAY_NAMES[d]}
-                    checked={days[d].open}
-                    onCheckedChange={(checked) =>
-                      setDays((prev) => ({
-                        ...prev,
-                        [d]: { ...prev[d], open: checked === true },
-                      }))
-                    }
+                    value={days[d].opensAt}
+                    onChange={(e) => setDay(d, { opensAt: e.target.value })}
                   />
-                  {days[d].open ? (
-                    <>
-                      <Input
-                        type="time"
-                        aria-label={`${DAY_NAMES[d]} opens`}
-                        className="w-32"
-                        value={days[d].opensAt}
-                        onChange={(e) =>
-                          setDays((prev) => ({
-                            ...prev,
-                            [d]: { ...prev[d], opensAt: e.target.value },
-                          }))
-                        }
-                      />
-                      <span>to</span>
-                      <Input
-                        type="time"
-                        aria-label={`${DAY_NAMES[d]} closes`}
-                        className="w-32"
-                        value={days[d].closesAt}
-                        onChange={(e) =>
-                          setDays((prev) => ({
-                            ...prev,
-                            [d]: { ...prev[d], closesAt: e.target.value },
-                          }))
-                        }
-                      />
-                    </>
-                  ) : (
-                    <span className="text-muted-foreground">Closed</span>
-                  )}
-                </div>
-              ))}
+                  <span className="text-sm">to</span>
+                  <Input
+                    type="time"
+                    aria-label={`${DAY_NAMES[d]} closes`}
+                    className="w-32"
+                    value={days[d].closesAt}
+                    onChange={(e) => setDay(d, { closesAt: e.target.value })}
+                  />
+                </>
+              ) : (
+                <span className="text-sm text-muted-foreground">Closed</span>
+              )}
             </div>
-            {fe('hours')}
-          </div>
-        </CardContent>
-      </Card>
+          ))}
+        </CheckboxGroup>
+      </FormSection>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Cause areas</CardTitle>
-        </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <FormSection title="Cause areas" columns={1}>
+        <CheckboxGroup legend="Cause areas" legendHidden error={fe.causeSlugs}>
           {causes.map((c) => (
             <CheckboxField
               key={c.slug}
@@ -324,12 +252,14 @@ export function OrgProfileForm({
               defaultChecked={initial?.causeSlugs.includes(c.slug)}
             />
           ))}
-        </CardContent>
-      </Card>
+        </CheckboxGroup>
+      </FormSection>
 
-      <Button type="submit" disabled={pending} className="justify-self-start">
-        {pending ? pendingLabel : submitLabel}
-      </Button>
+      <FormActions>
+        <SubmitButton pending={pending} pendingLabel={pendingLabel}>
+          {submitLabel}
+        </SubmitButton>
+      </FormActions>
     </form>
   )
 }
