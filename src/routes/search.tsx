@@ -1,5 +1,12 @@
-import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { useState } from 'react'
+import {
+  Link,
+  createFileRoute,
+  useNavigate,
+  useRouterState,
+} from '@tanstack/react-router'
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { PendingLabel } from '#/components/pending-label'
+import { ResultsMap } from '#/components/results-map'
 import { Alert, AlertDescription } from '#/components/ui/alert'
 import {
   EmptyState,
@@ -18,6 +25,7 @@ import {
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { listCategories, searchOrgs } from '#/functions/search'
+import { cn } from '#/lib/utils'
 import {
   ALL_CATEGORIES,
   DEFAULT_DISTANCE,
@@ -26,10 +34,18 @@ import {
   searchParamsSchema,
 } from '#/lib/search-params'
 import type { SearchParams, SearchResultOrg } from '#/lib/search-params'
+import {
+  markOpenedFromSearch,
+  rememberScroll,
+  rememberSearch,
+  takeScroll,
+} from '#/lib/last-search'
 
 export const Route = createFileRoute('/search')({
   validateSearch: searchParamsSchema,
   loaderDeps: ({ search }) => search,
+  // Coming back from an organization shows the cached results at once.
+  staleTime: 60_000,
   loader: async ({ deps }) => {
     const [categories, results] = await Promise.all([
       listCategories(),
@@ -50,6 +66,24 @@ function SearchPage() {
   const [locating, setLocating] = useState(false)
   const [geoError, setGeoError] = useState<string | null>(null)
   const usingLocation = !search.zip && search.lat !== undefined
+  const href = useRouterState({ select: (st) => st.location.href })
+  // "Back to search" on an organization page returns here, filters and all.
+  useEffect(() => {
+    // The page stays mounted while the next page loads: only remember /search URLs.
+    if (hasOrigin(search) && href.startsWith('/search')) rememberSearch(href)
+  }, [href, search])
+  // Back from an organization: put the list where it was.
+  useLayoutEffect(() => {
+    const y = takeScroll(window.location.pathname + window.location.search)
+    if (y === null) return
+    window.scrollTo(0, y)
+    // The router may reset the scroll after this render; set it once more.
+    requestAnimationFrame(() => window.scrollTo(0, y))
+  }, [])
+  const searching = useRouterState({
+    // Only a search in progress, not a click through to an organization.
+    select: (st) => st.isLoading && st.location.pathname === '/search',
+  })
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -173,8 +207,8 @@ function SearchPage() {
             defaultChecked={search.pickup === true}
             className="h-9 w-auto"
           />
-          <Button type="submit" className="ml-auto">
-            Search
+          <Button type="submit" className="ml-auto" disabled={searching}>
+            <PendingLabel pending={searching}>Search</PendingLabel>
           </Button>
         </FormActions>
       </form>
@@ -185,7 +219,12 @@ function SearchPage() {
         </Alert>
       )}
 
-      <Results results={results} params={search} />
+      <div
+        aria-busy={searching}
+        className="transition-opacity duration-200 aria-busy:opacity-60"
+      >
+        <Results results={results} params={search} />
+      </div>
 
       <p className="text-sm text-muted-foreground">
         Didn't find a favorite organization?{' '}
@@ -223,73 +262,171 @@ function Results({
     )
   }
 
-  const { nearby, mailIn, radiusMiles } = results
-  return (
-    <div className="grid gap-8">
-      <section className="grid gap-3">
-        <SectionTitle>
-          {nearby.length}{' '}
-          {nearby.length === 1 ? 'organization' : 'organizations'} within{' '}
-          {radiusMiles} miles
-        </SectionTitle>
-        {nearby.length === 0 ? (
-          <EmptyState
-            action={
-              <p className="text-sm">
-                Know an organization that should be here?{' '}
-                <Link to="/nominate" className="text-primary underline">
-                  Nominate it
-                </Link>
-                .
-              </p>
-            }
-          >
-            <p>No matches nearby. Try:</p>
-            <ul className="ml-5 list-disc">
-              <li>a larger distance</li>
-              <li>a broader word, like "instrument" instead of "flute"</li>
-              <li>a category instead of an item</li>
-            </ul>
-          </EmptyState>
-        ) : (
-          nearby.map((o, i) => <ResultCard key={o.id} org={o} index={i} />)
-        )}
-      </section>
+  const { nearby, mailIn, radiusMiles, origin } = results
+  return <OkResults {...{ nearby, mailIn, radiusMiles, origin, params }} />
+}
 
-      {mailIn.length > 0 && (
-        <section className="grid gap-3">
-          <SectionTitle description="These organizations are farther away but take mailed donations.">
-            Accepts donations by mail
-          </SectionTitle>
-          {mailIn.map((o, i) => (
-            <ResultCard key={o.id} org={o} index={nearby.length + i} />
-          ))}
+function OkResults({
+  nearby,
+  mailIn,
+  radiusMiles,
+  origin,
+  params,
+}: {
+  nearby: Array<SearchResultOrg>
+  mailIn: Array<SearchResultOrg>
+  radiusMiles: number
+  origin: { lat: number; lng: number }
+  params: SearchParams
+}) {
+  const [active, setActive] = useState<string | null>(null)
+  const highlight = Boolean(params.q || params.cat)
+  // Cards fade in the first time only. Coming back to a search already seen
+  // in this tab shows them as they were.
+  const listKey = JSON.stringify(params)
+  const animate = useMemo(() => !seenSearches.has(listKey), [listKey])
+  useEffect(() => {
+    seenSearches.add(listKey)
+  }, [listKey])
+  return (
+    // The heading sits above the cards only, so the map lines up with the first card.
+    <div className="grid gap-x-6 gap-y-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start">
+      <SectionTitle className="lg:col-start-1 lg:row-start-1">
+        {nearby.length} {nearby.length === 1 ? 'organization' : 'organizations'}{' '}
+        within {radiusMiles} miles
+      </SectionTitle>
+      {/* A new search remounts the list (so it fades in again) but keeps the map. */}
+      <div key={listKey} className="grid gap-8 lg:col-start-1 lg:row-start-2">
+        <section aria-label="Nearby organizations" className="grid gap-3">
+          {nearby.length === 0 ? (
+            <EmptyState
+              action={
+                <p className="text-sm">
+                  Know an organization that should be here?{' '}
+                  <Link to="/nominate" className="text-primary underline">
+                    Nominate it
+                  </Link>
+                  .
+                </p>
+              }
+            >
+              <p>No matches nearby. Try:</p>
+              <ul className="ml-5 list-disc">
+                <li>a larger distance</li>
+                <li>a broader word, like "instrument" instead of "flute"</li>
+                <li>a category instead of an item</li>
+              </ul>
+            </EmptyState>
+          ) : (
+            nearby.map((o, i) => (
+              <ResultCard
+                key={o.id}
+                org={o}
+                index={i}
+                n={i + 1}
+                highlight={highlight}
+                animate={animate}
+                onActive={setActive}
+              />
+            ))
+          )}
         </section>
+
+        {mailIn.length > 0 && (
+          <section className="grid gap-3">
+            <SectionTitle description="These organizations are farther away but take mailed donations.">
+              Accepts donations by mail
+            </SectionTitle>
+            {mailIn.map((o, i) => (
+              <ResultCard
+                key={o.id}
+                org={o}
+                index={nearby.length + i}
+                highlight={highlight}
+                animate={animate}
+              />
+            ))}
+          </section>
+        )}
+      </div>
+
+      {nearby.length > 0 && (
+        <ResultsMap
+          origin={origin}
+          pins={nearby.map((o, i) => ({ ...o, n: i + 1 }))}
+          activeId={active}
+          className="order-first mb-3 h-64 sm:h-80 lg:sticky lg:top-24 lg:order-none lg:col-start-2 lg:row-start-2 lg:mb-0 lg:h-[calc(100dvh-8rem)]"
+        />
       )}
     </div>
   )
 }
 
-/** Cards fade in one after another; the first 6 are staggered, the rest wait 240 ms. */
-const STAGGER_MS = 40
-const STAGGER_MAX = 6
+/** Searches whose results already faded in, in this tab. */
+const seenSearches = new Set<string>()
 
-function ResultCard({ org, index }: { org: SearchResultOrg; index: number }) {
+/**
+ * One result. Fades in, 50 ms apart (see .fade-in). On hover the border and
+ * shadow deepen and its map pin turns amber; the card does not move.
+ * Nearby results carry the number of their map pin.
+ */
+function ResultCard({
+  org,
+  index,
+  n,
+  highlight,
+  animate,
+  onActive,
+}: {
+  org: SearchResultOrg
+  index: number
+  n?: number
+  highlight: boolean
+  animate: boolean
+  onActive?: (id: string | null) => void
+}) {
+  const [first, ...rest] = org.matchedListings
   return (
     <RecordCard
-      // The whole card is the link (see the title's ::after), so it lifts on hover.
-      className="group relative animate-enter transition-[border-color,box-shadow,translate] duration-200 ease-out hover:border-primary/40 hover:shadow-md motion-safe:hover:-translate-y-0.5"
-      style={{
-        animationDelay: `${Math.min(index, STAGGER_MAX) * STAGGER_MS}ms`,
-      }}
+      // The whole card is the link (see the title's ::after).
+      className={cn(
+        'group relative transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-md',
+        animate && 'fade-in',
+      )}
+      style={
+        {
+          '--i': index,
+        } as React.CSSProperties
+      }
       title={
-        <Link
-          to="/orgs/$slug"
-          params={{ slug: org.slug }}
-          className="text-primary underline-offset-4 after:absolute after:inset-0 after:rounded-xl group-hover:underline"
-        >
-          {org.name}
-        </Link>
+        <span className="flex items-center gap-2.5">
+          {n !== undefined && (
+            <span
+              aria-hidden
+              className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground transition-colors group-hover:bg-amber group-hover:text-amber-foreground"
+            >
+              {n}
+            </span>
+          )}
+          <Link
+            to="/orgs/$slug"
+            params={{ slug: org.slug }}
+            onClick={() => {
+              markOpenedFromSearch(org.slug)
+              rememberScroll(
+                window.location.pathname + window.location.search,
+                window.scrollY,
+              )
+            }}
+            onMouseEnter={() => onActive?.(org.id)}
+            onMouseLeave={() => onActive?.(null)}
+            onFocus={() => onActive?.(org.id)}
+            onBlur={() => onActive?.(null)}
+            className="text-primary underline-offset-4 after:absolute after:inset-0 after:rounded-xl group-hover:underline"
+          >
+            {org.name}
+          </Link>
+        </span>
       }
       aside={`${org.city}, ${org.state} · ${org.miles.toFixed(1)} mi`}
     >
@@ -298,10 +435,11 @@ function ResultCard({ org, index }: { org: SearchResultOrg; index: number }) {
         mailIn={org.mailIn}
         byAppointment={org.byAppointment}
       />
-      {org.matchedListings.length > 0 && (
+      {first && (
         <p>
           <span className="text-muted-foreground">Needs: </span>
-          {org.matchedListings.join(' · ')}
+          <span className={highlight ? 'match-mark' : undefined}>{first}</span>
+          {rest.map((t) => ` · ${t}`).join('')}
           {org.matchCount > org.matchedListings.length &&
             ` · +${org.matchCount - org.matchedListings.length} more`}
         </p>

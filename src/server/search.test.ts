@@ -155,6 +155,11 @@ describe.skipIf(!isLocal)('searchOrganizations (local DB)', () => {
         expect(near.miles).toBeGreaterThan(5)
         expect(near.miles).toBeLessThan(7)
         expect(near.matchedListings).toEqual(['Winter coats'])
+        // Map positions: the org sits at zip 00002, the search at zip 00001.
+        expect(near.lat).toBeCloseTo(44.95, 5)
+        expect(near.lng).toBeCloseTo(-93.22, 5)
+        expect(r.origin.lat).toBeCloseTo(44.95, 5)
+        expect(r.origin.lng).toBeCloseTo(-93.1, 5)
       }
     })
   })
@@ -204,6 +209,8 @@ describe.skipIf(!isLocal)('searchOrganizations (local DB)', () => {
     await withFixtures(async (tx) => {
       const r = await run(tx, { lat: 44.95, lng: -93.22, mi: 2, q: 'coats' })
       expect(names(r, 'nearby')).toEqual(['ZZ Near Coats'])
+      if (r.status === 'ok')
+        expect(r.origin).toEqual({ lat: 44.95, lng: -93.22 })
     })
   })
 

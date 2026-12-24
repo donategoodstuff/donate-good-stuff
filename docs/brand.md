@@ -89,25 +89,40 @@ Rules:
 
 ## Motion
 
-Plain CSS, no animation library. Quick and ease-out, so the site feels fast.
+Plain CSS, no animation library. One entrance on the whole site: search results fade in, staggered. Everything else appears at once. Picked from the design deck on 2026-12-21 (today's look, map first, circle frames), then cut back the same day by Jack: no text animation, no card animation except the search list.
 
-| Where                           | What                                                                                                          | Time            |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------- |
-| Page change                     | Cross-fade (router view transition). The header never fades or moves; pages always keep room for a scrollbar. | 180 ms          |
-| Filter change on the same page  | No transition. New results fade in.                                                                           | none            |
-| Button press                    | Scales to 97%                                                                                                 | 150 ms          |
-| Search result card              | Fades up, 40 ms apart (first 6). Lifts on hover; the whole card is the link.                                  | 300 ms / 200 ms |
-| Dialogs, menus, selects, toasts | shadcn defaults (tw-animate-css)                                                                              | shadcn          |
+| Where                           | What                                                                                                          | Time          |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------- |
+| Page change                     | Cross-fade (router view transition). The header never fades or moves; pages always keep room for a scrollbar. | 180 ms        |
+| Search results                  | Cards fade in (opacity only), 50 ms apart, first 8 staggered. Back to a search already seen: shown at once.   | 500 ms        |
+| Search submit                   | Button shows the turning circle-arrow and "Searching…" (same width); results dim while loading.               | while loading |
+| Result card hover               | Border and shadow deepen; its map pin turns amber. The card does not move.                                    | 200 ms        |
+| Button press                    | Presses to 97% fast, springs back (`--ease-spring`, under 1% overshoot)                                       | 80 / 400 ms   |
+| Dialogs, menus, selects, toasts | shadcn defaults (tw-animate-css)                                                                              | shadcn        |
 
 Rules:
 
-1. Stay under 300 ms.
-2. Use `ease-out`. It is a stronger curve than Tailwind's default (see `src/styles.css`). Never use ease-in.
-3. Do not animate things people do often: admin tables, tabs, paging, typing.
-4. Animate only `opacity` and `transform`, never width, height or layout.
-5. Hover effects only on things you can click.
-6. Reduced motion keeps fades and drops movement: use `motion-safe:` for any slide, lift or scale.
-7. Browsers without view transitions change pages at once. That is fine.
+1. Text never animates.
+2. Cards do not animate, except the search results list.
+3. Entrances are opacity only, `ease-out`. Never ease-in. No bounce.
+4. Do not animate things people do often: admin tables, tabs, paging, typing.
+5. Nothing next to an animating item may shift: a label that changes (like "Searching…") keeps the button's width.
+6. Hover effects only on things you can click.
+7. Reduced motion keeps the results fade (opacity only) and stops the spinner.
+8. Browsers without view transitions skip them. That is fine.
+
+Side columns (the search map, the org page's Drop-off and Contact cards) line up with the first card, not with the heading above the cards.
+
+## Map
+
+Search results show on a map (Leaflet), with numbered pins that match the numbered cards and an amber dot for the search point.
+
+- **Tiles: decide before launch.** The preview uses OpenStreetMap's own tile servers, which are for light use only. Options: a free tier with a key (Stadia Maps, MapTiler) or self-hosted vector tiles (OpenFreeMap + MapLibre).
+- The tiles are softened with a CSS filter so the green pins stand out.
+
+## Home hero
+
+Circle frames (the logo's circle) hold line icons of donated things until Jen's photos arrive (shot list below). Swap the icons for photos in `src/components/circle-frames.tsx`.
 
 ## Waiting on Jen
 

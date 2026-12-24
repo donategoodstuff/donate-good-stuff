@@ -1,4 +1,9 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import {
+  Link,
+  createFileRoute,
+  useCanGoBack,
+  useRouter,
+} from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import {
   EmptyState,
@@ -13,6 +18,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import { getOrgProfile } from '#/functions/search'
 import { DAY_NAMES, formatTime, isOpenNow } from '#/lib/hours'
 import type { DayHours } from '#/lib/hours'
+import { lastSearch, openedFromSearch } from '#/lib/last-search'
 
 export const Route = createFileRoute('/orgs/$slug')({
   loader: ({ params }) => getOrgProfile({ data: { slug: params.slug } }),
@@ -38,16 +44,37 @@ export const Route = createFileRoute('/orgs/$slug')({
   component: OrgProfilePage,
 })
 
+/**
+ * Back to the donor's last search, with its filters. Opened from the results,
+ * it steps back in history, so the list and its scroll position come back too.
+ */
+function BackToSearch({ slug }: { slug: string }) {
+  const router = useRouter()
+  const canGoBack = useCanGoBack()
+  const [href, setHref] = useState('/search')
+  useEffect(() => setHref(lastSearch()), [])
+  return (
+    <a
+      href={href}
+      className="underline"
+      onClick={(e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return
+        e.preventDefault()
+        if (canGoBack && openedFromSearch(slug)) router.history.back()
+        else router.history.push(href)
+      }}
+    >
+      ← Back to search
+    </a>
+  )
+}
+
 function OrgProfilePage() {
   const org = Route.useLoaderData()
   return (
     <div className="grid gap-6">
       <PageHeader
-        eyebrow={
-          <Link to="/search" className="underline">
-            ← Back to search
-          </Link>
-        }
+        eyebrow={<BackToSearch slug={org.slug} />}
         title={org.name}
         description={org.mission}
       />
@@ -60,11 +87,15 @@ function OrgProfilePage() {
         <TagList tags={org.causes} />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
-        <section className="grid content-start gap-3 md:col-span-2">
-          <SectionTitle count={org.listings.length}>
-            What they need now
-          </SectionTitle>
+      {/* The heading sits above the cards only, so the side column lines up with the first card. */}
+      <div className="grid gap-x-6 gap-y-3 md:grid-cols-3">
+        <SectionTitle count={org.listings.length} className="md:col-span-2">
+          What they need now
+        </SectionTitle>
+        <section
+          aria-label="What they need now"
+          className="grid content-start gap-3 md:col-span-2 md:row-start-2"
+        >
           {org.listings.length === 0 ? (
             <EmptyState>No current requests.</EmptyState>
           ) : (
@@ -85,7 +116,7 @@ function OrgProfilePage() {
           )}
         </section>
 
-        <aside className="grid content-start gap-4">
+        <aside className="mt-3 grid content-start gap-4 md:col-start-3 md:row-start-2 md:mt-0">
           <Card>
             <CardHeader>
               <CardTitle>Drop-off</CardTitle>

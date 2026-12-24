@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { IconBadge, Panel, Section } from '#/components/prose'
 import { Button } from '#/components/ui/button'
+import { CircleFrames } from '#/components/circle-frames'
 import { ZipSearch } from '#/components/zip-search'
 import { SITE } from '#/lib/site'
 
@@ -21,24 +22,23 @@ export const Route = createFileRoute('/')({ component: Home })
 function Home() {
   return (
     <div className="grid gap-16 md:gap-20">
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-[calc(var(--radius)*2.5)] bg-secondary px-6 py-12 md:px-12 md:py-16">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full border-[28px] border-brand/15"
-        />
+      {/* Hero: circle frames (logo motif). */}
+      <section className="relative overflow-hidden rounded-[calc(var(--radius)*2.5)] bg-secondary px-6 py-10 md:px-12 md:py-14">
         <div
           aria-hidden
           className="pointer-events-none absolute -bottom-16 -left-10 size-48 rounded-full bg-brand-light/15"
         />
-        <div className="relative grid max-w-3xl gap-5">
-          <h1 className="text-4xl leading-tight font-semibold md:text-6xl">
-            Find the best home for your donations
-          </h1>
-          <p className="text-xl text-secondary-foreground">
-            Find out what organizations near you need right now
-          </p>
-          <ZipSearch submitLabel="I have stuff to donate" />
+        <div className="relative grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="grid max-w-3xl gap-5">
+            <h1 className="text-4xl leading-tight font-semibold md:text-6xl">
+              Find the best home for your donations
+            </h1>
+            <p className="text-xl text-secondary-foreground">
+              Find out what organizations near you need right now
+            </p>
+            <ZipSearch submitLabel="I have stuff to donate" />
+          </div>
+          <CircleFrames className="order-first justify-self-center lg:order-none" />
         </div>
       </section>
 

@@ -55,13 +55,15 @@ export function SectionTitle({
   children,
   count,
   description,
+  className,
 }: {
   children: React.ReactNode
   count?: number
   description?: React.ReactNode
+  className?: string
 }) {
   return (
-    <div className="grid gap-1">
+    <div className={cn('grid gap-1', className)}>
       <h2 className="text-xl font-semibold">
         {children}
         {count !== undefined && (

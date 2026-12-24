@@ -31,12 +31,16 @@ export async function searchOrganizations(
 
   const radiusMiles = params.mi ?? DEFAULT_DISTANCE
   let origin: Prisma.Sql
+  let point: { lat: number; lng: number }
   if (params.zip) {
-    const found = await db.$queryRaw<Array<{ zip: string }>>`
-      select zip from zip_codes where zip = ${params.zip}`
+    const found = await db.$queryRaw<Array<{ lat: number; lng: number }>>`
+      select ST_Y(location::geometry)::float8 as lat, ST_X(location::geometry)::float8 as lng
+      from zip_codes where zip = ${params.zip}`
     if (found.length === 0) return { status: 'unknown-zip', zip: params.zip }
+    point = found[0]
     origin = Prisma.sql`(select location from zip_codes where zip = ${params.zip})`
   } else {
+    point = { lat: params.lat!, lng: params.lng! }
     origin = Prisma.sql`ST_SetSRID(ST_MakePoint(${params.lng}, ${params.lat}), 4326)::geography`
   }
 
@@ -71,6 +75,8 @@ export async function searchOrganizations(
     select o.id, o.slug, o.name, o.city, o.state, o.zip,
       o.mail_in as "mailIn", o.pickup, o.by_appointment as "byAppointment",
       (ST_Distance(o.location, origin.loc) / ${METERS_PER_MILE})::float8 as miles,
+      ST_Y(o.location::geometry)::float8 as lat,
+      ST_X(o.location::geometry)::float8 as lng,
       count(m.id)::int as "matchCount",
       coalesce(
         (array_agg(m.title order by m.rank desc, m.title) filter (where m.id is not null))[1:3],
@@ -92,5 +98,5 @@ export async function searchOrganizations(
 
   const nearby = rows.filter((r) => r.miles <= radiusMiles)
   const mailIn = rows.filter((r) => r.miles > radiusMiles)
-  return { status: 'ok', radiusMiles, nearby, mailIn }
+  return { status: 'ok', radiusMiles, origin: point, nearby, mailIn }
 }

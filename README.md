@@ -26,7 +26,8 @@ Vanilla app. No branding yet.
 | Content pages: home, What we do, Our story, How to donate, Support us             | done  |
 | Brand pass: tokens, type, logo, warm pages, crisp tool screens                    | done  |
 | Full US zip table (Census 2026 ZCTA Gazetteer, 33,791 zips): `pnpm db:zips`       | done  |
-| Resend emails; Caspio import; Jen photos and SVG                                  | next  |
+| Design picks: map of results, circle frames, back keeps the search, list fade     | done  |
+| Resend emails; Caspio import; Jen photos and SVG; map tile provider               | next  |
 
 ## Local development
 

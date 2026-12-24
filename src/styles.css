@@ -119,13 +119,30 @@
  */
 @theme {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --animate-enter: enter 300ms var(--ease-out) both;
-  @keyframes enter {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-  }
+  /*
+   * Spring for button release, sampled into a linear() curve (no library):
+   * stiffness 520, damping 38, mass 1. Under 1% overshoot.
+   */
+  --ease-spring: linear(
+    0,
+    0.001,
+    0.124,
+    0.352,
+    0.572,
+    0.744,
+    0.862,
+    0.936,
+    0.977,
+    0.997,
+    1.005,
+    1.008,
+    1.007,
+    1.005,
+    1.003,
+    1.002,
+    1.001,
+    1
+  );
 }
 
 @layer base {
@@ -178,14 +195,92 @@
   animation: none;
 }
 
-/* Reduced motion: keep fades, drop movement. */
-@keyframes enter-fade {
+/* Buttons press in fast (97%, from the button class) and spring back. */
+[data-slot='button'] {
+  transition-property: color, background-color, border-color, box-shadow, scale;
+  transition-duration: 150ms, 150ms, 150ms, 150ms, 400ms;
+  transition-timing-function:
+    var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out),
+    var(--ease-spring);
+}
+[data-slot='button']:active {
+  transition-duration: 150ms, 150ms, 150ms, 150ms, 80ms;
+}
+
+/*
+ * The one entrance on the site: search results fade in, 50 ms apart (set --i
+ * on each). Opacity only, so nothing shifts. Everything else appears at once.
+ */
+@keyframes fade-in {
   from {
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .animate-enter {
-    animation-name: enter-fade;
+.fade-in {
+  animation: fade-in 500ms var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 50ms);
+}
+
+/* Matched item: a quiet amber underline. */
+.match-mark {
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* Search button while results load: the logo's circle-arrow turns. */
+@keyframes turn {
+  to {
+    rotate: 360deg;
   }
+}
+.spin {
+  animation: turn 900ms linear infinite;
+}
+
+/* Reduced motion: card fades stay (opacity only); the spinner stops. */
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+
+/* Map pins: numbered like the result cards. The active pin turns amber. */
+.map-pin span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font: 700 14px/1 var(--font-sans);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  transition:
+    scale 400ms var(--ease-spring),
+    background-color 150ms var(--ease-out);
+}
+.map-pin.is-active span,
+.map-pin:hover span {
+  background: var(--amber);
+  color: var(--amber-foreground);
+  scale: 1.15;
+}
+.map-origin span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--amber);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+/* Soften the map tiles so the green pins stand out on the cream page. */
+.leaflet-tile-pane {
+  filter: saturate(0.55) sepia(0.12) brightness(1.03);
 }

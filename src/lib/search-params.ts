@@ -55,6 +55,9 @@ export type SearchResultOrg = {
   pickup: boolean
   byAppointment: boolean
   miles: number
+  /** Map position of the drop-off. */
+  lat: number
+  lng: number
   matchCount: number
   matchedListings: Array<string>
 }
@@ -65,6 +68,8 @@ export type SearchResponse =
   | {
       status: 'ok'
       radiusMiles: number
+      /** Where the search is measured from (ZIP center or the donor's location). */
+      origin: { lat: number; lng: number }
       nearby: Array<SearchResultOrg>
       mailIn: Array<SearchResultOrg>
     }
